@@ -68,7 +68,7 @@ describe('DynamicDateTimeTagField', () => {
       </TestWrapper>,
     );
 
-    expect(getByText('Tap to insert current date & time tag')).toBeTruthy();
+    expect(getByText('Tap to insert the current date and time')).toBeTruthy();
   });
 
   it('should insert datetime tag when button is pressed', () => {
@@ -81,10 +81,8 @@ describe('DynamicDateTimeTagField', () => {
     const button = getByTestId('dynamic-datetime-testDateTime');
     fireEvent.press(button);
 
-    expect(getByText('Current Date & Time Tag')).toBeTruthy();
-    expect(
-      getByText('Will be replaced with current date/time when used'),
-    ).toBeTruthy();
+    expect(getByText('Current date and time')).toBeTruthy();
+    expect(getByText('Filled in at the moment of use')).toBeTruthy();
   });
 
   it('should show tag info when value is {{datetime}}', () => {
@@ -94,10 +92,8 @@ describe('DynamicDateTimeTagField', () => {
       </TestWrapper>,
     );
 
-    expect(getByText('Current Date & Time Tag')).toBeTruthy();
-    expect(
-      getByText('Will be replaced with current date/time when used'),
-    ).toBeTruthy();
+    expect(getByText('Current date and time')).toBeTruthy();
+    expect(getByText('Filled in at the moment of use')).toBeTruthy();
   });
 
   it('should be disabled when disabled prop is true', () => {
@@ -122,7 +118,7 @@ describe('DynamicDateTimeTagField', () => {
     fireEvent.press(button);
 
     // Should still show placeholder, not the tag
-    expect(queryByText('Current Date & Time Tag')).toBeNull();
+    expect(queryByText('Current date and time')).toBeNull();
   });
 
   it('should display error message when provided', () => {

@@ -182,8 +182,15 @@ const parseClassifier = (v: unknown): Classifier => {
 
 // Deterministic public download URL. Shared with stub-build so parse and the
 // consumer agree on the exact shape; the host is hard-coded here.
-export const deriveUrl = (repo: string, filename: string): string =>
-  `https://huggingface.co/${repo}/resolve/main/${filename}`;
+export const deriveUrl = (
+  repo: string,
+  filename: string,
+  revision?: string,
+): string =>
+  `https://huggingface.co/${repo}/resolve/${revision ?? 'main'}/${filename}`;
+
+const asRevision = (v: unknown): string | undefined =>
+  typeof v === 'string' && /^[0-9a-f]{40}$/.test(v) ? v : undefined;
 
 // Split "author/repo" and return the two parts only if there are exactly two
 // non-empty ones. Anything else (zero or ≥2 slashes, empty part) → null.
@@ -260,6 +267,7 @@ const parseMmproj = (
   return {
     hfRepo: v.hf_repo as string,
     hfFilename: v.hf_filename as string,
+    hfRevision: asRevision(v.hf_revision),
     sizeBytes,
     modalities,
   };
@@ -282,6 +290,7 @@ const parseDraft = (
   return {
     hfRepo: v.hf_repo as string,
     hfFilename: v.hf_filename as string,
+    hfRevision: asRevision(v.hf_revision),
     sizeBytes,
   };
 };
@@ -326,6 +335,7 @@ const parseCandidate = (
     displayName: asString(v.display_name),
     hfRepo: v.hf_repo as string,
     hfFilename: v.hf_filename as string,
+    hfRevision: asRevision(v.hf_revision),
     params: asNumber(v.params),
     sizeBytes,
     minRamGb: asNumber(v.min_ram_gb),

@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "L'appareil photo sert à lire le QR code de votre ordinateur, et à montrer une image au modèle de votre choix.";
+"NSMicrophoneUsageDescription" = "Le micro sert à dicter et à parler à l'IA. Votre voix est transcrite sur ce téléphone.";
+"NSLocalNetworkUsageDescription" = "Helix se connecte à votre ordinateur, quand vous l'avez relié, pour utiliser ses modèles, vos Chats et Code.";
+"NSPhotoLibraryUsageDescription" = "Vos photos servent uniquement à joindre une image à un Chat, quand vous le demandez.";
+"NSLocationWhenInUseUsageDescription" = "Helix ne demande jamais votre position. Cette mention vient de la bibliothèque de l'appareil photo.";
+"NSSiriUsageDescription" = "Siri sert à poser une question à l'un de vos personas.";

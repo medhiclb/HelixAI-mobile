@@ -41,12 +41,15 @@ export const getNeuralEngine = (id: NeuralEngineId): NeuralEngine => {
 
 /**
  * All engines in the order they're rendered in the setup sheet:
- * Phonon, Kitten, Kokoro, Supertonic, System.
+ * Phonon, Kitten, Kokoro, System.
+ *
+ * Supertonic n'est pas proposé : son modèle est sous OpenRAIL-M, et Helix ne
+ * propose que des modèles sous Apache 2.0 ou MIT. Son moteur reste dans le code
+ * pour suivre les versions d'origine sans conflit.
  */
 export const getAllEngines = (): Engine[] => [
   phononEngine,
   kittenEngine,
   kokoroEngine,
-  supertonicEngine,
   systemEngine,
 ];

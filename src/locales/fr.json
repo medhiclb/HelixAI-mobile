@@ -6,7 +6,9 @@
     "rename": "Renommer",
     "reset": "Réinitialiser",
     "save": "Enregistrer",
+    "stop": "Stop",
     "update": "Mettre à jour",
+    "error": "Erreur",
     "networkError": "Erreur réseau. Veuillez réessayer.",
     "downloadETA": "Temps estimé",
     "calculating": "calcul en cours...",
@@ -24,22 +26,21 @@
     "hours": "heures",
     "minute": "min",
     "minutes": "min",
-    "justNow": "à l'instant",
-    "stop": "Stop",
-    "error": "Erreur",
-    "export": "Exporter",
     "ok": "Ok",
     "close": "Fermer",
-    "clear": "Tout effacer",
     "gallery": "Gallerie",
     "noResults": "Pas de résultats"
   },
   "settings": {
     "modelInitializationSettings": "Paramètres d'initialisation du modèle",
-    "metal": "Metal",
-    "metalDescription": "API accélérée par le matériel d'Apple.",
-    "metalRequiresNewerIOS": "L'accélération Metal nécessite iOS 18 ou supérieur. Veuillez mettre à jour votre appareil pour utiliser cette fonctionnalité.",
+    "openCLQuantizationNote": "Les modèles quantifiés en Q4_0 pur sont ceux qui vont le plus vite avec OpenCL.",
+    "openCLDocsLink": "Voir la documentation OpenCL de llama.cpp.",
     "layersOnGPU": "Couches sur GPU : {{gpuLayers}}",
+    "deviceSelection": "Choix de l'appareil",
+    "deviceSelectionIOS": "Puce de calcul (Metal)",
+    "deviceSelectionIOSDescription": "Processeur graphique Metal, ou processeur seul",
+    "deviceSelectionAndroidDescription": "Puce de calcul : processeur, processeur graphique ou NPU Hexagon",
+    "cpuOnlyNoAccelerators": "Processeur seul : aucun accélérateur détecté",
     "contextSize": "Taille du contexte",
     "contextSizePlaceholder": "Entrez la taille du contexte (min {{minContextSize}})",
     "invalidContextSizeError": "Veuillez entrer un nombre valide (minimum {{minContextSize}})",
@@ -52,14 +53,44 @@
     "physicalBatchSizeDescription": "Taille de lot physique : {{physicalBatchSize}}{{effectivePhysicalBatch}}",
     "cpuThreads": "Threads CPU",
     "cpuThreadsDescription": "Utilisation de {{threads}} sur {{maxThreads}} threads disponibles",
+    "imageMaxTokens": "Taille maximale des images (tokens)",
+    "imageMaxTokensDescription": "Tokens au plus pour lire une image : {{tokens}}{{effectiveTokens}} (moins = plus rapide, moins de détails)",
     "flashAttention": "Flash Attention",
-    "flashAttentionDescription": "Activer Flash Attention pour un traitement plus rapide",
+    "flashAttentionIOSDescription": "Attention économe en mémoire (activée d'elle-même avec Metal)",
+    "flashAttentionAndroidDescription": "À désactiver pour enregistrer et reprendre l'état avec OpenCL",
+    "flashAttentionAuto": "Auto",
+    "flashAttentionOn": "Activée",
+    "flashAttentionOff": "Désactivée",
     "keyCacheType": "Type de cache clé",
     "keyCacheTypeDescription": "Sélectionnez le type de cache pour le calcul des clés",
     "keyCacheTypeDisabledDescription": "Activez Flash Attention pour modifier le type de cache",
     "valueCacheType": "Type de cache valeur",
     "valueCacheTypeDescription": "Sélectionnez le type de cache pour le calcul des valeurs",
     "valueCacheTypeDisabledDescription": "Activez Flash Attention pour modifier le type de cache",
+    "memorySettings": "Mémoire",
+    "useMlock": "Verrouiller en mémoire",
+    "useMlockDescription": "Garde le modèle en mémoire vive, sans le compresser ni l'écrire sur le stockage",
+    "useMmap": "Projection en mémoire",
+    "useMmapDescription": "Lit le fichier du modèle au fur et à mesure : il se charge plus vite",
+    "weightRepacking": "Réorganiser les poids",
+    "weightRepackingDescription": "Lit votre message plus vite, pour un peu de mémoire en plus, quand la projection en mémoire est désactivée. La vitesse d'écriture ne change pas.",
+    "speculativeDecoding": "Décodage spéculatif",
+    "speculativeDecodingDescription": "Un petit modèle d'appoint (ou des couches MTP intégrées) devine les mots suivants pour écrire plus vite. Expérimental.",
+    "speculativeNotMTPCapable": "Le modèle actif ne sait pas s'en servir et aucun modèle d'appoint ne lui convient : ce réglage reste sans effet pour lui. Il s'applique tout seul aux modèles compatibles.",
+    "speculativeDraftModel": "Modèle d'appoint",
+    "speculativeDraftModelDescription": "Propose des tokens au modèle actif.",
+    "speculativeDraftModelNone": "Aucun (MTP intégré)",
+    "speculativeDraftModelIgnoredOverridden": "Le modèle actif a déjà son propre modèle d'appoint : ce choix est ignoré.",
+    "speculativeDraftModelIgnoredIncompatible": "Ce modèle d'appoint ne convient pas au modèle actif : il est ignoré.",
+    "speculativeDraftModelIgnoredNotCapable": "Ce modèle n'a pas de couches d'appoint : il ne peut pas servir à cela.",
+    "speculativeDraftKeyCacheType": "Cache des clés du modèle d'appoint",
+    "speculativeDraftValueCacheType": "Cache des valeurs du modèle d'appoint",
+    "speculativeDraftNGpuLayers": "Couches d'appoint sur le processeur graphique",
+    "speculativeDraftNGpuLayersDescription": "Nombre de couches du modèle d'appoint confiées au processeur graphique.",
+    "speculativeDraftCacheTypeInactiveDescription": "S'applique dès que le décodage spéculatif est utilisé.",
+    "ttsAvailability": "Lecture à voix haute",
+    "ttsAvailabilityDescription": "Lit les réponses à voix haute.",
+    "ttsAvailabilityLowMemoryWarning": "Cet appareil a peu de mémoire : la lecture peut être irrégulière.",
     "modelLoadingSettings": "Paramètres de chargement du modèle",
     "autoOffloadLoad": "Déchargement/Chargement auto",
     "autoOffloadLoadDescription": "Décharger le modèle quand l'application est en arrière-plan.",
@@ -67,6 +98,8 @@
     "autoNavigateToChatDescription": "Naviguer vers le chat quand le chargement commence.",
     "appSettings": "Paramètres de l'application",
     "language": "Langue",
+    "languageSheetTitle": "Langue",
+    "languageSearchPlaceholder": "Chercher une langue",
     "darkMode": "Mode sombre",
     "displayMemoryUsage": "Afficher l'utilisation de mémoire",
     "displayMemoryUsageDescription": "Afficher l'utilisation de mémoire dans la page de chat.",
@@ -74,9 +107,6 @@
     "exportLegacyChats": "Exporter les anciens chats",
     "exportLegacyChatsDescription": "Utilisez cette option si la migration a échoué ou si vous devez récupérer d'anciennes sessions de chat.",
     "exportButton": "Exporter",
-    "importChats": "Importer des sessions de chat",
-    "importChatsDescription": "Importer des sessions de chat depuis un fichier JSON (exporté).",
-    "importButton": "Importer",
     "importSuccess": "{{count}} session(s) de chat importée(s) avec succès.",
     "importError": "Échec de l'importation des sessions de chat. Veuillez vérifier le format du fichier.",
     "apiSettingsTitle": "Paramètres API",
@@ -86,13 +116,43 @@
     "setTokenButton": "Configurer le token",
     "useHfTokenLabel": "Utiliser le token HF",
     "useHfTokenDescription": "Activez pour utiliser le token pour les requêtes API. Désactivez si le token cause des problèmes d'authentification.",
-    "openCL": "OpenCL (expérimental)",
-    "openCLDescription": "Acceleration GPU pour Adreno GPUs. prompt plus rapide, generation ne sera pas toujours plus rapide.",
-    "openCLNotAvailable": "OpenCL n'es pas disponible sur cet appareil. Nécessite un GPU adreno avec i8mm et dotprod CPU.",
-    "deviceSelection": "Choix de l'appareil"
+    "cacheStorageTitle": "Cache et stockage",
+    "clearPalCaches": "Vider le cache des Raccourcis",
+    "clearPalCachesDescription": "Efface ce qui accélère les Raccourcis. Vos personas et vos Chats ne sont pas touchés.",
+    "clearCachesButton": "Vider le cache",
+    "clearCachesConfirmTitle": "Vider le cache des Raccourcis ?",
+    "clearCachesConfirmMessage": "Toutes les données en cache seront effacées ({{fileCount}} fichiers, {{size}}). Les Raccourcis seront un peu plus lents à la première utilisation. Vos personas et vos Chats ne sont pas touchés.",
+    "clearCachesSuccess": "{{count}} fichier(s) effacé(s) du cache.",
+    "clearCachesError": "Le cache n'a pas pu être vidé. Réessayez.",
+    "noCachesToClear": "Le cache est déjà vide.",
+    "removeRemoteModel": "Retirer {{modelName}} ({{serverName}}) ?",
+    "routerModels": {
+      "cancel": "Annuler",
+      "loadFailed": "Ce modèle ne s'est pas chargé.",
+      "unloadNotReleased": "Le serveur n'a pas libéré ce modèle.",
+      "serverUnreachable": "Le serveur ne répond pas.",
+      "waitStopped": "Ce modèle n'est plus attendu.",
+      "failureWithServerWords": "{{label}}\n\n« {{message}} »",
+      "dismiss": "Fermer"
+    }
   },
   "memory": {
-    "shortWarning": "Alerte mémoire"
+    "shortWarning": "Alerte mémoire",
+    "multimodalWarning": "Cet appareil n'a peut-être pas les ressources pour un modèle qui voit les images.",
+    "memoryTight": "Mémoire juste",
+    "lowMemory": "Peu de mémoire",
+    "memoryDetailMessage": "Ce modèle demande environ {{needed}}, et il en reste environ {{available}} d'utilisable. L'estimation s'affine à l'usage.",
+    "estimatedMemory": "Mémoire estimée : environ {{size}}",
+    "alerts": {
+      "memoryWarningTitle": "Attention à la mémoire",
+      "memoryWarningMessage": "Ce modèle peut dépasser la mémoire disponible et rendre l'application instable. Le charger quand même ?",
+      "multimodalWarningTitle": "Appareil peut-être trop juste",
+      "multimodalWarningMessage": "Cet appareil n'a peut-être pas les ressources pour un modèle qui voit les images, et l'application peut devenir instable. Continuer quand même ?",
+      "combinedWarningTitle": "Appareil peut-être trop juste",
+      "combinedWarningMessage": "Ce modèle peut dépasser la mémoire disponible, et cet appareil n'a peut-être pas les ressources pour les images. L'application peut devenir instable. Continuer quand même ?",
+      "cancel": "Annuler",
+      "continue": "Continuer"
+    }
   },
   "storage": {
     "checkFailed": "Échec de vérification du stockage",
@@ -107,7 +167,9 @@
       "fileAlreadyExists": "Fichier déjà existant",
       "fileAlreadyExistsMessage": "Un fichier avec ce nom existe déjà. Que souhaitez-vous faire ?",
       "replace": "Remplacer",
-      "keepBoth": "Garder les deux"
+      "keepBoth": "Garder les deux",
+      "copyingModel": "Copie du modèle...",
+      "copyFailed": "Le modèle n'a pas pu être copié"
     },
     "labels": {
       "localModel": "Local",
@@ -116,6 +178,35 @@
       "availableToUse": "Prêt à utiliser",
       "availableToDownload": "Disponible au téléchargement",
       "useAddButtonForMore": "Utilisez le bouton + pour trouver plus de modèles"
+    },
+    "vision": "Vision",
+    "mmproj": "Projecteur",
+    "multimodal": {
+      "settings": "Images",
+      "projectionModels": "Modèles de projection",
+      "noCompatibleModels": "Aucun modèle de projection compatible",
+      "selected": "Choisi",
+      "select": "Choisir",
+      "download": "Télécharger",
+      "projectionMissingWarning": "Modèle de projection manquant",
+      "projectionMissingShort": "Projection manquante",
+      "reloadModelTitle": "Recharger le modèle",
+      "reloadModelMessage": "Le modèle doit être rechargé pour utiliser le nouveau modèle de projection. Le recharger maintenant ?",
+      "reload": "Recharger",
+      "deleteProjectionTitle": "Supprimer le modèle de projection",
+      "deleteProjectionMessage": "Supprimer ce modèle de projection ?",
+      "cannotDeleteTitle": "Suppression impossible",
+      "visionControls": {
+        "enableVision": "Lui faire lire les images",
+        "visionEnabled": "Images activées",
+        "projectionModelSize": "+{{size}} pour le modèle de projection",
+        "includesVisionCapability": "Peut lire des images",
+        "requiresProjectionModel": "Téléchargez d'abord un modèle de projection compatible"
+      },
+      "cannotDeleteActive": "Ce modèle de projection est en cours d'utilisation.",
+      "cannotDeleteInUse": "Ce modèle de projection sert à des modèles téléchargés :",
+      "dependentModels": "Modèles concernés :",
+      "visionWillBeDisabled": "Ces modèles ne pourront plus lire les images."
     },
     "buttons": {
       "addFromHuggingFace": "Ajouter depuis Hugging Face",
@@ -180,7 +271,17 @@
       "modelUpdatedShort": "il y a {{time}}",
       "modelUpdatedJustNowLong": "Mis à jour à l'instant",
       "modelUpdatedJustNowShort": "à l'instant",
-      "errorOccurred": "Impossible de charger les modèles. Veuillez réessayer."
+      "errorOccurred": "Impossible de charger les modèles. Veuillez réessayer.",
+      "filters": {
+        "author": "Auteur",
+        "authorPlaceholder": "Filtrer par auteur...",
+        "sortBy": "Trier par",
+        "clearFilters": "Effacer les filtres",
+        "sortRelevance": "Pertinence",
+        "sortDownloads": "Téléchargements",
+        "sortRecent": "Mis à jour récemment",
+        "sortLikes": "Les plus aimés"
+      }
     },
     "modelCard": {
       "alerts": {
@@ -197,7 +298,34 @@
         "offload": "Décharger"
       },
       "labels": {
-        "skills": "Compétences : "
+        "skills": "Compétences : ",
+        "vision": "Vision",
+        "visionSupported": "Oui",
+        "visionNotSupported": "Non",
+        "visionUnknown": "Inconnu",
+        "capabilities": "capacités.",
+        "modelName": "Nom du modèle",
+        "contextLength": "Longueur du contexte",
+        "architecture": "Architecture",
+        "author": "Auteur",
+        "requiresProjectionModel": "Demande un modèle de projection",
+        "downloadProjectionModel": "Télécharger le modèle de projection",
+        "viewModelCardOnHuggingFace": "Voir la fiche du modèle sur Hugging Face",
+        "draftOnlyReason": "Modèle d'appoint seulement. Choisissez-le dans Paramètres → Décodage spéculatif."
+      },
+      "projectorOffer": {
+        "rowTitle": "Il lui faut un modèle de projection pour voir les images",
+        "download": "Télécharger",
+        "downloading": "Téléchargement du modèle de projection · {{progress}} %",
+        "a11yWithSize": "Télécharger le modèle de projection, {{size}}"
+      },
+      "accessibility": {
+        "expandDetails": "Afficher les détails",
+        "collapseDetails": "Masquer les détails",
+        "memoryWarning": "Avertissement sur la mémoire",
+        "downloadProgress": "Avancement du téléchargement",
+        "settingsButton": "Réglages du modèle",
+        "deleteButton": "Supprimer le modèle"
       }
     },
     "modelSettings": {
@@ -218,8 +346,6 @@
         "bos": "BOS",
         "eos": "EOS",
         "addGenerationPrompt": "Ajouter une invite de génération",
-        "bosTokenPlaceholder": "Token BOS",
-        "eosTokenPlaceholder": "Token EOS",
         "systemPrompt": "Invite système"
       }
     },
@@ -239,11 +365,15 @@
       "math": "Résolution mathématique",
       "multilingual": "Multilingue",
       "rewriting": "Réécriture",
-      "creativity": "Écriture créative"
+      "creativity": "Écriture créative",
+      "vision": "Vision",
+      "mtp": "Spéculatif (MTP)",
+      "mtpDraft": "Modèle d'appoint"
     }
   },
   "completionParams": {
     "include_thinking_in_context": "Inclure les parties de réflexion/raisonnement de l'IA dans le contexte envoyé au modèle. Désactiver ceci peut économiser de l'espace de contexte. Cela pourrait impacter les performances.",
+    "jinja": "Met en forme le Chat avec les modèles Jinja. À garder activé pour la plupart des modèles récents.",
     "grammar": "Appliquer des règles grammaticales spécifiques pour s'assurer que le texte généré suit une structure ou un format particulier",
     "stop": "Définir des phrases spécifiques qui arrêteront la génération de texte",
     "n_predict": "Définir la longueur de la réponse générée (en tokens)",
@@ -272,56 +402,29 @@
     "typical_p": "Activer l'échantillonnage typique local avec le paramètre p. 1.0 est désactivé"
   },
   "about": {
-    "screenTitle": "Infos sur l'application",
-    "description": "Une application qui apporte des modèles de langage directement sur votre téléphone. Repose sur llama.cpp et llama.rn.",
+    "description": "Helix, votre IA sur votre téléphone et chez vous. L'inférence locale repose sur llama.cpp et llama.rn ; l'application est dérivée de PocketPal AI.",
     "supportProject": "Soutenir le projet",
-    "supportProjectDescription": "Si vous appréciez PocketPal AI, merci de soutenir le projet en :",
+    "supportProjectDescription": "Helix est libre et gratuit. Si vous l'appréciez, faites-le savoir :",
     "githubButton": "Ajouter une étoile sur GitHub",
-    "orBy": "ou en",
     "versionCopiedTitle": "Version copiée",
-    "versionCopiedDescription": "Les informations de version ont été copiées dans le presse-papier"
-  },
-  "feedback": {
-    "title": "Envoyer un feedback",
-    "description": "Votre avis compte ! Dites-nous comment PocketPal AI vous aide et ce que nous pourrions faire pour le rendre encore plus utile.",
-    "shareThoughtsButton": "Partagez vos impressions",
-    "useCase": {
-      "label": "Pour quoi utilisez-vous PocketPal AI ?",
-      "placeholder": "ex. résumé, jeu de rôle, etc."
-    },
-    "featureRequests": {
-      "label": "Demande de fonctionnalité",
-      "placeholder": "Quelles fonctionnalités aimeriez-vous voir ?"
-    },
-    "generalFeedback": {
-      "label": "Feedback général",
-      "placeholder": "Partagez toute autre idée que vous pourriez avoir."
-    },
-    "usageFrequency": {
-      "label": "À quelle fréquence utilisez-vous PocketPal AI ? (Optionnel)",
-      "options": {
-        "daily": "Quotidiennement",
-        "weekly": "Hebdomadairement",
-        "monthly": "Mensuellement",
-        "rarely": "Rarement"
-      }
-    },
-    "email": {
-      "label": "Email de contact (Optionnel)",
-      "placeholder": "Votre adresse email"
-    },
-    "submit": "Soumettre le feedback",
-    "validation": {
-      "required": "Veuillez fournir au moins un feedback"
-    },
-    "success": "Merci pour votre feedback !",
-    "error": {
-      "general": "Erreur lors de l'envoi du feedback. Veuillez réessayer."
-    }
+    "versionCopiedDescription": "Les informations de version ont été copiées dans le presse-papier",
+    "privacyPolicy": "Confidentialité",
+    "openSourceNotices": "Mentions des logiciels libres",
+    "phononNoticesCredit": "Modèle vocal Phonon et ses voix par Gradium, sous licence Apache-2.0. Construit sur Pocket TTS et le codec Mimi de Kyutai."
   },
   "components": {
     "attachmentButton": {
       "attachmentButtonAccessibilityLabel": "Envoyer un média"
+    },
+    "bubble": {
+      "msPerToken": "{{value}} ms/token",
+      "tokensPerSec": "{{value}} tokens/s",
+      "promptTokensPerSec": "{{value}} tokens lus/s",
+      "cachedTokens": "{{value}} en cache",
+      "ttft": "{{value}} ms avant le premier token",
+      "draftAccepted": "appoint : {{accepted}}/{{total}} ({{pct}} %)",
+      "interrupted": "Interrompue",
+      "truncated": "Coupée : le contexte est sans doute plein"
     },
     "exportUtils": {
       "fileSaved": "Fichier enregistré",
@@ -330,7 +433,6 @@
       "ok": "OK",
       "shareError": "Erreur de partage",
       "shareErrorMessage": "Impossible de partager le fichier. Veuillez réessayer.",
-      "saveError": "Erreur d'enregistrement dans Téléchargements",
       "saveOptions": "Options d'enregistrement",
       "saveOptionsMessage": "Impossible d'enregistrer directement dans Téléchargements. Voulez-vous partager le fichier à la place ?",
       "cancel": "Annuler",
@@ -346,17 +448,68 @@
     "thinkingBubble": {
       "reasoning": "Raisonnement"
     },
+    "messageMenuButton": {
+      "accessibilityLabel": "Plus d'actions",
+      "openMenuAction": "Ouvrir le menu du message"
+    },
+    "markdownView": {
+      "selectionMenu": {
+        "copy": "Copier",
+        "copyAsMarkdown": "Copier en Markdown",
+        "copyImageUrl": "Copier l'adresse de l'image",
+        "copyImageUrls": "Copier les adresses des {{count}} images"
+      },
+      "accessibility": {
+        "bulletPoint": "Puce",
+        "nestedBulletPoint": "Puce imbriquée",
+        "orderedItem": "Élément {{n}}",
+        "nestedOrderedItem": "Élément imbriqué {{n}}",
+        "quote": "Citation",
+        "nestedQuote": "Citation imbriquée",
+        "tableRow": "Ligne {{n}} : {{content}}",
+        "rotorHeadings": "Titres",
+        "rotorLinks": "Liens",
+        "rotorImages": "Images"
+      }
+    },
+    "pendingIndicator": {
+      "preparingTool": "Prépare un outil",
+      "buildingPage": "Construit la page",
+      "calculating": "Calcule",
+      "lookingUpTime": "Regarde l'heure",
+      "stopping": "Arrêt…"
+    },
+    "toolMetrics": {
+      "tokens": "{{count}} tokens",
+      "elapsed": "{{seconds}} s"
+    },
     "chatEmptyPlaceholder": {
       "noModelsTitle": "Aucun modèle disponible",
-      "noModelsDescription": "Téléchargez un modèle pour commencer à discuter avec PocketPal",
+      "noModelsDescription": "Téléchargez un modèle pour commencer un Chat sur ce téléphone",
       "noModelsButton": "Télécharger un modèle",
       "activateModelTitle": "Activez un modèle pour commencer",
       "activateModelDescription": "Sélectionnez le modèle et téléchargez-le. Après le téléchargement, appuyez sur Charger à côté du modèle et commencez à discuter.",
       "activateModelButton": "Sélectionner un modèle",
-      "loading": "Chargement..."
+      "loading": "Chargement...",
+      "gettingReadyTitle": "{{name}} se prépare",
+      "gettingReadyDescription": "Vous serez prévenu dès que ce persona sera prêt. Touchez le bandeau du haut pour suivre le téléchargement."
     },
     "chatInput": {
-      "inputPlaceholder": "Message"
+      "inputPlaceholder": "Message",
+      "thinkingToggle": {
+        "enableThinking": "Activer la réflexion",
+        "disableThinking": "Désactiver la réflexion",
+        "thinkingEnabled": "Réflexion activée",
+        "thinkText": "Réfléchir",
+        "cycleEffort": "Effort de réflexion : {{level}}. Touchez deux fois pour changer"
+      }
+    },
+    "completionSettings": {
+      "serverDefault": "valeur du serveur",
+      "usingServerDefault": "Valeur du serveur : {{value}}",
+      "usingServerDefaultUnreported": "Valeur du serveur (non communiquée)",
+      "resetToServerDefault": "Valeur du serveur : {{value}} · Rétablir",
+      "resetToServerDefaultAccessibilityLabel": "Rétablir {{name}} à la valeur du serveur, {{value}}"
     },
     "chatGenerationSettingsSheet": {
       "invalidValues": "Valeurs invalides",
@@ -372,24 +525,38 @@
       "applytoPresetAlert": {
         "title": "Succès",
         "message": "Ces paramètres seront appliqués à toutes les futures sessions"
-      }
+      },
+      "palSettings": "Réglages du persona",
+      "settingsSource": "D'où viennent les réglages"
+    },
+    "palGenerationSettingsSheet": {
+      "title": "Réglages de génération : {{palName}}",
+      "invalidValues": "Valeurs incorrectes",
+      "invalidNumericValuesMessage": "Un nombre valide est attendu",
+      "pleaseCorrect": "À corriger :",
+      "ok": "OK",
+      "error": "Erreur",
+      "resetToGlobal": "Reprendre les réglages généraux",
+      "resetToSystem": "Reprendre les réglages d'origine",
+      "clearPalSettings": "Effacer les réglages du persona",
+      "customSettingsFor": "Réglages propres à {{palName}}",
+      "inheritedSettingsFor": "Réglages repris par {{palName}}"
     },
     "chatHeaderTitle": {
-      "defaultTitle": "Discussion"
+      "defaultTitle": "Chat"
     },
     "fileMessage": {
       "fileButtonAccessibilityLabel": "Fichier"
     },
     "chatPalModelPickerSheet": {
       "modelsTab": "Modèles",
-      "palsTab": "Pals",
-      "noPal": "Pas d'assistant",
-      "disablePal": "Désactiver l'assistant actif",
-      "noDescription": "Pas de description",
+      "palsTab": "Personas",
+      "noPal": "Aucun persona",
+      "disablePal": "Quitter ce persona",
       "assistantType": "Assistant",
-      "roleplayType": "Jeu de rôle",
+      "videoType": "Vidéo",
       "confirmationTitle": "Confirmation",
-      "modelSwitchMessage": "Cet assistant a un modèle par défaut différent ({{modelName}}). Voulez-vous passer au modèle par défaut de l'assistant ?",
+      "modelSwitchMessage": "Ce persona a un autre modèle par défaut ({{modelName}}). Passer à ce modèle ?",
       "keepButton": "Garder",
       "switchButton": "Changer"
     },
@@ -421,17 +588,18 @@
       "viewOnHuggingFace": "Voir le modèle sur HF ↗"
     },
     "headerRight": {
-      "deleteChatTitle": "Supprimer la discussion",
-      "deleteChatMessage": "Êtes-vous sûr de vouloir supprimer cette discussion ?",
+      "deleteChatTitle": "Supprimer le Chat",
+      "deleteChatMessage": "Supprimer ce Chat ?",
       "generationSettings": "Paramètres de génération",
       "model": "Modèle",
-      "duplicateChatHistory": "Dupliquer l'historique de discussion",
-      "makeChatTemporary": "Rendre la discussion temporaire",
+      "duplicateChatHistory": "Dupliquer le Chat",
+      "makeChatTemporary": "Rendre ce Chat temporaire",
       "export": "Exporter/Importer",
-      "exportCurrentSession": "Exporter la session actuelle",
-      "exportAllSessions": "Exporter toutes les sessions",
-      "exportChatSession": "Exporter la session de discussion",
-      "importSessions": "Importer des sessions"
+      "exportCurrentSession": "Exporter ce Chat",
+      "exportCurrentSessionMarkdown": "Exporter en Markdown",
+      "exportAllSessions": "Exporter tous les Chats",
+      "exportChatSession": "Exporter le Chat",
+      "importSessions": "Importer des Chats"
     },
     "hfTokenSheet": {
       "title": "Token Hugging Face",
@@ -453,17 +621,28 @@
       "error": {
         "saving": "Erreur d'enregistrement du token",
         "missing": "Token Hugging Face requis",
-        "invalid": "Token invalide ou expiré",
-        "gatedModelAccess": "L'accès à ce modèle restreint a été refusé"
+        "invalid": "Token invalide ou expiré"
       },
       "gatedModelIndicator": "Nécessite un token",
-      "tokenRequired": "Ce modèle nécessite un token d'accès Hugging Face",
       "searchErrorHint": "Votre token API Hugging Face est invalide ou expiré. Pour continuer la recherche, veuillez soit supprimer le token, soit désactiver l'authentification par token dans les Paramètres.",
       "disableAndRetry": "Désactiver le token et réessayer"
     },
     "modelSettingsSheet": {
       "modelSettings": "Paramètres du modèle",
-      "saveChanges": "Enregistrer les modifications"
+      "saveChanges": "Enregistrer les modifications",
+      "reasoningSection": "Réflexion",
+      "isReasoningModel": "Modèle qui réfléchit",
+      "isReasoningModelHelp": "Affiche le réglage de réflexion pour ce modèle, même s'il n'a pas été reconnu tout seul.",
+      "supportsEffort": "Accepte plusieurs niveaux d'effort",
+      "effortValues": "Niveaux d'effort acceptés par ce modèle",
+      "effortLevels": {
+        "minimal": "Minimal",
+        "low": "Faible",
+        "medium": "Moyen",
+        "high": "Élevé",
+        "xhigh": "Très élevé",
+        "max": "Maximal"
+      }
     },
     "modelsHeaderRight": {
       "menuTitleHf": "Modèles Hugging Face",
@@ -475,57 +654,60 @@
       "proceedWithReset": "Procéder à la réinitialisation",
       "confirmReset": "Confirmer la réinitialisation"
     },
+    "palSheet": {
+      "title": {
+        "edit": "Modifier le persona",
+        "newPal": "Nouveau persona",
+        "newVideoPal": "Nouveau persona vidéo"
+      },
+      "description": "Description",
+      "descriptionPlaceholder": "Décrivez ce persona en quelques mots",
+      "parameters": "Paramètres",
+      "generationSettings": "Réglages de génération",
+      "configureGenerationSettings": "Ajuster les réglages de génération",
+      "validation": {
+        "nameRequired": "Un nom est nécessaire",
+        "generatingPromptRequired": "Décrivez le but du persona pour que l'IA écrive sa consigne",
+        "promptModelRequired": "Choisissez le modèle qui écrira la consigne"
+      },
+      "talents": "Talents",
+      "talentNames": {
+        "render_html": "Aperçu HTML",
+        "calculate": "Calculs",
+        "datetime": "Date et heure"
+      },
+      "talentDescriptions": {
+        "render_html": "Affiche une page HTML dans le Chat",
+        "calculate": "Calcule des expressions mathématiques",
+        "datetime": "Donne la date et l'heure"
+      },
+      "greeting": {
+        "sectionLabel": "Accueil",
+        "textLabel": "Message d'accueil",
+        "textPlaceholder": "Que dit ce persona au début d'un Chat ?",
+        "suggestedPromptsLabel": "Suggestions",
+        "addPromptButton": "Ajouter une suggestion",
+        "promptPlaceholder": "Une courte demande à proposer",
+        "removePromptLabel": "Retirer la suggestion"
+      }
+    },
     "assistantPalSheet": {
       "title": {
-        "create": "Créer un assistant",
-        "edit": "Modifier un assistant"
+        "create": "Créer un assistant"
       },
-      "palName": "Nom de l'assistant",
+      "palName": "Nom du persona",
       "palNamePlaceholder": "Nom",
       "defaultModel": "Modèle par défaut",
       "defaultModelPlaceholder": "Sélectionner un modèle",
-      "validation": {
-        "generatingPromptRequired": "L'invite de génération est requise",
-        "promptModelRequired": "Le modèle de génération d'invites est requis"
-      },
       "create": "Créer"
     },
     "modelNotAvailable": {
       "noModelsDownloaded": "Vous n'avez encore téléchargé aucun modèle. Veuillez d'abord télécharger un modèle.",
       "downloadAModel": "Télécharger un modèle",
-      "defaultModelNotDownloaded": "Le modèle par défaut n'est pas encore téléchargé. Veuillez d'abord le télécharger.",
+      "defaultModelNotDownloaded": "Ce persona recommande un modèle à télécharger. Vous pouvez aussi en choisir un autre.",
+      "recommendedModel": "Modèle recommandé",
       "cancelDownload": "Annuler le téléchargement",
       "download": "Télécharger"
-    },
-    "roleplayPalSheet": {
-      "title": {
-        "create": "Créer un assistant de jeu de rôle",
-        "edit": "Modifier un assistant de jeu de rôle"
-      },
-      "palName": "Nom de l'assistant",
-      "palNamePlaceholder": "Nom",
-      "defaultModel": "Modèle par défaut",
-      "defaultModelPlaceholder": "Sélectionner un modèle",
-      "descriptionSection": "Description",
-      "world": "Monde",
-      "worldPlaceholder": "Fantaisie",
-      "location": "Lieu",
-      "locationPlaceholder": "Forêt enchantée",
-      "locationSublabel": "Où se déroule l'histoire ?",
-      "aiRole": "Rôle de l'IA",
-      "aiRolePlaceholder": "Eldara, un esprit malicieux de la forêt",
-      "aiRoleSublabel": "Définir le rôle du personnage",
-      "userRole": "Rôle de l'utilisateur",
-      "userRolePlaceholder": "Sir Elandor, un chevalier courageux",
-      "userRoleSublabel": "Qui êtes-vous ?",
-      "situation": "Situation",
-      "situationPlaceholder": "Mission de sauvetage, résolution d'un mystère",
-      "toneStyle": "Ton/Style",
-      "toneStylePlaceholder": "Sérieux",
-      "validation": {
-        "promptModelRequired": "Le modèle de génération d'invites est requis"
-      },
-      "create": "Créer"
     },
     "sendButton": {
       "accessibilityLabel": "Envoyer"
@@ -535,17 +717,19 @@
       "useAIPrompt": "Utiliser l'IA pour générer l'invite système",
       "modelSelector": {
         "label": "Sélectionner un modèle pour la génération*",
-        "sublabel": "Recommandé : Llama 3.2 3B ou Qwen2.5 3B.",
+        "sublabel": "Conseillé : Qwen3.5 2B ou 4B.",
         "placeholder": "Sélectionner un modèle"
       },
       "generatingPrompt": {
         "label": "Invite de génération",
-        "placeholder": "Entrez l'invite pour la génération"
+        "placeholder": "Décrivez le rôle, le but ou la situation de ce persona..."
       },
       "buttons": {
         "loadingModel": "Chargement du modèle...",
         "stopGenerating": "Arrêter la génération",
-        "generatePrompt": "Générer l'invite système"
+        "generatePrompt": "Générer l'invite système",
+        "resetParameters": "Rétablir les paramètres",
+        "resetTemplate": "Rétablir la consigne d'origine"
       },
       "systemPrompt": {
         "label": "Invite système",
@@ -554,21 +738,31 @@
       },
       "warnings": {
         "promptChanged": "L'invite système a été modifiée manuellement"
-      }
+      },
+      "generationBusy": "Une réponse est encore en cours. Réessayez quand elle sera finie."
     },
     "sidebarContent": {
       "menuItems": {
-        "chat": "Discussion",
+        "chat": "Chat",
         "models": "Modèles",
-        "pals": "Pals",
+        "pals": "Personas",
         "benchmark": "Benchmark",
         "settings": "Paramètres",
-        "appInfo": "Info application",
-        "testCompletion": "Test de complétion"
+        "appInfo": "Info application"
       },
-      "deleteChatTitle": "Supprimer la discussion",
-      "deleteChatMessage": "Êtes-vous sûr de vouloir supprimer cette discussion ?",
+      "deleteChatTitle": "Supprimer le Chat",
+      "deleteChatMessage": "Supprimer ce Chat ?",
+      "nSelected": "{{count}} choisi(s)",
+      "selectAll": "Tout choisir",
+      "bulkDeleteTitle": "Supprimer les Chats",
+      "bulkDeleteMessage": "Supprimer {{count}} Chat(s) ? C'est définitif.",
+      "bulkDeleteError": "Les Chats n'ont pas pu être supprimés. Réessayez.",
+      "exportError": "Le Chat n'a pas pu être exporté. Réessayez.",
+      "bulkExportError": "Les Chats n'ont pas pu être exportés. Réessayez.",
+      "pin": "Épingler",
+      "unpin": "Désépingler",
       "dateGroups": {
+        "pinned": "Épinglés",
         "today": "Aujourd'hui",
         "yesterday": "Hier",
         "thisWeek": "Cette semaine",
@@ -593,42 +787,170 @@
         "Mo",
         "Go"
       ]
+    },
+    "chatView": {
+      "menuItems": {
+        "copy": "Copier",
+        "regenerate": "Refaire la réponse",
+        "regenerateWith": "Refaire avec",
+        "edit": "Modifier"
+      }
+    },
+    "palHeaderRight": {
+      "exportAllPals": "Exporter tous les personas",
+      "importPals": "Importer des personas",
+      "importSuccess": "{{count}} persona(s) importé(s).",
+      "importError": "Les personas n'ont pas pu être importés. Vérifiez le format du fichier."
+    }
+  },
+  "palsScreen": {
+    "systemPrompt": "Consigne",
+    "captureInterval": "Intervalle entre deux images",
+    "captureIntervalUnit": "ms",
+    "world": "Univers",
+    "toneStyle": "Ton et style",
+    "aiRole": "Rôle de l'IA",
+    "userRole": "Mon rôle",
+    "prompt": "Demande",
+    "assistant": "Assistant",
+    "roleplay": "Jeu de rôle",
+    "video": "Vidéo",
+    "deletePal": "Supprimer le persona",
+    "search": "Chercher",
+    "profile": "Profil",
+    "addPal": "Ajouter un persona",
+    "account": "Compte",
+    "filters": {
+      "all": "Tous",
+      "local": "Locaux",
+      "video": "Vidéo",
+      "free": "Gratuits"
+    },
+    "labels": {
+      "free": "Gratuit",
+      "private": "Privé",
+      "download": "Télécharger"
+    },
+    "sortOptions": {
+      "newest": "Les plus récents",
+      "oldest": "Les plus anciens",
+      "rating": "Les mieux notés"
     }
   },
   "validation": {
-    "nameRequired": "Le nom est requis",
-    "systemPromptRequired": "L'invite système est requise",
-    "worldRequired": "Le monde est requis",
-    "locationRequired": "Le lieu est requis",
-    "aiRoleRequired": "Le rôle de l'IA est requis",
-    "userRoleRequired": "Le rôle de l'utilisateur est requis",
-    "situationRequired": "La situation est requise",
-    "toneStyleRequired": "Le ton/style est requis"
+    "nameRequired": "Le nom est requis"
+  },
+  "camera": {
+    "permissionTitle": "Accès à l'appareil photo",
+    "permissionMessage": "Helix a besoin de l'appareil photo pour montrer une image au modèle",
+    "requestingPermission": "Demande d'accès à l'appareil photo...",
+    "noDevice": "Aucun appareil photo trouvé",
+    "errorTitle": "Appareil photo indisponible",
+    "errorMessage": "La photo n'a pas pu être prise",
+    "flip": "Retourner",
+    "startCamera": "Démarrer",
+    "promptPlaceholder": "Que voulez-vous savoir sur cette image ?",
+    "takePhoto": "Appareil photo"
+  },
+  "video": {
+    "permissionTitle": "Accès à l'appareil photo",
+    "permissionMessage": "Helix a besoin de l'appareil photo pour décrire ce qu'il voit",
+    "requestingPermission": "Demande d'accès à l'appareil photo...",
+    "noDevice": "Aucun appareil photo trouvé",
+    "errorTitle": "Appareil photo indisponible",
+    "errorMessage": "L'appareil photo s'est arrêté",
+    "flip": "Retourner",
+    "startCamera": "Démarrer",
+    "promptPlaceholder": "Que voulez-vous savoir sur ce que montre la caméra ?",
+    "captureInterval": "Intervalle entre deux images",
+    "captureIntervalUnit": "ms",
+    "emptyPlaceholder": {
+      "title": "Regard",
+      "subtitle": "Décrit en direct ce que voit l'appareil photo, sur ce téléphone",
+      "experimentalNotice": "Fonction expérimentale. La justesse dépend du modèle, et la vitesse de votre appareil.",
+      "howToUse": "Pour commencer :",
+      "step1": "• Changez la demande si vous voulez guider la description",
+      "step2": "• Touchez l'appareil photo pour démarrer",
+      "step3": "• Réglez l'intervalle pendant que la caméra tourne",
+      "step4": "• Passez à un autre persona pour revenir au Chat écrit"
+    }
   },
   "screenTitles": {
-    "chat": "Discussion",
+    "chat": "Chat",
     "models": "Modèles",
-    "pals": "Assistants (expérimental)",
+    "pals": "Personas",
     "benchmark": "Benchmark",
     "settings": "Paramètres",
-    "appInfo": "Info application",
-    "testCompletion": "Test de complétion"
+    "appInfo": "Info application"
   },
   "chat": {
-    "conversationReset": "Conversation réinitialisée !",
+    "conversationReset": "Chat remis à zéro",
     "modelNotLoaded": "Modèle non chargé. Veuillez initialiser le modèle.",
     "completionFailed": "Échec de la complétion : ",
+    "toolCallTruncated": "L'appel de l'outil a été coupé : le modèle a sans doute manqué de place. Agrandissez le contexte, ou demandez moins à la fois.",
+    "speculativeInitFailed": "Le décodage spéculatif n'a pas pu démarrer pour ce modèle, sans doute par manque de mémoire. Désactivez-le dans Paramètres → Paramètres avancés, puis réessayez.",
     "loadingModel": "Chargement du modèle ...",
     "typeYourMessage": "Saisissez votre message ici",
     "load": "Charger",
     "goToModels": "Aller aux modèles",
     "readyToChat": "Prêt à discuter ? Chargez le dernier modèle utilisé.",
-    "pleaseLoadModel": "Chargez un modèle pour discuter."
+    "pleaseLoadModel": "Chargez un modèle pour discuter.",
+    "multimodalNotEnabled": "Ce modèle ne lit pas les images : elles s'affichent, mais l'IA ne les voit pas.",
+    "cannotSendWithoutModel": "Chargez d'abord un modèle",
+    "toolCompatWarning": "Ce modèle ne sait peut-être pas utiliser les outils. Les résultats peuvent être irréguliers.",
+    "softCapWarning": "Commencez un nouveau Chat pour garder de bonnes réponses.",
+    "contextWarning": "Ce Chat devient long et manquera bientôt de place.",
+    "contextRemoteHedged": "Cette réponse a peut-être été coupée. Renvoyez votre message, ou raccourcissez-le.",
+    "contextFull": "Ce Chat n'a plus de place. Commencez-en un nouveau, ou agrandissez le contexte.",
+    "contextFullRemote": "Ce Chat n'a plus de place. Commencez-en un nouveau.",
+    "contextFullEscalated": "Toujours pas assez de place. Commencez un nouveau Chat, ou agrandissez le contexte pour continuer.",
+    "contextFullHeavyTalent": "Ce Chat n'a plus de place : {{talent}} en demande beaucoup. Commencez un nouveau Chat, ou agrandissez le contexte.",
+    "contextBannerDismiss": "Fermer",
+    "contextNewChat": "Nouveau Chat",
+    "contextMoreRoom": "Plus de place",
+    "increaseContextTitle": "Donner plus de place à ce Chat",
+    "increaseContextBody": "La place, c'est la mémoire de travail du modèle : ce qu'il peut garder en tête de ce Chat. Plus il en a, plus le Chat peut durer avant que les réponses soient coupées.",
+    "increaseContextTokensUnit": "tokens",
+    "increaseContextWordsRam": "environ {{words}} mots · ≈{{ram}} de mémoire",
+    "increaseContextFitsChip": "Convient",
+    "increaseContextTightChip": "Juste",
+    "increaseContextWontFitChip": "Trop grand",
+    "increaseContextFitsStatus": "À l'aise sur cet appareil.",
+    "increaseContextFitsUnconstrainedStatus": "Bien assez de mémoire : seul le modèle fixe la limite.",
+    "increaseContextTightStatus": "Au-delà d'environ {{tokens}}, cet appareil peut manquer de mémoire et ralentir. L'essai reste possible.",
+    "increaseContextWontFitStatus": "Environ {{tokens}} ne tiendront sans doute pas dans la mémoire de cet appareil. Choisissez moins.",
+    "increaseContextModelMax": "{{tokens}} · maximum du modèle",
+    "increaseContextHedge": "Le modèle se recharge en quelques secondes. Rien de votre Chat n'est perdu.",
+    "increaseContextAdvanced": "Avancé",
+    "increaseContextAdvancedBody": "Contexte de ce Chat : {{from}} → {{to}} tokens (maximum du modèle {{max}}). La limite de l'appareil est une estimation, qui monte quand de plus grands contextes se chargent bien.",
+    "increaseContextSliderA11yLabel": "Taille du contexte",
+    "increaseContextSliderA11yValue": "{{tokens}} tokens",
+    "increaseContextConfirmSize": "Passer à {{size}}",
+    "increaseContextReloadingShort": "Rechargement…",
+    "increaseContextNoFitBody": "Cet appareil ne peut pas donner plus de place à ce modèle. Commencez un nouveau Chat pour continuer.",
+    "increaseContextCancel": "Pas maintenant",
+    "increaseContextReloading": "Le modèle se recharge avec plus de place…",
+    "increaseContextSuccess": "Contexte porté à {{target}} tokens.",
+    "increaseContextFailure": "Le contexte n'a pas pu être agrandi. Le réglage précédent est rétabli.",
+    "palLoadHint": "Ce persona demande souvent plus de place que le contexte actuel n'en donne.",
+    "toolUsedChip": "a utilisé {{name}}",
+    "toolErrorBlock": "{{name}} a échoué",
+    "routerLoading": "Chargement du modèle…",
+    "routerLoadingPercent": "Chargement du modèle · {{percent}} %"
+  },
+  "htmlPreview": {
+    "defaultTitle": "Aperçu",
+    "showPreview": "Voir le rendu",
+    "showCode": "Voir le code HTML",
+    "copyHtml": "Copier le HTML",
+    "closePreview": "Fermer l'aperçu",
+    "openFullscreen": "Ouvrir en plein écran : {{title}}"
   },
   "benchmark": {
     "title": "Benchmark",
     "modelSelector": {
-      "prompt": "Sélectionner un modèle"
+      "prompt": "Sélectionner un modèle",
+      "noModels": "Aucun modèle téléchargé"
     },
     "buttons": {
       "advancedSettings": "Paramètres avancés",
@@ -639,16 +961,15 @@
       "cancel": "Annuler",
       "delete": "Supprimer",
       "share": "Partager",
-      "sharing": "Partage en cours...",
-      "viewRawData": "Voir données brutes",
-      "hideRawData": "Masquer données brutes"
+      "sharing": "Partage en cours..."
     },
     "messages": {
       "pleaseSelectModel": "Veuillez d'abord sélectionner et initialiser un modèle",
       "testWarning": "Note : Le test pourrait durer jusqu'à 2-5 minutes pour les grands modèles et ne peut pas être interrompu une fois démarré.",
       "keepScreenOpen": "Veuillez garder cet écran ouvert.",
       "initializingModel": "Initialisation du modèle...",
-      "modelMaxValue": "(max : {{maxValue}})"
+      "modelMaxValue": "(max : {{maxValue}})",
+      "testFailed": "Le test n'a pas pu se lancer. Attendez la fin de la réponse en cours, puis réessayez."
     },
     "dialogs": {
       "advancedSettings": {
@@ -664,13 +985,6 @@
       "clearAllResults": {
         "title": "Effacer tous les résultats",
         "message": "Êtes-vous sûr de vouloir supprimer tous les résultats de benchmark ?"
-      },
-      "shareResults": {
-        "title": "Partager les résultats du benchmark",
-        "sharedDataTitle": "Les données partagées incluent :",
-        "deviceAndModelInfo": "• Spécifications de l'appareil et infos du modèle",
-        "performanceMetrics": "• Métriques de performance",
-        "dontShowAgain": "Ne plus afficher ce message"
       }
     },
     "sections": {
@@ -691,6 +1005,7 @@
         "ubatch": "ULot : {{ubatch}}",
         "cpuThreads": "Threads CPU : {{threads}}",
         "gpuLayers": "Couches GPU : {{layers}}",
+        "device": "Puce : {{device}}",
         "flashAttentionEnabled": "Flash Attention activé",
         "flashAttentionDisabled": "Flash Attention désactivé",
         "cacheTypes": "Types de cache : {{cacheK}}/{{cacheV}}"
@@ -701,21 +1016,6 @@
         "totalTime": "Temps total",
         "peakMemory": "Mémoire maximale",
         "tokensPerSecond": "t/s"
-      },
-      "actions": {
-        "submittedText": "✓ Partagé à",
-        "leaderboardLink": "Classement AI Phone ↗",
-        "cannotShare": "Impossible de partager",
-        "cannotShareTooltip": "Les résultats des modèles locaux ne peuvent pas être partagés",
-        "submitButton": "Soumettre au classement",
-        "viewLeaderboard": "Voir le classement ↗"
-      },
-      "errors": {
-        "networkRetry": "Vérifier la connexion et réessayer",
-        "appCheckRetry": "Réessayer la soumission",
-        "serverRetry": "Réessayer plus tard",
-        "genericRetry": "Réessayer",
-        "failedToSubmit": "Échec de soumission du benchmark"
       }
     },
     "deviceInfoCard": {
@@ -725,6 +1025,8 @@
       "sections": {
         "basicInfo": "Infos de base",
         "cpuDetails": "Détails CPU",
+        "gpuDetails": "Processeur graphique",
+        "hexagonDetails": "DSP Hexagon",
         "appInfo": "Infos application"
       },
       "fields": {
@@ -735,14 +1037,18 @@
         "cpuModel": "Modèle CPU",
         "chipset": "Chipset",
         "instructions": "Instructions",
-        "version": "Version"
+        "version": "Version",
+        "gpuType": "Type",
+        "gpuRenderer": "Moteur de rendu",
+        "gpuVendor": "Fabricant",
+        "metalSupport": "Metal",
+        "openclSupport": "OpenCL"
       },
       "instructions": {
         "format": "FP16 : {{fp16}}, DotProd : {{dotProd}}, SVE : {{sve}}, I8MM : {{i8mm}}",
         "yes": "✓",
         "no": "✗"
-      },
-      "versionFormat": "{{version}} ({{buildNumber}})"
+      }
     }
   },
   "errors": {
@@ -759,6 +1065,286 @@
     "hfNetworkError": "Erreur réseau : Impossible de se connecter à l'API Hugging Face",
     "networkError": "Erreur réseau : Impossible de se connecter à l'API",
     "downloadSetupFailedTitle": "Échec de configuration du téléchargement",
-    "downloadSetupFailedMessage": "Échec de préparation du modèle pour le téléchargement : {{message}}"
+    "downloadSetupFailedMessage": "Échec de préparation du modèle pour le téléchargement : {{message}}",
+    "downloadNotTheModel": "Le fichier reçu n'est pas le modèle. Vérifiez votre connexion, puis réessayez.",
+    "cameraErrorTitle": "Appareil photo indisponible",
+    "cameraErrorMessage": "La photo n'a pas pu être prise",
+    "galleryErrorTitle": "Photos indisponibles",
+    "galleryErrorMessage": "Les images n'ont pas pu être choisies"
+  },
+  "simulator": {
+    "cameraNotAvailable": "Le simulateur n'a pas d'appareil photo. Utilisez un vrai appareil."
+  },
+  "voiceAndSpeech": {
+    "sectionTitle": "Voix",
+    "voiceRowTitle": "Voix",
+    "previewButton": "Écouter",
+    "stopPreviewButton": "Arrêter l'écoute",
+    "speakingNotificationTitle": "Helix parle",
+    "speakingNotificationStop": "Arrêter",
+    "speakingNotificationChannel": "Lecture à voix haute",
+    "voicesTitle": "Voix",
+    "voicesEmptyHint": "Touchez une voix pour l'installer et l'utiliser. Celles du système sont toujours disponibles.",
+    "supertonicStepsLabel": "Qualité (étapes de diffusion)",
+    "supertonicLanguageLabel": "Langue",
+    "supertonicLanguageAuto": "Auto",
+    "supertonicLanguageSheetTitle": "Langue",
+    "supertonicLanguageSearchPlaceholder": "Chercher une langue",
+    "supertonicLanguageNames": {
+      "ar": "Arabe",
+      "bg": "Bulgare",
+      "hr": "Croate",
+      "cs": "Tchèque",
+      "da": "Danois",
+      "nl": "Néerlandais",
+      "en": "Anglais",
+      "et": "Estonien",
+      "fi": "Finnois",
+      "fr": "Français",
+      "de": "Allemand",
+      "el": "Grec",
+      "hi": "Hindi",
+      "hu": "Hongrois",
+      "id": "Indonésien",
+      "it": "Italien",
+      "ja": "Japonais",
+      "ko": "Coréen",
+      "lv": "Letton",
+      "lt": "Lituanien",
+      "pl": "Polonais",
+      "pt": "Portugais",
+      "ro": "Roumain",
+      "ru": "Russe",
+      "sk": "Slovaque",
+      "sl": "Slovène",
+      "es": "Espagnol",
+      "sv": "Suédois",
+      "tr": "Turc",
+      "uk": "Ukrainien",
+      "vi": "Vietnamien"
+    },
+    "toggleAutoSpeakLabel": "Activer ou couper la lecture automatique",
+    "openSettingsLabel": "Réglages de la voix",
+    "playMessageLabel": "Lire le message",
+    "stopMessageLabel": "Arrêter la lecture",
+    "autoSpeakLabel": "Lire les réponses à voix haute",
+    "autoSpeakDescription": "Chaque nouvelle réponse est lue dès qu'elle arrive.",
+    "engineChipKitten": "Kitten",
+    "engineChipKokoro": "Kokoro",
+    "engineChipSupertonic": "Supertonic",
+    "engineChipPhonon": "Phonon",
+    "engineChipSystem": "Système",
+    "stepsCount": "{{steps}} étapes",
+    "engineKittenTagline": "La plus légère, et régulière. Idéale sur un appareil ancien.",
+    "engineKokoroTagline": "La meilleure qualité. Plus lente à démarrer.",
+    "engineSupertonicTagline": "La plus rapide à démarrer. Demande plus de mémoire.",
+    "enginePhononTagline": "Démarre vite avec peu de mémoire. Anglais seulement.",
+    "enginePhononCredit": "Modèle et voix par Gradium (Apache-2.0), construits sur Mimi de Kyutai.",
+    "engineSystemTagline": "Les voix du système. Toujours disponibles, rien à installer.",
+    "engineSystemTitleIos": "Voix d'iOS",
+    "engineSystemTitleAndroid": "Voix d'Android",
+    "engineSystemTier": "toujours disponible",
+    "engineTierLightest": "la plus légère",
+    "engineTierBestQuality": "meilleure qualité",
+    "engineTierFastestStart": "démarrage le plus rapide",
+    "engineTierNatural": "anglais naturel",
+    "engineSpecsLine": "{{voices}} voix  ·  {{sizeMb}} Mo  ·  environ {{ramMb}} Mo de mémoire",
+    "engineSystemSpecsLine": "{{voices}} voix",
+    "engineRemoveTitle": "Retirer {{engineTitle}} ?",
+    "engineRemoveBody": "Libère environ {{sizeMb}} Mo sur cet appareil.",
+    "engineRemoveCancel": "Annuler",
+    "engineRemoveConfirm": "Retirer",
+    "engineInstallCta": "Installer · {{sizeMb}} Mo",
+    "engineDownloadingLabel": "Téléchargement…  {{pct}} %  ·  {{mbDone}} / {{sizeMb}} Mo",
+    "engineRetryCta": "Réessayer",
+    "voicesEmptyState": "Aucune voix trouvée.",
+    "kokoroDeviceNote": "Certaines voix ne fonctionnent pas sur tous les appareils.",
+    "systemNeedsInternet": "Demande internet",
+    "systemVoiceNumber": "Voix {{number}}",
+    "systemQualityEnhanced": "Améliorée",
+    "systemOnDeviceSection": "Sur ce téléphone",
+    "systemLanguagesLabel": "Langues",
+    "systemGetMoreVoices": "Obtenir d'autres voix",
+    "systemNoVoicesForLanguage": "Pas encore de voix pour cette langue sur ce téléphone : {{language}}.",
+    "systemIosSettingsHint": "Ajoutez des voix dans Réglages > Accessibilité > Contenu énoncé > Voix.",
+    "systemIosReadAndSpeakHint": "Ajoutez des voix dans Réglages > Accessibilité > Lire et énoncer > Voix.",
+    "systemLanguageSheetTitle": "Langue de la voix",
+    "systemLanguageSearchPlaceholder": "Chercher une langue",
+    "insufficientStorage": "Pas assez de place : libérez {{requiredMb}} Mo pour installer ce moteur ({{freeMb}} Mo disponibles)."
+  },
+  "voiceInput": {
+    "micLabel": "Dicter",
+    "recordingLabel": "Enregistrement",
+    "stopLabel": "Arrêter et transcrire",
+    "cancelLabel": "Annuler la dictée",
+    "transcribingLabel": "Transcription…",
+    "setupLabel": "Préparer la dictée",
+    "setupSheetTitle": "Préparer la dictée",
+    "setupSheetBody": "Un court téléchargement, puis vous dictez sans connexion.",
+    "settingTitle": "Dictée",
+    "settingDescription": "Touchez le micro dans le Chat pour dicter. La parole est transcrite sur votre appareil.",
+    "unsupportedDeviceHelper": "Cet appareil est un peu juste : la dictée peut être lente ou échouer.",
+    "spokenLanguageLabel": "Langue parlée",
+    "spokenLanguageAuto": "Reconnue automatiquement",
+    "spokenLanguageDetected": "Langue reconnue : {{language}}",
+    "resetLanguageCta": "Rétablir",
+    "recordingLanguageAuto": "Langue : auto",
+    "recordingLanguage": "Langue : {{code}} (touchez pour rétablir)",
+    "waitingForChatLabel": "La transcription suivra la réponse en cours…",
+    "tierNameBase": "Base",
+    "tierNameSmall": "Small",
+    "tierNameLargeTurbo": "Large Turbo",
+    "tierHintBase": "Par défaut, rapide",
+    "tierHintSmall": "Plus juste, plus lent. Meilleur hors de l'anglais",
+    "tierHintLargeTurbo": "Très lent sur la plupart des téléphones",
+    "tierSizeLabel": "{{sizeMb}} Mo",
+    "installCta": "Télécharger",
+    "downloadingLabel": "Téléchargement…",
+    "retryCta": "Réessayer",
+    "removeCta": "Retirer",
+    "useCta": "Utiliser",
+    "inUseLabel": "Utilisé",
+    "modelSectionHelper": "Sert à la dictée et au mode vocal.",
+    "errorPermissionDenied": "La dictée a besoin du micro.",
+    "errorPermissionBlocked": "L'accès au micro est bloqué. Autorisez-le dans les Réglages.",
+    "errorTranscribeFailed": "La transcription a échoué. Réessayez.",
+    "errorNotInstalled": "Téléchargez un modèle vocal pour dicter.",
+    "errorInsufficientMemory": "Ce modèle de Chat et la dictée demandent plus de mémoire que n'en a ce téléphone. Essayez un modèle plus petit.",
+    "memoryAlertTitle": "La mémoire est juste",
+    "memoryAlertBody": "La dictée demande de la mémoire en plus de ce modèle de Chat. L'application peut ralentir beaucoup, ou se fermer.",
+    "memoryAlertTryAnyway": "Essayer quand même",
+    "errorMicUnavailable": "Le micro ne répond pas. Réessayez, ou prenez un modèle de Chat plus petit.",
+    "errorTranscriptPartial": "Une partie de la dictée n'a pas pu être transcrite.",
+    "openSettingsLabel": "Ouvrir les Réglages",
+    "insufficientStorage": "Pas assez de place : libérez {{requiredMb}} Mo pour installer ce modèle ({{freeMb}} Mo disponibles)."
+  },
+  "voiceMode": {
+    "settingTitle": "Mode vocal",
+    "settingDescription": "Parlez avec le modèle et écoutez ses réponses.",
+    "unsupportedDeviceHelper": "Peut être lent sur ce téléphone.",
+    "startingTitle": "Démarrage",
+    "startingHint": "La reconnaissance de la parole et la voix se chargent. La première fois est un peu plus longue.",
+    "startFailed": "Le mode vocal n'a pas pu démarrer. Réessayez.",
+    "micFailed": "Le micro n'a pas répondu : le mode vocal s'est arrêté.",
+    "listeningTitle": "Je vous écoute",
+    "listeningHint": "Marquez une pause quand vous avez fini, ou touchez le nuage pour envoyer",
+    "thinkingTitle": "Réfléchit",
+    "thinkingHint": "Touchez le nuage pour annuler",
+    "speakingTitle": "Parle",
+    "speakingHint": "Touchez le nuage pour interrompre",
+    "mutedTitle": "Micro coupé",
+    "mutedHint": "Touchez le micro pour reprendre",
+    "errorTranscribe": "Je n'ai pas bien entendu. Réessayez.",
+    "errorReply": "La réponse n'est pas venue. Réessayez.",
+    "errorSpeech": "La réponse n'a pas pu être lue à voix haute.",
+    "pullDownHint": "Tirez vers le bas pour voir le Chat",
+    "showChatLabel": "Voir le Chat",
+    "swipeUpHint": "Glissez vers le haut pour le mode vocal",
+    "cloudLabel": "Nuage du mode vocal",
+    "openViewLabel": "Ouvrir le mode vocal",
+    "micSwitchLabel": "Micro",
+    "endLabel": "Quitter le mode vocal",
+    "setupTitle": "Préparer le mode vocal",
+    "setupBody": "Deux petits modèles tournent sur votre téléphone : vous parlez sans connexion.",
+    "sttRowTitle": "Reconnaissance de la parole",
+    "sttRowModel": "Whisper {{tier}} · {{size}}",
+    "sttProgress": "{{done}} sur {{total}}",
+    "sttDownloadFailed": "Le téléchargement a échoué. Réessayez.",
+    "installedLabel": "Installé",
+    "voiceRowTitle": "Voix",
+    "voiceRowReady": "{{voice}} · prête",
+    "voiceRowChoose": "Choisissez la voix qui lira les réponses.",
+    "voiceRowFileMissing": "{{voice}} n'est pas encore téléchargée. Continuez pour l'obtenir.",
+    "voiceRowFileFailed": "{{voice}} n'a pas pu être téléchargée. Connectez-vous à internet, puis réessayez.",
+    "chooseVoiceCta": "Choisir une voix",
+    "micNote": "L'accès au micro sera demandé ensuite.",
+    "micDenied": "Le mode vocal a besoin du micro.",
+    "continueCta": "Continuer",
+    "memoryTightTitle": "La mémoire est juste",
+    "memoryTightBody": "Le mode vocal garde trois modèles chargés à la fois. Sur ce téléphone, l'application peut être lente ou se fermer.",
+    "memoryWontFitTitle": "Pas assez de mémoire",
+    "memoryWontFitBody": "Ces modèles demandent plus de mémoire que n'en a ce téléphone. Prenez un modèle plus petit pour le mode vocal.",
+    "memoryChatRow": "Modèle de Chat · {{name}}",
+    "memorySttRowModel": "Reconnaissance de la parole · Whisper {{tier}}",
+    "memoryVoiceRow": "Voix · {{name}}",
+    "memoryNeeded": "Nécessaire",
+    "memoryNeededOfTotal": "{{needed}} sur {{total}} dans ce téléphone",
+    "continueAnywayCta": "Continuer quand même",
+    "chooseSmallerModelCta": "Prendre un modèle plus petit",
+    "startLabel": "Démarrer le mode vocal",
+    "teaserBody": "Parlez sans les mains. Helix répond à voix haute."
+  },
+  "downloadBanner": {
+    "titleByPal": "{{name}} se télécharge",
+    "titleByModel": "{{name}} se télécharge",
+    "extraInProgress": "et {{count}} de plus",
+    "failedTitle": "Le téléchargement n'est pas allé au bout",
+    "retry": "Réessayer"
+  },
+  "misc": {
+    "switchModelTitle": "Changer de modèle ?",
+    "switchModelMessage": "Passer à « {{name}} » pour ce persona ?",
+    "keepCurrentModel": "Garder l'actuel",
+    "switchModel": "Changer",
+    "exportErrorTitle": "Export impossible",
+    "importErrorTitle": "Import impossible",
+    "importSuccessTitle": "Import terminé",
+    "exportSessionFailed": "Ce Chat n'a pas pu être exporté.",
+    "exportAllSessionsFailed": "Vos Chats n'ont pas pu être exportés.",
+    "exportPersonasFailed": "Vos personas n'ont pas pu être exportés.",
+    "exportLegacyFailed": "Les anciens Chats n'ont pas pu être exportés. Le fichier n'existe peut-être plus.",
+    "editingMessage": "Modification du message",
+    "imagePreview": "Aperçu de l'image {{n}} sur {{total}}",
+    "removeImage": "Retirer l'image {{n}}",
+    "messageInput": "Votre message",
+    "addImage": "Ajouter une image",
+    "camera": "Appareil photo",
+    "selectPersona": "Choisir un persona",
+    "persona": "Persona :",
+    "personaNamed": "Persona ({{name}})",
+    "startVideo": "Démarrer l'analyse vidéo",
+    "off": "Non",
+    "unlimited": "Illimité",
+    "custom": "Personnalisé",
+    "defaultSetting": "Par défaut",
+    "fast": "Rapide",
+    "upgradingDatabase": "Mise à jour de vos données...",
+    "upgradingDatabaseDetail": "Ne fermez pas l'application, cela peut prendre un moment.",
+    "dateTag": "Date et heure du moment",
+    "dateTagDetail": "Remplies au moment de l'utilisation",
+    "dateTagInsert": "Appuyez pour insérer la date et l'heure du moment",
+    "selectParameter": "Choisir : {{name}}",
+    "requiredField": "{{name}} : obligatoire",
+    "filterByAuthor": "Filtrer par auteur",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "filters": "Filtres",
+    "view": "Affichage",
+    "resetDetail": "Les réglages des modèles (consigne, modèle de Chat, température, etc.) reprennent leurs valeurs par défaut.",
+    "resetKeeps": "Vos modèles téléchargés et vos propres fichiers restent en place.",
+    "templateMode": "Gabarit",
+    "systemPrompt": "Consigne",
+    "templateAdvanced": "Gabarit (avancé)",
+    "templateHelp": "Modifiez le gabarit brut. Les paramètres s'écrivent entre doubles accolades.",
+    "promptPending": "Remplissez les paramètres ci-dessus pour voir la consigne finale...",
+    "downloadModel": "Télécharger le modèle",
+    "offloadModel": "Décharger le modèle",
+    "loadModel": "Charger le modèle",
+    "personaNotFoundTitle": "Persona introuvable",
+    "personaNotFound": "« {{name}} » n'est pas sur ce téléphone. Il a peut-être été supprimé.",
+    "openChatErrorTitle": "Le Chat n'a pas pu s'ouvrir",
+    "generatingPreview": "Préparation de l'aperçu…",
+    "tokenOf": "Jeton {{name}}",
+    "usePrompt": "Utiliser la question : {{prompt}}",
+    "newTitle": "Nouveau titre",
+    "fieldRequired": "Ce champ est obligatoire",
+    "validNumber": "Entrez un nombre valide",
+    "valueBetween": "La valeur doit être comprise entre {{min}} et {{max}}",
+    "valueAtLeast": "La valeur doit être d'au moins {{min}}",
+    "valueAtMost": "La valeur doit être d'au plus {{max}}",
+    "fileSizeMismatch": "Le fichier du modèle n'a pas la taille attendue ({{actual}} au lieu de {{expected}}). Supprimez-le et téléchargez-le à nouveau.",
+    "integrityFailed": "Le fichier du modèle n'a pas pu être vérifié. Réessayez.",
+    "color": "Couleur",
+    "remote": "Distant"
   }
 }

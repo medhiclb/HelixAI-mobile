@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "La cámara sirve para leer el código QR de tu ordenador y para mostrar una imagen al modelo que elijas.";
+"NSMicrophoneUsageDescription" = "El micrófono sirve para dictar y hablar con la IA. Tu voz se transcribe en este teléfono.";
+"NSLocalNetworkUsageDescription" = "Helix se conecta a tu ordenador, cuando lo has vinculado, para usar sus modelos, tus Chats y Code.";
+"NSPhotoLibraryUsageDescription" = "Tus fotos solo sirven para adjuntar una imagen a un Chat, cuando tú lo pides.";
+"NSLocationWhenInUseUsageDescription" = "Helix nunca pide tu ubicación. Este aviso proviene de la biblioteca de la cámara.";
+"NSSiriUsageDescription" = "Siri sirve para hacer una pregunta a una de tus personas.";

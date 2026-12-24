@@ -1,0 +1,13 @@
+"Demander à un persona" = "Ask a persona";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "Ask one of your personas a question and get its answer";
+"Persona" = "Persona";
+"Le persona à interroger" = "The persona to ask";
+"Message" = "Message";
+"Votre question ou votre message" = "Your question or message";
+"Ouvrir un Chat" = "Open a Chat";
+"Ouvrir Helix et commencer un Chat avec un persona" = "Open Helix and start a Chat with a persona";
+"Le persona avec qui discuter" = "The persona to chat with";
+"Message à préparer (facultatif)" = "Message to prepare (optional)";
+"Écrivez un message pour le persona." = "Write a message for the persona.";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "No model is available. Download one in Helix.";
+"La réponse n'a pas pu être produite." = "The answer could not be generated.";

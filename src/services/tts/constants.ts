@@ -109,7 +109,7 @@ export const SUPERTONIC_MODEL_ESTIMATED_BYTES = 398_352_949;
  * iOS, hence the per-platform weights below.
  */
 export const KOKORO_MODEL_BASE_URL =
-  'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main';
+  'https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/1939ad2a8e416c0acfeecc08a694d14ef25f2231';
 
 /** Int8 weights, pinned to a revision (Android). */
 export const KOKORO_INT8_MODEL_URL =
@@ -148,7 +148,7 @@ export const KOKORO_MODEL_FILES: readonly KokoroModelFile[] = [
  * so both engines share one download origin.
  */
 export const TTS_DICT_URL =
-  'https://huggingface.co/datasets/palshub/phonemizer-dicts/resolve/main/en-us.bin';
+  'https://huggingface.co/datasets/palshub/phonemizer-dicts/resolve/2fde2c7911b0b2f950b208edc34331dd1fc70cf9/en-us.bin';
 
 /** Local filename for the IPA dict (saved inside each engine's model dir). */
 export const TTS_DICT_FILENAME = 'en-us.bin';
@@ -171,7 +171,7 @@ export const KOKORO_MODEL_ESTIMATED_BYTES =
 
 /** HuggingFace base URL for the Kitten nano-fp32 model. */
 export const KITTEN_MODEL_BASE_URL =
-  'https://huggingface.co/palshub/kitten-tts-nano-0.8-fp32/resolve/main';
+  'https://huggingface.co/palshub/kitten-tts-nano-0.8-fp32/resolve/a322cf5804a9beb5e270838c75d710894cce6706';
 
 /** Base URL for the Kitten per-voice JSON files (the HF manifest's `baseUrl`). */
 export const KITTEN_VOICES_BASE_URL = `${KITTEN_MODEL_BASE_URL}/voices`;

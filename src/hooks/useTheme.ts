@@ -43,7 +43,7 @@ export const useTheme = (): Theme => {
   if (cached === undefined) {
     cached = {
       ...paperTheme,
-      ...buildTheme({mode, language}),
+      ...buildTheme({mode}),
     } as Theme;
     byKey.set(key, cached);
   }

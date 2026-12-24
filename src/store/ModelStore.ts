@@ -51,12 +51,10 @@ import {isDraftOnlyModel, isDraftVerdictPending} from '../utils/mtp';
 import {readLocalGGUFTensorNames} from '../utils/ggufHeader';
 import {getOriginalModelName} from '../utils/formatters';
 import {stopQuietly} from '../utils/stopQuietly';
-import type {OnboardingPalModelEntry} from './onboarding/onboardingPals';
 
 import {downloadManager, DownloadCancelledError} from '../services/downloads';
 import {classify, ClassifyPlatform} from '../services/deviceRules/classify';
 import {deriveUrl, parseDeviceRules} from '../services/deviceRules/parse';
-import {fetchRules} from '../services/deviceRules/rules';
 import {readDeviceSignals} from '../services/deviceRules/signals';
 import {
   DeviceRules,
@@ -951,7 +949,6 @@ class ModelStore {
 
     // Upgrade past the bundled floor to the online rules override in the
     // background; reconcile (id-keyed, dedup) folds in any newer set.
-    this.upgradeToFetchedRules();
 
     await this.initializeGpuSettings(); // Should be awaited to ensure GPU settings are applied before initializing context
 
@@ -997,7 +994,11 @@ class ModelStore {
   ): {hfModel: HuggingFaceModel; modelFile: ModelFile} => {
     const modelFile: ModelFile = {
       rfilename: candidate.hfFilename,
-      url: deriveUrl(candidate.hfRepo, candidate.hfFilename),
+      url: deriveUrl(
+        candidate.hfRepo,
+        candidate.hfFilename,
+        candidate.hfRevision,
+      ),
       size: candidate.sizeBytes,
     };
     const siblings: ModelFile[] | undefined = candidate.mmproj
@@ -1008,6 +1009,7 @@ class ModelStore {
             url: deriveUrl(
               candidate.mmproj.hfRepo,
               candidate.mmproj.hfFilename,
+              candidate.mmproj.hfRevision,
             ),
             size: candidate.mmproj.sizeBytes,
           },
@@ -1028,7 +1030,7 @@ class ModelStore {
   private draftToStub = (draft: RuleDraft): Model => {
     const modelFile: ModelFile = {
       rfilename: draft.hfFilename,
-      url: deriveUrl(draft.hfRepo, draft.hfFilename),
+      url: deriveUrl(draft.hfRepo, draft.hfFilename, draft.hfRevision),
       size: draft.sizeBytes,
     };
     const hfModel = {
@@ -1115,32 +1117,6 @@ class ModelStore {
     } catch (error) {
       console.warn('[ModelStore] preset resolution failed:', error);
       return [];
-    }
-  };
-
-  // Fetch the online rules override and, if it parses to a usable rule set,
-  // re-classify and reconcile so the list upgrades past the bundled floor. Runs
-  // off the first-population path (fire-and-forget); any failure leaves the
-  // already-applied bundled presets in place.
-  private upgradeToFetchedRules = async (): Promise<void> => {
-    try {
-      const fetched = await fetchRules(DeviceInfo.getVersion());
-      if (!fetched) {
-        return;
-      }
-      const signals = await readDeviceSignals();
-      const tier = classify(
-        signals,
-        fetched.classifier,
-        Platform.OS as ClassifyPlatform,
-      );
-      runInAction(() => {
-        this.deviceTier = tier;
-        this.rulesVersion = fetched.rulesVersion;
-      });
-      this.reconcilePresets(this.resolvePresetModels(fetched, signals));
-    } catch (error) {
-      console.warn('[ModelStore] fetched-rules upgrade failed:', error);
     }
   };
 
@@ -3170,32 +3146,6 @@ class ModelStore {
 
     await this.refreshDownloadStatuses();
     return modelToReturn;
-  };
-
-  /**
-   * Lazy-register a curated onboarding-pal HF entry into `models`.
-   * Single writer for HF-origin onboarding picks; only call site is
-   * `useOnboardingHandlers.finish`. Synthesizes the minimal
-   * `{hfModel, modelFile}` pair and delegates to `addHFModel`, which
-   * provides idempotency. `siblings: []` keeps `isVisionRepo` false so
-   * no projection model materializes (text-only by design).
-   */
-  registerOnboardingPalModel = async (
-    entry: OnboardingPalModelEntry,
-  ): Promise<Model | undefined> => {
-    const modelFile: ModelFile = {
-      rfilename: entry.filename,
-      url: entry.downloadUrl,
-      size: entry.sizeBytes,
-    } as ModelFile;
-    const hfModel: HuggingFaceModel = {
-      id: entry.repo,
-      author: entry.author,
-      url: `https://huggingface.co/${entry.repo}`,
-      specs: {gguf: {total: entry.params}},
-      siblings: [] as ModelFile[],
-    } as HuggingFaceModel;
-    return this.addHFModel(hfModel, modelFile);
   };
 
   removeModelByFullPath = (fullPath: string) => {

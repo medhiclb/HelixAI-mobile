@@ -1,0 +1,13 @@
+"Demander à un persona" = "Спросить персонажа";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "Задайте вопрос одному из ваших персонажей и получите ответ";
+"Persona" = "Персонаж";
+"Le persona à interroger" = "Кому задать вопрос";
+"Message" = "Сообщение";
+"Votre question ou votre message" = "Ваш вопрос или сообщение";
+"Ouvrir un Chat" = "Открыть чат";
+"Ouvrir Helix et commencer un Chat avec un persona" = "Открыть Helix и начать чат с персонажем";
+"Le persona avec qui discuter" = "С кем вести чат";
+"Message à préparer (facultatif)" = "Заготовленное сообщение (необязательно)";
+"Écrivez un message pour le persona." = "Напишите сообщение персонажу.";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "Нет доступной модели. Скачайте её в Helix.";
+"La réponse n'a pas pu être produite." = "Не удалось создать ответ.";

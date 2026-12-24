@@ -34,7 +34,6 @@ describe('TTSSetupSheet (voice-led, single view)', () => {
     expect(getByTestId('tts-voice-picker')).toBeTruthy();
     expect(getByTestId('tts-engine-group-kitten')).toBeTruthy();
     expect(getByTestId('tts-engine-group-kokoro')).toBeTruthy();
-    expect(getByTestId('tts-engine-group-supertonic')).toBeTruthy();
     expect(getByTestId('tts-engine-group-system')).toBeTruthy();
   });
 

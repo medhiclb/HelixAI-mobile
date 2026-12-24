@@ -5,30 +5,25 @@ import {
 } from 'react-native-paper';
 
 import {Theme} from './types';
-import {
-  type Mode,
-  resolveTokens,
-  resolveTypographyForLocale,
-} from '../theme/tokens';
-import {type AvailableLanguage} from '../locales';
+import {type Mode, resolveTokens, typography} from '../theme/tokens';
 
 // Note: the previous `AppTheme` enum ({Light, Dark, X1}) is gone. x1 was
 // dead code (UIStore.colorScheme has been typed `'light' | 'dark'` for
 // some time). The builder takes a `Mode` from the tokens module directly.
 
 /**
- * Legacy Inter weight map. Preserved verbatim — `ChatInput/styles.ts`
+ * Legacy weight map. Preserved verbatim — `ChatInput/styles.ts`
  * still imports `fontStyles` directly; the export will be removed in a
  * later cleanup phase once consumers migrate to `theme.typography.*`.
  */
 export const fontStyles = {
-  regular: {fontFamily: 'Inter-Regular'},
-  medium: {fontFamily: 'Inter-Medium'},
-  bold: {fontFamily: 'Inter-Bold'},
-  thin: {fontFamily: 'Inter-Thin'},
-  light: {fontFamily: 'Inter-Light'},
-  semibold: {fontFamily: 'Inter-SemiBold'},
-  extraBold: {fontFamily: 'Inter-ExtraBold'},
+  regular: {fontFamily: 'PlusJakartaSans-Regular'},
+  medium: {fontFamily: 'PlusJakartaSans-Medium'},
+  bold: {fontFamily: 'PlusJakartaSans-Bold'},
+  thin: {fontFamily: 'PlusJakartaSans-Thin'},
+  light: {fontFamily: 'PlusJakartaSans-Light'},
+  semibold: {fontFamily: 'PlusJakartaSans-SemiBold'},
+  extraBold: {fontFamily: 'PlusJakartaSans-ExtraBold'},
 };
 
 const baseFontVariants = configureFonts({
@@ -75,10 +70,9 @@ const configuredFonts = configureFonts({
 });
 
 /**
- * Build a Theme for a given (mode, language) pair.
+ * Build a Theme for a given mode.
  *
- * `mode` selects the token binding (light vs dark). `language` selects the
- * locale-aware typography surface (Fraunces → Inter for non-Latin scripts).
+ * `mode` selects the token binding (light vs dark).
  *
  * The output is a superset:
  *   - `colors`: every MD3 key Paper expects, sourced from the tokens
@@ -97,16 +91,9 @@ const configuredFonts = configureFonts({
  * constructed from `configureFonts(...)` exactly as today, NOT derived
  * from `theme.typography.*`.
  */
-export const buildTheme = ({
-  mode,
-  language,
-}: {
-  mode: Mode;
-  language: AvailableLanguage;
-}): Theme => {
+export const buildTheme = ({mode}: {mode: Mode}): Theme => {
   const baseTheme = mode === 'dark' ? MD3DarkTheme : PaperLightTheme;
   const tokens = resolveTokens(mode);
-  const localeTypography = resolveTypographyForLocale(language);
 
   return {
     ...baseTheme,
@@ -225,7 +212,7 @@ export const buildTheme = ({
     },
     radius: tokens.radius,
     stroke: tokens.stroke,
-    typography: localeTypography,
+    typography: typography,
     icons: {},
   };
 };
@@ -233,5 +220,5 @@ export const buildTheme = ({
 // En-locale snapshot exports — used by jest fixtures and any non-React
 // caller that doesn't have access to `useTheme()`. Locale-swapped values
 // are only observable via the hook.
-export const lightTheme = buildTheme({mode: 'light', language: 'en'});
-export const darkTheme = buildTheme({mode: 'dark', language: 'en'});
+export const lightTheme = buildTheme({mode: 'light'});
+export const darkTheme = buildTheme({mode: 'dark'});

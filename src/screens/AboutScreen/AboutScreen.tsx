@@ -10,29 +10,23 @@ import {
 
 import DeviceInfo from 'react-native-device-info';
 import Clipboard from '@react-native-clipboard/clipboard';
-import {Text, Button, SegmentedButtons} from 'react-native-paper';
+import {Text, Button} from 'react-native-paper';
 import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {BuildInfo} from 'llama.rn';
 
-import {submitFeedback} from '../../api/feedback';
 import phononNotices from '../../assets/licenses/phononThirdPartyNotices.json';
 import {REPO_URL} from '../../config/urls';
 
-import {CopyIcon, GithubIcon, ChevronRightIcon} from '../../assets/icons';
+import {CopyIcon, GithubIcon} from '../../assets/icons';
 
-import {Sheet, TextInput} from '../../components';
+import {Sheet} from '../../components';
 import {useTheme} from '../../hooks';
 import {createStyles} from './styles';
 import {L10nContext} from '../../utils';
-import {uiStore} from '../../store';
 import {reflowNotice} from './reflowNotice';
 
 const GithubButtonIcon = ({color}: {color: string}) => (
   <GithubIcon stroke={color} />
-);
-
-const ChevronRightButtonIcon = ({color}: {color: string}) => (
-  <ChevronRightIcon stroke={color} />
 );
 
 export const AboutScreen: React.FC = () => {
@@ -40,7 +34,6 @@ export const AboutScreen: React.FC = () => {
   const insets = useSafeAreaInsets();
   const styles = createStyles(theme, insets);
   const l10n = useContext(L10nContext);
-  const [showFeedback, setShowFeedback] = useState(false);
   const [showNotices, setShowNotices] = useState(false);
   const noticeSections = useMemo(() => phononNotices.map(reflowNotice), []);
   const [legalItemTops, setLegalItemTops] = useState<Record<number, number>>(
@@ -48,7 +41,7 @@ export const AboutScreen: React.FC = () => {
   );
 
   const legalLinks: {
-    id: 'privacy' | 'terms' | 'notices';
+    id: 'privacy' | 'notices';
     label: string;
     role: 'link' | 'button';
     onPress: () => void;
@@ -58,13 +51,8 @@ export const AboutScreen: React.FC = () => {
       id: 'privacy',
       label: l10n.about.privacyPolicy,
       role: 'link',
-      onPress: () => Linking.openURL('https://pocketpal.dev/privacy-policy'),
-    },
-    {
-      id: 'terms',
-      label: l10n.about.termsOfService,
-      role: 'link',
-      onPress: () => Linking.openURL('https://pocketpal.dev/terms'),
+      onPress: () =>
+        Linking.openURL('https://helix-agence.fr/fr/terms-of-service'),
     },
     {
       id: 'notices',
@@ -79,12 +67,6 @@ export const AboutScreen: React.FC = () => {
     version: '',
     build: '',
   });
-
-  const [useCase, setUseCase] = useState('');
-  const [featureRequests, setFeatureRequests] = useState('');
-  const [generalFeedback, setGeneralFeedback] = useState('');
-  const [usageFrequency, setUsageFrequency] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   React.useEffect(() => {
     const version = DeviceInfo.getVersion();
@@ -104,36 +86,6 @@ export const AboutScreen: React.FC = () => {
     );
   };
 
-  const handleSubmit = async () => {
-    if (!useCase && !featureRequests && !generalFeedback) {
-      Alert.alert(l10n.feedback.validation.required);
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      await submitFeedback({
-        useCase,
-        featureRequests,
-        generalFeedback,
-        usageFrequency,
-      });
-      Alert.alert('Success', l10n.feedback.success);
-      setShowFeedback(false);
-      // Clear form
-      setUseCase('');
-      setFeatureRequests('');
-      setGeneralFeedback('');
-      setUsageFrequency('');
-    } catch (error) {
-      const errorMessage =
-        error instanceof Error ? error.message : l10n.feedback.error.general;
-      Alert.alert('Error', errorMessage);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
       <ScrollView contentContainerStyle={styles.container}>
@@ -141,7 +93,7 @@ export const AboutScreen: React.FC = () => {
           <View style={styles.header}>
             <View style={styles.headerContent}>
               <Text variant="titleLarge" style={styles.title}>
-                PocketPal AI
+                Helix
               </Text>
               <Text variant="bodyMedium" style={styles.description}>
                 {l10n.about.description}
@@ -178,29 +130,6 @@ export const AboutScreen: React.FC = () => {
               style={styles.actionButton}
               icon={GithubButtonIcon}>
               {l10n.about.githubButton}
-            </Button>
-            <Text style={styles.orText}>{l10n.about.orBy}</Text>
-            <Button
-              mode="outlined"
-              style={styles.actionButton}
-              contentStyle={styles.feedbackButtonContent}
-              icon={ChevronRightButtonIcon}
-              onPress={() => setShowFeedback(true)}>
-              {l10n.feedback.shareThoughtsButton}
-            </Button>
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.sectionTitle}>{l10n.about.tour}</Text>
-            <Text variant="bodyMedium" style={styles.description}>
-              {l10n.about.tourDescription}
-            </Text>
-            <Button
-              mode="outlined"
-              onPress={() => uiStore.replayOnboarding()}
-              style={styles.actionButton}
-              icon={ChevronRightButtonIcon}>
-              {l10n.about.showIntroButton}
             </Button>
           </View>
 
@@ -240,94 +169,6 @@ export const AboutScreen: React.FC = () => {
           </View>
         </View>
       </ScrollView>
-
-      <Sheet
-        title={l10n.feedback.title}
-        isVisible={showFeedback}
-        displayFullHeight
-        onClose={() => setShowFeedback(false)}>
-        <Sheet.ScrollView contentContainerStyle={styles.feedbackForm}>
-          <View style={styles.field}>
-            <Text style={styles.label}>{l10n.feedback.useCase.label}</Text>
-            <TextInput
-              defaultValue={useCase}
-              onChangeText={setUseCase}
-              placeholder={l10n.feedback.useCase.placeholder}
-              multiline
-              numberOfLines={4}
-            />
-          </View>
-
-          <View style={styles.field}>
-            <Text style={styles.label}>
-              {l10n.feedback.featureRequests.label}
-            </Text>
-            <TextInput
-              defaultValue={featureRequests}
-              onChangeText={setFeatureRequests}
-              placeholder={l10n.feedback.featureRequests.placeholder}
-              multiline
-              numberOfLines={4}
-            />
-          </View>
-
-          <View style={styles.field}>
-            <Text style={styles.label}>
-              {l10n.feedback.generalFeedback.label}
-            </Text>
-            <TextInput
-              defaultValue={generalFeedback}
-              onChangeText={setGeneralFeedback}
-              placeholder={l10n.feedback.generalFeedback.placeholder}
-              multiline
-              numberOfLines={4}
-            />
-          </View>
-
-          <View style={styles.field}>
-            <Text style={styles.label}>
-              {l10n.feedback.usageFrequency.label}
-            </Text>
-            <SegmentedButtons
-              value={usageFrequency}
-              onValueChange={setUsageFrequency}
-              buttons={[
-                {
-                  value: 'daily',
-                  label: l10n.feedback.usageFrequency.options.daily,
-                },
-                {
-                  value: 'weekly',
-                  label: l10n.feedback.usageFrequency.options.weekly,
-                },
-                {
-                  value: 'monthly',
-                  label: l10n.feedback.usageFrequency.options.monthly,
-                },
-                {
-                  value: 'rarely',
-                  label: l10n.feedback.usageFrequency.options.rarely,
-                },
-              ]}
-              style={styles.segmentedButtons}
-            />
-          </View>
-        </Sheet.ScrollView>
-        <Sheet.Actions>
-          <View style={styles.secondaryButtons}>
-            <Button mode="text" onPress={() => setShowFeedback(false)}>
-              {l10n.common.cancel}
-            </Button>
-          </View>
-          <Button
-            mode="contained"
-            onPress={handleSubmit}
-            loading={isSubmitting}
-            disabled={isSubmitting}>
-            {l10n.feedback.submit}
-          </Button>
-        </Sheet.Actions>
-      </Sheet>
 
       <Sheet
         title={l10n.about.openSourceNotices}

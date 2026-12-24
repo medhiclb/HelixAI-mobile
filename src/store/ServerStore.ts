@@ -17,7 +17,7 @@ import {toServerType} from '../utils/serverTypes';
 import {deriveListCapsMap} from '../api/servers';
 import {profileFor} from '../api/servers';
 
-const KEYCHAIN_SERVICE_PREFIX = 'pocketpal-server-';
+const KEYCHAIN_SERVICE_PREFIX = 'helix-serveur-';
 
 /** Minimum interval between auto-fetch cycles (ms) */
 const FETCH_THROTTLE_MS = 60000;

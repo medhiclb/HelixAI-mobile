@@ -41,7 +41,7 @@ describe('DynamicOptionField', () => {
       </TestWrapper>,
     );
 
-    expect(getByText('Select test option')).toBeTruthy();
+    expect(getByText('Choose: Test Option')).toBeTruthy();
   });
 
   it('should be disabled when disabled prop is true', () => {

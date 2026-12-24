@@ -9,7 +9,6 @@ import {
   View,
 } from 'react-native';
 
-import {oneOf} from '@flyerhq/react-native-link-preview';
 import {observer} from 'mobx-react';
 import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
 
@@ -44,6 +43,15 @@ const hapticOptions = {
 };
 
 const isKeyboardHidden = () => !Keyboard.isVisible();
+
+/** Rend avec la fonction fournie par l'appelant, sinon avec le rendu par défaut. */
+const oneOf =
+  <A extends unknown[]>(
+    rendu: ((...args: A) => React.ReactNode) | undefined,
+    defaut: React.ReactNode,
+  ) =>
+  (...args: A): React.ReactNode =>
+    rendu ? rendu(...args) : defaut;
 
 export interface MessageTopLevelProps extends TextMessageTopLevelProps {
   isActiveRun?: boolean;
@@ -125,7 +133,6 @@ export const Message = observer(
     messageWidth,
     onMessageMenuPress,
     onMessagePress,
-    onPreviewDataFetched,
     renderBubble,
     renderCustomMessage,
     renderFileMessage,
@@ -136,7 +143,6 @@ export const Message = observer(
     showName,
     showStatus,
     showUserAvatars,
-    usePreviewData,
   }: MessageProps) => {
     const user = React.useContext(UserContext);
     const l10n = React.useContext(L10nContext);
@@ -282,9 +288,7 @@ export const Message = observer(
                 enableAnimation,
                 message,
                 messageWidth,
-                onPreviewDataFetched,
                 showName,
-                usePreviewData,
               }}
             />,
           )(
@@ -330,9 +334,7 @@ export const Message = observer(
             enableAnimation={enableAnimation}
             message={turn}
             messageWidth={messageWidth}
-            onPreviewDataFetched={onPreviewDataFetched}
             showName={showNameForBlock}
-            usePreviewData={usePreviewData}
             step={stepFragment}
           />
         );

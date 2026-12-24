@@ -5,7 +5,7 @@
  * runtime dependency is `colorUtils` (pure utility — not React/Paper/MobX).
  *
  * Mode is selected by binding (light vs dark), not by mutation. Locale
- * fallback (Fraunces → Inter for non-Latin scripts) lives in the theme
+ * fallback (system face for scripts the brand font lacks) lives in the theme
  * builder (`useTheme()`) so components remain locale-agnostic.
  */
 import {lightColors, darkColors} from './colors';
@@ -51,13 +51,7 @@ export type {
   TypographyStyle,
 } from './types';
 
-export {
-  FONT_FAMILIES,
-  NON_LATIN_LOCALES,
-  typography,
-  typographyForLocale,
-  resolveTypographyForLocale,
-} from './typography';
+export {FONT_FAMILIES, typography} from './typography';
 
 export {lightColors, darkColors} from './colors';
 export {spacing} from './spacing';

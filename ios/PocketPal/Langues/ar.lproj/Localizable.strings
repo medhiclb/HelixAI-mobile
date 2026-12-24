@@ -1,0 +1,13 @@
+"Demander à un persona" = "اسأل شخصية";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "اطرح سؤالًا على إحدى شخصياتك واحصل على إجابتها";
+"Persona" = "شخصية";
+"Le persona à interroger" = "الشخصية التي ستسألها";
+"Message" = "رسالة";
+"Votre question ou votre message" = "سؤالك أو رسالتك";
+"Ouvrir un Chat" = "افتح Chat";
+"Ouvrir Helix et commencer un Chat avec un persona" = "افتح Helix وابدأ Chat مع شخصية";
+"Le persona avec qui discuter" = "الشخصية التي ستحادثها";
+"Message à préparer (facultatif)" = "رسالة مُعدّة مسبقًا (اختياري)";
+"Écrivez un message pour le persona." = "اكتب رسالة للشخصية.";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "لا يوجد نموذج متاح. نزّل نموذجًا في Helix.";
+"La réponse n'a pas pu être produite." = "تعذّر إنشاء الإجابة.";

@@ -81,10 +81,11 @@ describe('VoicePickerView', () => {
   });
 
   it('renders one engine group per neural engine', () => {
-    const {getByTestId} = renderView();
+    const {getByTestId, queryByTestId} = renderView();
     expect(getByTestId('tts-engine-group-kitten')).toBeTruthy();
     expect(getByTestId('tts-engine-group-kokoro')).toBeTruthy();
-    expect(getByTestId('tts-engine-group-supertonic')).toBeTruthy();
+    // Supertonic est sous OpenRAIL-M : Helix ne le propose pas.
+    expect(queryByTestId('tts-engine-group-supertonic')).toBeNull();
   });
 
   describe('System voices', () => {
@@ -636,7 +637,6 @@ describe('VoicePickerView', () => {
         'tts-engine-group-phonon',
         'tts-engine-group-kitten',
         'tts-engine-group-kokoro',
-        'tts-engine-group-supertonic',
         'tts-engine-group-system',
       ]);
       fireEvent.press(getByTestId('tts-engine-group-toggle-phonon'));
@@ -654,14 +654,13 @@ describe('VoicePickerView', () => {
       ).toEqual([
         'tts-engine-group-kitten',
         'tts-engine-group-kokoro',
-        'tts-engine-group-supertonic',
         'tts-engine-group-system',
       ]);
 
       expect(queryByTestId('tts-engine-group-phonon')).toBeNull();
       expect(queryByTestId('tts-phonon-credit')).toBeNull();
       expect(queryByText(/phonon/i)).toBeNull();
-      expect(getEngineGroupCount(queryByTestId)).toBe(3);
+      expect(getEngineGroupCount(queryByTestId)).toBe(2);
     });
 
     it('shows download progress against its 64 MB size', () => {

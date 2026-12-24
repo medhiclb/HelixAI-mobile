@@ -16,7 +16,7 @@ describe('network utilities', () => {
       const result = await checkConnectivity();
 
       expect(result).toBe(true);
-      expect(mockedAxios.head).toHaveBeenCalledWith('https://www.google.com', {
+      expect(mockedAxios.head).toHaveBeenCalledWith('https://huggingface.co', {
         timeout: 5000,
       });
     });
@@ -34,7 +34,7 @@ describe('network utilities', () => {
 
       await checkConnectivity(3000);
 
-      expect(mockedAxios.head).toHaveBeenCalledWith('https://www.google.com', {
+      expect(mockedAxios.head).toHaveBeenCalledWith('https://huggingface.co', {
         timeout: 3000,
       });
     });

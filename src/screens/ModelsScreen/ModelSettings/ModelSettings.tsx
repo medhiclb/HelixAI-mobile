@@ -16,6 +16,7 @@ import {ChatTemplatePicker} from '../ChatTemplatePicker';
 import {ChatTemplateConfig} from '../../../utils/types';
 import {Sheet} from '../../../components/Sheet';
 import {L10nContext} from '../../../utils';
+import {t} from '../../../locales';
 import {CompletionParams} from '../../../utils/completionTypes';
 
 interface ModelSettingsProps {
@@ -106,7 +107,7 @@ export const ModelSettings: React.FC<ModelSettingsProps> = ({
       </View>
       {isEnabled && tokenName && (
         <TextInput
-          placeholder={`${label} Token`}
+          placeholder={t(l10n.misc.tokenOf, {name: label})}
           value={token}
           onChangeText={text => onChange(tokenName, text)}
           testID={`${testID}-input`}

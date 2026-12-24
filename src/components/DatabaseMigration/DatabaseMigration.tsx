@@ -3,8 +3,10 @@ import {View, ActivityIndicator, Text, StyleSheet} from 'react-native';
 import {observer} from 'mobx-react-lite';
 import {chatSessionStore} from '../../store/ChatSessionStore';
 import {useTheme} from '../../hooks';
+import {L10nContext} from '../../utils';
 
 export const DatabaseMigration = observer(() => {
+  const l10n = React.useContext(L10nContext);
   const theme = useTheme();
 
   if (!chatSessionStore.isMigrating) {
@@ -16,10 +18,10 @@ export const DatabaseMigration = observer(() => {
       style={[styles.container, {backgroundColor: theme.colors.background}]}>
       <ActivityIndicator size="large" color={theme.colors.primary} />
       <Text style={[styles.text, {color: theme.colors.text}]}>
-        Upgrading database...
+        {l10n.misc.upgradingDatabase}
       </Text>
       <Text style={[styles.subText, {color: theme.colors.textSecondary}]}>
-        Please don't close the app. This may take a moment.
+        {l10n.misc.upgradingDatabaseDetail}
       </Text>
     </View>
   );

@@ -1,3 +1,4 @@
+import {uiStore} from '../../store/UIStore';
 import {defaultCompletionParams} from '../completionSettingsVersions';
 import {
   isLegacyQuantization,
@@ -7,6 +8,9 @@ import {
 } from '../modelSettings';
 
 describe('modelSettings', () => {
+  // Les messages suivent la langue de l'application : on la fixe pour les lire.
+  beforeAll(() => uiStore.setLanguage('en'));
+
   describe('isLegacyQuantization', () => {
     it('returns true for filenames containing legacy quantization patterns', () => {
       expect(isLegacyQuantization('model-Q4_0_4_8.gguf')).toBe(true);

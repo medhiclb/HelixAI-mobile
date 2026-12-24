@@ -5,6 +5,8 @@ import {Controller, useFormContext} from 'react-hook-form';
 
 import type {ParameterDefinition} from '../../types/pal';
 import {useTheme} from '../../hooks';
+import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 import {createStyles} from './styles';
 import {TextInput} from '../TextInput';
 
@@ -19,6 +21,7 @@ export const DynamicTextField: React.FC<DynamicTextFieldProps> = ({
   disabled = false,
   error,
 }) => {
+  const l10n = React.useContext(L10nContext);
   const theme = useTheme();
   const styles = createStyles(theme);
   const {control} = useFormContext();
@@ -37,7 +40,7 @@ export const DynamicTextField: React.FC<DynamicTextFieldProps> = ({
         name={parameter.key}
         rules={{
           required: parameter.required
-            ? `${parameter.label} is required`
+            ? t(l10n.misc.requiredField, {name: parameter.label})
             : false,
         }}
         render={({field: {onChange, value}}) => (

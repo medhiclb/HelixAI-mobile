@@ -152,14 +152,6 @@ export const createStyles = (theme: Theme) =>
       alignItems: 'center',
       justifyContent: 'center',
     },
-    teaserSheetContent: {
-      paddingTop: 44,
-    },
-    teaserBody: {
-      color: theme.colors.onSurfaceVariant,
-      paddingHorizontal: 16,
-      paddingBottom: 8,
-    },
     keySheetActions: {
       width: '100%',
       flexDirection: 'row',

@@ -8,12 +8,15 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 
 import {useTheme} from '../../hooks';
 import {createStyles} from './styles';
-import {PlusDrawerItem} from './PlusDrawerItem/PlusDrawerItem';
-import {chatSessionStore, SessionMetaData} from '../../store';
+import {chatSessionStore, SessionMetaData, uiStore} from '../../store';
+import {texte} from '../../helix/i18n';
 import {Menu, RenameModal, Checkbox} from '..';
 import {
   BenchmarkIcon,
   ChatIcon,
+  ClockFastForwardIcon,
+  CodeIcon,
+  CpuChipIcon,
   EditIcon,
   ModelIcon,
   PalIcon,
@@ -27,7 +30,6 @@ import {L10nContext} from '../../utils';
 import {t} from '../../locales';
 import {ROUTES} from '../../utils/navigationConstants';
 import {exportChatSession} from '../../utils/exportUtils';
-import {openPlus} from '../../services/plus/gate';
 
 // Check if app is in debug mode
 const isDebugMode = __DEV__;
@@ -543,11 +545,66 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
       ],
     );
 
+    const langue = uiStore.language;
     // List header with main menu items
     const ListHeaderComponent = React.useMemo(
       () => (
-        <View>
-          <Drawer.Section showDivider={false}>
+        <View key={langue}>
+          <Drawer.Section showDivider={false} title={texte('lieu.ordinateur')}>
+            <Drawer.Item
+              label={texte('menu.ordinateur')}
+              icon={() => (
+                <CpuChipIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.ORDINATEUR)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-ordinateur"
+            />
+            <Drawer.Item
+              label={texte('menu.chats')}
+              icon={() => (
+                <ChatIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.CHATS_PC)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-chats-pc"
+            />
+            <Drawer.Item
+              label={texte('menu.code')}
+              icon={() => (
+                <CodeIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.CODE_PC)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-code-pc"
+            />
+            <Drawer.Item
+              label={texte('menu.taches')}
+              icon={() => (
+                <ClockFastForwardIcon
+                  width={24}
+                  height={24}
+                  stroke={theme.colors.primary}
+                />
+              )}
+              onPress={() => navigateTo(ROUTES.TACHES_PC)}
+              style={styles.menuDrawerItem}
+              testID="drawer-item-taches-pc"
+            />
+          </Drawer.Section>
+          <Drawer.Section showDivider={false} title={texte('lieu.telephone')}>
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.chat}
               icon={() => <ChatIcon stroke={theme.colors.primary} />}
@@ -556,7 +613,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               testID="drawer-item-chat"
             />
             <Drawer.Item
-              label={l10n.components.sidebarContent.menuItems.pals}
+              label={texte('menu.personas')}
               icon={() => <PalIcon stroke={theme.colors.primary} />}
               onPress={() => navigateTo(ROUTES.PALS)}
               style={styles.menuDrawerItem}
@@ -589,12 +646,6 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
               style={styles.menuDrawerItem}
               testID="drawer-item-settings"
             />
-            <PlusDrawerItem
-              onPress={() => {
-                props.navigation.closeDrawer();
-                openPlus();
-              }}
-            />
             <Drawer.Item
               label={l10n.components.sidebarContent.menuItems.appInfo}
               icon={() => (
@@ -626,7 +677,7 @@ export const SidebarContent: React.FC<DrawerContentComponentProps> = observer(
           <Divider style={styles.divider} />
         </View>
       ),
-      [l10n, theme, styles, navigateTo, props.navigation],
+      [l10n, langue, theme, styles, navigateTo],
     );
 
     return (

@@ -47,8 +47,8 @@ class MainActivity : ReactActivity() {
   /**
    * Forward warm-launch deep-link intents to React Native. Under
    * launchMode="singleTask" the OS reuses this activity instance, so without
-   * setIntent(intent) RN's Linking 'url' event never fires for the hub/run
-   * deep link.
+   * setIntent(intent) RN's Linking 'url' event never fires for the
+   * computer link.
    */
   override fun onNewIntent(intent: Intent) {
       super.onNewIntent(intent)

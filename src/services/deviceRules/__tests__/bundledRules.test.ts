@@ -6,19 +6,15 @@ import {Tier} from '../types';
 
 const TIERS: Tier[] = ['low', 'mid', 'high', 'flagship'];
 
-type Gateable = {min_app_version?: unknown};
-type RawCandidate = Gateable & {
+type RawCandidate = {
   model: string;
-  draft?: Gateable;
-  mmproj?: Gateable;
+  draft?: unknown;
+  mmproj?: unknown;
 };
 
 const rawCandidatesOf = (raw: unknown, tier: Tier): RawCandidate[] =>
   (raw as {tiers: Record<Tier, {candidates: RawCandidate[]}>}).tiers[tier]
     .candidates;
-
-const isGated = (value: Gateable | undefined): boolean =>
-  value?.min_app_version !== undefined;
 
 describe.each([
   ['android', androidBundledRules],
@@ -42,31 +38,12 @@ describe.each([
     }
   });
 
-  it('drops only the gated candidates under an unknown app version', () => {
-    const shipped = parseDeviceRules(raw, shippedVersion);
-    const unknown = parseDeviceRules(raw, 'unknown');
+  // Les versions de Helix ne suivent pas celles de PocketPal : une condition
+  // reprise telle quelle retirerait des modèles de la liste sans rien dire.
+  it('carries no version condition and at least one model per tier', () => {
+    expect(JSON.stringify(raw)).not.toContain('min_app_version');
     for (const tier of TIERS) {
-      const rawCandidates = rawCandidatesOf(raw, tier);
-      expect(unknown.tiers[tier].models).toEqual(
-        shipped.tiers[tier].models.filter(
-          (_m, i) => !isGated(rawCandidates[i]),
-        ),
-      );
-    }
-  });
-
-  it('gates no mmproj or draft', () => {
-    for (const tier of TIERS) {
-      for (const c of rawCandidatesOf(raw, tier)) {
-        expect(isGated(c.mmproj)).toBe(false);
-        expect(isGated(c.draft)).toBe(false);
-      }
-    }
-  });
-
-  it('keeps an ungated candidate in every tier', () => {
-    for (const tier of TIERS) {
-      expect(rawCandidatesOf(raw, tier).some(c => !isGated(c))).toBe(true);
+      expect(rawCandidatesOf(raw, tier).length).toBeGreaterThan(0);
     }
   });
 });

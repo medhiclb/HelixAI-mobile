@@ -9,14 +9,11 @@ import {useEffect, useCallback} from 'react';
 import {Alert, Linking} from 'react-native';
 import {useNavigation} from '@react-navigation/native';
 import {deepLinkService, DeepLinkParams} from '../services/DeepLinkService';
-import {isHubLink, parseHubRunURL} from '../services/hubRunLink';
+import {liaisonStore} from '../helix/etat/liaison';
+import {estLienHelix} from '../helix/lien';
 import {chatSessionStore, palStore, deepLinkStore, uiStore} from '../store';
+import {t} from '../locales';
 import {ROUTES} from '../utils/navigationConstants';
-import {
-  isBenchmarkRunnerUrl,
-  parseBenchmarkAutostart,
-} from '../__automation__/benchmarkRoute';
-import {isPlusFeatureUrl} from '../__automation__/plusFeatureRoute';
 
 /**
  * Hook for handling deep link navigation
@@ -27,6 +24,7 @@ export const useDeepLinking = () => {
 
   const handleChatDeepLink = useCallback(
     async (palId: string, palName?: string, message?: string) => {
+      const {l10n} = uiStore;
       try {
         // Find the pal
         const pal = palStore.pals.find(p => p.id === palId);
@@ -36,9 +34,9 @@ export const useDeepLinking = () => {
 
           // Show user-friendly error message
           Alert.alert(
-            'Pal Not Found',
-            `The pal "${palName || palId}" could not be found. It may have been deleted or is not available on this device.`,
-            [{text: 'OK'}],
+            l10n.misc.personaNotFoundTitle,
+            t(l10n.misc.personaNotFound, {name: palName || palId}),
+            [{text: l10n.common.ok}],
           );
           return;
         }
@@ -57,45 +55,21 @@ export const useDeepLinking = () => {
         console.error('Error handling chat deep link:', error);
 
         // Show user-friendly error message
-        Alert.alert(
-          'Error Opening Chat',
-          'An error occurred while trying to open the chat. Please try again.',
-          [{text: 'OK'}],
-        );
+        Alert.alert(l10n.misc.openChatErrorTitle, l10n.errors.unexpectedError, [
+          {text: l10n.common.ok},
+        ]);
       }
     },
     [navigation],
   );
 
-  // Validates a raw hub/run URL and, if valid, parks it for the sheet host to
-  // present. Shared by the iOS native-emitter and Android prod Linking paths.
-  // An invalid link surfaces a message and writes nothing (validation precedes
-  // side effects).
-  const handleHubRunLink = useCallback((url: string) => {
-    const request = parseHubRunURL(url);
-    if (!request) {
-      Alert.alert(
-        uiStore.l10n.models.hubRun.invalidLinkTitle,
-        uiStore.l10n.models.hubRun.invalidLinkMessage,
-        [{text: uiStore.l10n.common.ok}],
-      );
-      return;
-    }
-    deepLinkStore.setPendingHubRun(request);
-  }, []);
-
   const handleDeepLink = useCallback(
     async (params: DeepLinkParams) => {
-      console.log('Handling deep link:', params);
-
-      // Automation-bridge dispatch (E2E-only). DCE-stripped in prod because
-      // __E2E__ inlines to false and the require() inside the gate is never
-      // reached. See src/__automation__/deepLink.ts.
-      if (__E2E__) {
-        const {dispatchAutomationDeepLink} = require('../__automation__');
-        if (await dispatchAutomationDeepLink(params, navigation)) {
-          return;
-        }
+      // Le lien d'un ordinateur porte un code qui vaut une séance : il va à la
+      // page qui demande l'accord, et ne s'écrit dans aucun journal.
+      if (estLienHelix(params.url)) {
+        liaisonStore.recevoirLien(params.url);
+        return;
       }
 
       // Handle chat deep links
@@ -106,67 +80,9 @@ export const useDeepLinking = () => {
           await handleChatDeepLink(palId, palName, message);
         }
       }
-
-      // Handle hub/run download deep links (iOS native-emitter path). Only the
-      // exact hub/run route is handled; unknown hub paths are ignored silently,
-      // matching the prod Linking path.
-      if (isHubLink(params.url)) {
-        handleHubRunLink(params.url);
-      }
     },
-    [handleChatDeepLink, handleHubRunLink, navigation],
+    [handleChatDeepLink],
   );
-
-  // E2E-only routing for the benchmark runner and the Plus test feature.
-  // Two paths:
-  //   1. Cold launch — Linking.getInitialURL() reads the launching intent's
-  //      data URI; no MainActivity onNewIntent override needed.
-  //   2. Warm launch — WDIO's `mobile: deepLink` driver command delivers the
-  //      URL after the app has already started (fullReset re-installs the
-  //      APK but the activity is launched before the test sends the deep
-  //      link), so Android routes it as a warm 'url' event. Without the
-  //      addEventListener path, the spec's `bench-run-button` wait would
-  //      hang because the runner screen never mounts.
-  // The whole effect is gated by __E2E__; in prod, the body is unreachable
-  // and DCE-stripped by Hermes.
-  useEffect(() => {
-    if (!__E2E__) {
-      return;
-    }
-    const routeE2eScreen = (url: string | null | undefined) => {
-      if (isBenchmarkRunnerUrl(url)) {
-        // Resolve autostart from the same raw URL the gate matched, via the
-        // shared helper, so cold-launch (getInitialURL) and warm-launch
-        // ('url' event) deliveries — and the iOS dispatchAutomationDeepLink
-        // path — cannot diverge in truthiness. A bare bench URL resolves
-        // false, so the screen stays idle exactly as before.
-        (navigation as any).navigate(ROUTES.BENCHMARK_RUNNER, {
-          autostart: parseBenchmarkAutostart(url),
-        });
-      } else if (isPlusFeatureUrl(url)) {
-        (navigation as any).navigate(ROUTES.PLUS_TEST_FEATURE);
-      }
-    };
-    Linking.getInitialURL()
-      .then(routeE2eScreen)
-      .catch(() => {
-        // getInitialURL rejects on some surfaces; warm-state listener still
-        // covers WDIO's deepLink command.
-      });
-    // Defensive: addEventListener is at the RN native bridge edge. If it
-    // ever throws synchronously the cold-launch path above already ran, so
-    // we contain the error and skip the cleanup return rather than tearing
-    // down the rest of the hook's lifecycle.
-    let sub: {remove: () => void} | null = null;
-    try {
-      sub = Linking.addEventListener('url', ({url}) => routeE2eScreen(url));
-    } catch {
-      sub = null;
-    }
-    return () => {
-      sub?.remove();
-    };
-  }, [navigation]);
 
   useEffect(() => {
     // Initialize deep link service
@@ -182,18 +98,14 @@ export const useDeepLinking = () => {
     };
   }, [handleDeepLink]);
 
-  // Prod, always-on delivery for the hub/run route. iOS arrives via the native
-  // emitter above; Android prod has no native deep-link bridge, so this RN
-  // Linking path (cold getInitialURL + warm 'url' event) is the only delivery.
-  // Gated by isHubLink so non-hub URLs (chat, e2e/benchmark, memory) and unknown
-  // hub paths are ignored silently — only the exact hub/run route reaches
-  // handleHubRunLink, matching the native emitter path. A malformed hub/run
-  // payload still alerts.
+  // Android n'a pas de module à nous pour les liens : `Linking` les donne, au
+  // lancement comme application ouverte. Sur iOS ils arrivent par le module
+  // ci-dessus ; un même lien reçu deux fois ne demande l'accord qu'une fois.
   useEffect(() => {
     Linking.getInitialURL()
       .then(url => {
-        if (url && isHubLink(url)) {
-          handleHubRunLink(url);
+        if (url && estLienHelix(url)) {
+          liaisonStore.recevoirLien(url);
         }
       })
       .catch(() => {
@@ -205,8 +117,8 @@ export const useDeepLinking = () => {
     let sub: {remove: () => void} | null = null;
     try {
       sub = Linking.addEventListener('url', ({url}) => {
-        if (url && isHubLink(url)) {
-          handleHubRunLink(url);
+        if (url && estLienHelix(url)) {
+          liaisonStore.recevoirLien(url);
         }
       });
     } catch {
@@ -216,20 +128,7 @@ export const useDeepLinking = () => {
     return () => {
       sub?.remove();
     };
-  }, [handleHubRunLink]);
-};
-
-/**
- * Hook for the hub/run landing-sheet host. Reads the parked request and clears
- * it once the sheet is dismissed (single-writer clear / consumed-once).
- */
-export const useHubRunSheet = () => {
-  return {
-    pendingHubRun: deepLinkStore.pendingHubRun,
-    clearPendingHubRun: () => {
-      deepLinkStore.clearPendingHubRun();
-    },
-  };
+  }, []);
 };
 
 /**

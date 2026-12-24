@@ -14,22 +14,21 @@ struct PocketPalShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: AskPalIntent(),
             phrases: [
+                "Demander à \(.applicationName)",
+                "Question pour \(.applicationName)",
                 "Ask \(.applicationName)",
-                "Ask my \(.applicationName) pal",
-                "Question for \(.applicationName)",
             ],
-            shortTitle: "Ask Pal",
+            shortTitle: "Demander à un persona",
             systemImageName: "message.fill"
         )
         
         AppShortcut(
             intent: OpenPalChatIntent(),
             phrases: [
-                "Open \(.applicationName) chat",
-                "Chat with my pal in \(.applicationName)",
-                "Start \(.applicationName) conversation",
+                "Ouvrir un Chat dans \(.applicationName)",
+                "Open a \(.applicationName) chat",
             ],
-            shortTitle: "Open Chat",
+            shortTitle: "Ouvrir un Chat",
             systemImageName: "bubble.left.and.bubble.right.fill"
         )
     }

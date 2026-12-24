@@ -1,0 +1,13 @@
+"Demander à un persona" = "ペルソナに質問";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "ペルソナに質問し、答えを受け取ります";
+"Persona" = "ペルソナ";
+"Le persona à interroger" = "質問する相手のペルソナ";
+"Message" = "メッセージ";
+"Votre question ou votre message" = "質問またはメッセージ";
+"Ouvrir un Chat" = "Chatを開く";
+"Ouvrir Helix et commencer un Chat avec un persona" = "Helixを開き、ペルソナとChatを始めます";
+"Le persona avec qui discuter" = "Chatの相手のペルソナ";
+"Message à préparer (facultatif)" = "用意しておくメッセージ（任意）";
+"Écrivez un message pour le persona." = "ペルソナへのメッセージを入力してください。";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "使えるモデルがありません。Helixでダウンロードしてください。";
+"La réponse n'a pas pu être produite." = "回答を作成できませんでした。";

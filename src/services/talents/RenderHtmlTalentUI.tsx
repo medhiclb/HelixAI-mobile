@@ -6,6 +6,7 @@ import {styles as pendingStyles} from '../../components/TalentSurface/styles';
 
 import {TalentUI} from './TalentUIRegistry';
 import {TalentResult} from './types';
+import {uiStore} from '../../store/UIStore';
 
 export class RenderHtmlTalentUI implements TalentUI {
   readonly name = 'render_html';
@@ -20,7 +21,9 @@ export class RenderHtmlTalentUI implements TalentUI {
   renderPending(): React.ReactNode {
     return (
       <View testID="talent-call-pending" style={pendingStyles.pendingContainer}>
-        <Text style={pendingStyles.pendingText}>Generating preview…</Text>
+        <Text style={pendingStyles.pendingText}>
+          {uiStore.l10n.misc.generatingPreview}
+        </Text>
       </View>
     );
   }

@@ -5,6 +5,8 @@ import {Controller, useFormContext} from 'react-hook-form';
 import type {ParameterDefinition} from '../../types/pal';
 
 import {Selector, SelectorOption} from '..';
+import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 
 interface DynamicOptionFieldProps {
   parameter: ParameterDefinition;
@@ -20,6 +22,7 @@ export const DynamicOptionField: React.FC<DynamicOptionFieldProps> = ({
   disabled = false,
   error,
 }) => {
+  const l10n = React.useContext(L10nContext);
   const {control} = useFormContext();
 
   // Convert parameter options to selector options
@@ -33,7 +36,9 @@ export const DynamicOptionField: React.FC<DynamicOptionFieldProps> = ({
       control={control}
       name={parameter.key}
       rules={{
-        required: parameter.required ? `${parameter.label} is required` : false,
+        required: parameter.required
+          ? t(l10n.misc.requiredField, {name: parameter.label})
+          : false,
       }}
       render={({field: {onChange, value}}) => (
         <Selector
@@ -42,7 +47,7 @@ export const DynamicOptionField: React.FC<DynamicOptionFieldProps> = ({
           onChange={onChange}
           label={parameter.label}
           sublabel={parameter.description}
-          placeholder={`Select ${parameter.label.toLowerCase()}`}
+          placeholder={t(l10n.misc.selectParameter, {name: parameter.label})}
           disabled={disabled}
           required={parameter.required}
           error={!!error}

@@ -821,7 +821,7 @@ describe('DownloadManager', () => {
     expect(RNFS.downloadFile).toHaveBeenCalledWith(
       expect.objectContaining({
         headers: expect.objectContaining({
-          'User-Agent': 'PocketPal/1.0.0 (ai.pocketpal)',
+          'User-Agent': 'Helix/1.0.0',
         }),
       }),
     );

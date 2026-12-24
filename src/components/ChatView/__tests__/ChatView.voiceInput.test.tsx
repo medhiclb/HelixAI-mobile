@@ -149,7 +149,7 @@ describe('ChatView voice-input append seam', () => {
     });
 
     expect(getByTestId('asr-error-snackbar')).toBeTruthy();
-    expect(getByText("Couldn't transcribe — please try again.")).toBeTruthy();
+    expect(getByText("Couldn't transcribe: please try again.")).toBeTruthy();
   });
 
   it('explains a refusal for lack of memory', () => {
@@ -222,7 +222,6 @@ describe('ChatView voice mode', () => {
 
   beforeEach(() => {
     (voiceModeStore as any).reset();
-    voiceModeStore.setUnlockOverride(true);
     runInAction(() => {
       modelStore.deviceTier = 'high';
       asrStore.captureState = 'idle';

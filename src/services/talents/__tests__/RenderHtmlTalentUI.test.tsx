@@ -1,6 +1,7 @@
 import React from 'react';
 
 import {render} from '../../../../jest/test-utils';
+import {uiStore} from '../../../store/UIStore';
 import {RenderHtmlTalentUI} from '../RenderHtmlTalentUI';
 
 jest.mock('../../../components/HtmlPreviewBubble', () => ({
@@ -78,7 +79,7 @@ describe('RenderHtmlTalentUI', () => {
       const node = ui.renderPending();
       const {getByTestId, getByText} = render(<>{node}</>);
       expect(getByTestId('talent-call-pending')).toBeTruthy();
-      expect(getByText('Generating preview…')).toBeTruthy();
+      expect(getByText(uiStore.l10n.misc.generatingPreview)).toBeTruthy();
     });
   });
 });

@@ -36,7 +36,7 @@ describe('checkModelFileIntegrity', () => {
 
     expect(result.isValid).toBe(false);
     expect(result.errorMessage).toBe(
-      'Model file size mismatch (4.46 kB vs 1.27 GB). Please delete and redownload.',
+      'The model file does not have the expected size (4.46 kB instead of 1.27 GB). Delete it and download it again.',
     );
   });
 

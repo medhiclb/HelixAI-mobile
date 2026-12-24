@@ -24,8 +24,7 @@ export const ChatEmptyPlaceholder = observer(
 
     const hasAvailableModels = modelStore.availableModels.length > 0;
     const hasActiveModel = modelStore.activeModelId !== undefined;
-    // When the user lands here from onboarding-finish, the pal exists
-    // and its defaultModel is downloading. The DownloadOverlay banner is
+    // A pal can exist while its defaultModel is downloading. The DownloadOverlay banner is
     // already showing progress at the top of the screen — the empty
     // state's job is just to telegraph "your pal is on the way, no
     // model picker needed."
@@ -85,8 +84,8 @@ export const ChatEmptyPlaceholder = observer(
       <View
         style={[styles.container, {marginBottom: bottomComponentHeight + 100}]}>
         <Image
-          source={require('../../assets/pocketpal-dark-v2.png')}
-          style={styles.logo}
+          source={require('../../helix/ui/helix-mark.png')}
+          style={[styles.logo, {tintColor: theme.colors.onBackground}]}
           resizeMode="contain"
         />
         <View>

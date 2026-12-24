@@ -111,23 +111,17 @@ describe('design-token grep invariants', () => {
       'utils/types.ts',
       'hooks/useTheme.ts',
       'components/ui',
-      // First feature surface consuming the new token axes. Future
-      // screens land alongside; do not relax this allow-list without a
-      // matching architecture-doc note.
-      'screens/OnboardingScreens',
+      // Les écrans de Helix mobile se dessinent avec ces jetons.
+      'helix',
       // Download overlay (banner + sheet + progress card) introduces the
       // pal-facing "in flight" surface using the same Figma token set as
       // onboarding; lives at app-level above the navigator.
       'components/DownloadOverlay',
       'components/DownloadProgressCard',
-      // Voice mode: the voice view, its bar, the composer button and the
-      // locked-voice teaser.
+      // Voice mode: the voice view, its bar, the composer button.
       'components/VoiceModeView',
       'components/VoiceBar',
       'components/VoiceModeButton',
-      'components/VoiceTeaser',
-      'screens/PlusScreen',
-      'components/SidebarContent/PlusDrawerItem',
     ];
     const files = listFiles(SRC).filter(f => {
       const rel = path.relative(SRC, f).replace(/\\/g, '/');

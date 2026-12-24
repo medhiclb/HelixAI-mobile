@@ -74,8 +74,8 @@ describe('ModelSettings', () => {
     expect(getByText('BOS')).toBeTruthy();
     expect(getByText('EOS')).toBeTruthy();
     expect(getByText('Add Generation Prompt')).toBeTruthy();
-    expect(getByPlaceholderText('BOS Token')).toBeTruthy();
-    expect(getByPlaceholderText('EOS Token')).toBeTruthy();
+    expect(getByPlaceholderText('BOS token')).toBeTruthy();
+    expect(getByPlaceholderText('EOS token')).toBeTruthy();
   });
 
   it('allows editing model name input', async () => {
@@ -99,7 +99,7 @@ describe('ModelSettings', () => {
   it('handles BOS token changes', async () => {
     const {getByPlaceholderText} = render(<ModelSettings {...mockProps} />);
 
-    const bosInput = getByPlaceholderText('BOS Token');
+    const bosInput = getByPlaceholderText('BOS token');
     await act(async () => {
       fireEvent.changeText(bosInput, '<|NEW_START|>');
     });
@@ -113,7 +113,7 @@ describe('ModelSettings', () => {
   it('handles EOS token changes', async () => {
     const {getByPlaceholderText} = render(<ModelSettings {...mockProps} />);
 
-    const eosInput = getByPlaceholderText('EOS Token');
+    const eosInput = getByPlaceholderText('EOS token');
     await act(async () => {
       fireEvent.changeText(eosInput, '<|NEW_END|>');
     });

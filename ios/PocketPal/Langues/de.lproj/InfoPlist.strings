@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "Die Kamera liest den QR-Code Ihres Computers und zeigt dem gewählten Modell ein Bild.";
+"NSMicrophoneUsageDescription" = "Das Mikrofon dient zum Diktieren und zum Sprechen mit der KI. Ihre Stimme wird auf diesem Telefon transkribiert.";
+"NSLocalNetworkUsageDescription" = "Helix verbindet sich mit Ihrem verknüpften Computer, um dessen Modelle, Ihre Chats und Code zu nutzen.";
+"NSPhotoLibraryUsageDescription" = "Ihre Fotos werden nur verwendet, um auf Ihren Wunsch ein Bild an einen Chat anzuhängen.";
+"NSLocationWhenInUseUsageDescription" = "Helix fragt nie nach Ihrem Standort. Dieser Hinweis stammt aus der Kamerabibliothek.";
+"NSSiriUsageDescription" = "Siri dient dazu, einer Ihrer Personas eine Frage zu stellen.";

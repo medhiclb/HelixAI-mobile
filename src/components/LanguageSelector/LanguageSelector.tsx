@@ -3,6 +3,8 @@ import {Text} from 'react-native';
 import {observer} from 'mobx-react';
 
 import {ChevronDownIcon} from '../../assets/icons';
+import {texte} from '../../helix/i18n';
+import {suivreLeSens} from '../../helix/langue';
 import {useTheme} from '../../hooks';
 import {AvailableLanguage, languageDisplayNames} from '../../locales';
 import {uiStore} from '../../store';
@@ -59,7 +61,13 @@ export const LanguageSelector: React.FC = observer(() => {
         searchPlaceholder={l10n.settings.languageSearchPlaceholder}
         options={options}
         value={uiStore.language}
-        onSelect={value => uiStore.setLanguage(value as AvailableLanguage)}
+        onSelect={value => {
+          uiStore.setLanguage(value as AvailableLanguage);
+          suivreLeSens(uiStore.language, {
+            titre: texte('langue.sens.titre'),
+            texte: texte('langue.sens.texte'),
+          });
+        }}
       />
     </>
   );

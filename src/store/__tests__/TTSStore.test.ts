@@ -1406,9 +1406,9 @@ describe('TTSStore', () => {
       const {played} = await startPlaying(store);
       expect(mockHoldSpeechService).toHaveBeenCalledTimes(1);
       expect(mockHoldSpeechService).toHaveBeenCalledWith({
-        title: 'PocketPal is speaking',
-        stopLabel: 'Stop',
-        channelName: 'Speech',
+        title: 'Helix parle',
+        stopLabel: 'Arrêter',
+        channelName: 'Lecture à voix haute',
       });
       expect(mockReleaseSpeechService).not.toHaveBeenCalled();
 

@@ -1,6 +1,6 @@
 # Render-performance tests
 
-Render-performance tests run a scripted interaction against a component in Jest and record how many times React commits and how long those commits take. They use [Reassure](https://github.com/callstack/reassure). The render count is deterministic, so CI fails a pull request that raises it. Durations are reported for information only.
+Render-performance tests run a scripted interaction against a component in Jest and record how many times React commits and how long those commits take. They use [Reassure](https://github.com/callstack/reassure). The render count is deterministic, so the comparison fails when a change raises it. Durations are reported for information only.
 
 ## What is measured
 
@@ -18,7 +18,6 @@ yarn test:perf:compare [base]  # measure base, then HEAD, then apply the render-
 
 - `yarn test` never runs perf tests.
 - `yarn test:perf:compare` needs a working tree without tracked changes (untracked files are ignored and measured on both sides). It checks out `base` (default: the merge-base with `origin/main`), measures it, checks your branch out again and measures it. When `yarn.lock` or `patches/` differ from the base, it wipes and reinstalls `node_modules` for the base and again for your branch.
-- On pull requests, the CI `perf` job runs the same command against the base branch. Its result is in the job summary, and the `render-perf` artifact holds `.reassure/`.
 
 ## Reading the result
 

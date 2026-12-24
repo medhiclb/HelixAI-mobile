@@ -447,7 +447,7 @@ export const ChatInput = observer(
                 },
               ]}>
               <Text variant="labelSmall" style={styles.editBarText}>
-                Editing message
+                {l10n.misc.editingMessage}
               </Text>
               <IconButton
                 icon="close"
@@ -475,9 +475,10 @@ export const ChatInput = observer(
                     <Image
                       source={{uri}}
                       style={styles.previewImage}
-                      accessibilityLabel={`Image preview ${index + 1} of ${
-                        selectedImages.length
-                      }`}
+                      accessibilityLabel={t(l10n.misc.imagePreview, {
+                        n: index + 1,
+                        total: selectedImages.length,
+                      })}
                     />
                     <IconButton
                       icon="close-circle"
@@ -485,7 +486,9 @@ export const ChatInput = observer(
                       iconColor={theme.colors.error}
                       style={styles.removeImageButton}
                       onPress={() => handleRemoveImage(index)}
-                      accessibilityLabel={`Remove image ${index + 1}`}
+                      accessibilityLabel={t(l10n.misc.removeImage, {
+                        n: index + 1,
+                      })}
                     />
                   </View>
                 ))}
@@ -542,7 +545,7 @@ export const ChatInput = observer(
                   : textInputProps?.editable !== false
               }
               testID="chat-input"
-              accessibilityLabel="Message input"
+              accessibilityLabel={l10n.misc.messageInput}
             />
           </View>
 
@@ -569,18 +572,18 @@ export const ChatInput = observer(
                         onPress={
                           isPlusButtonEnabled ? handlePlusButtonPress : () => {}
                         }
-                        accessibilityLabel="Add image"
+                        accessibilityLabel={l10n.misc.addImage}
                         accessibilityRole="button">
                         <PlusIcon width={20} height={20} stroke={plusColor} />
                       </TouchableOpacity>
                     }>
                     <Menu.Item
-                      label={l10n.camera?.takePhoto || 'Camera'}
+                      label={l10n.camera.takePhoto}
                       icon="camera"
                       onPress={handleTakePhoto}
                     />
                     <Menu.Item
-                      label={l10n.common?.gallery || 'Gallery'}
+                      label={l10n.common.gallery}
                       icon="image"
                       onPress={handleSelectImages}
                     />
@@ -603,7 +606,7 @@ export const ChatInput = observer(
                       },
                     ]}
                     onPress={onPalBtnPress}
-                    accessibilityLabel="Select Pal"
+                    accessibilityLabel={l10n.misc.selectPersona}
                     accessibilityRole="button">
                     <Animated.View
                       style={{
@@ -624,7 +627,7 @@ export const ChatInput = observer(
                           color: onSurfaceColor,
                         },
                       ]}>
-                      Pal:{' '}
+                      {l10n.misc.persona}{' '}
                       <Text
                         style={[
                           styles.palNameValueCompact,
@@ -735,7 +738,7 @@ export const ChatInput = observer(
                       },
                     ]}
                     onPress={onStartCamera}
-                    accessibilityLabel="Start video analysis"
+                    accessibilityLabel={l10n.misc.startVideo}
                     accessibilityRole="button">
                     <VideoRecorderIcon
                       width={16}

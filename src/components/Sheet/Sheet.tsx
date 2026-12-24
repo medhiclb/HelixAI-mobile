@@ -12,6 +12,7 @@ import {BottomSheetModalMethods} from '@gorhom/bottom-sheet/lib/typescript/types
 import {Text} from 'react-native-paper';
 import {CloseIcon} from '../../assets/icons';
 import {useTheme} from '../../hooks';
+import {L10nContext} from '../../utils';
 import {styles} from './styles';
 import {TouchableOpacity, View} from 'react-native';
 import {CustomBackdrop} from './CustomBackdrop';
@@ -56,6 +57,7 @@ export const Sheet = forwardRef(
     }: SheetProps,
     ref: React.Ref<BottomSheetModalMethods>,
   ) => {
+    const l10n = React.useContext(L10nContext);
     const insets = useSafeAreaInsets();
     const innerRef = useRef<BottomSheetModalMethods>(null);
 
@@ -124,7 +126,7 @@ export const Sheet = forwardRef(
               onPress={onDismiss}
               hitSlop={10}
               testID="sheet-close-button"
-              accessibilityLabel="Close"
+              accessibilityLabel={l10n.common.close}
               accessibilityRole="button">
               <CloseIcon stroke={theme.colors.primary} />
             </TouchableOpacity>

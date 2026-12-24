@@ -16,6 +16,7 @@ import {
 import {Alert, View} from 'react-native';
 import {Button, SegmentedButtons, Text} from 'react-native-paper';
 import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 import {ChevronDownIcon} from '../../assets/icons';
 import {Menu} from '../Menu';
 import {observer} from 'mobx-react';
@@ -335,11 +336,11 @@ const ChatGenerationSettingsSheetImpl = ({
               buttons={[
                 {
                   value: 'pal',
-                  label: `Pal (${activePal.name})`,
+                  label: t(l10n.misc.personaNamed, {name: activePal.name}),
                 },
                 {
                   value: 'custom',
-                  label: 'Custom',
+                  label: l10n.misc.custom,
                 },
               ]}
               density="medium"

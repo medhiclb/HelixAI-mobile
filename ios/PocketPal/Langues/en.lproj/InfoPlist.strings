@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "The camera is used to read your computer's QR code and to show an image to the model you choose.";
+"NSMicrophoneUsageDescription" = "The microphone is used to dictate and talk to the AI. Your voice is transcribed on this phone.";
+"NSLocalNetworkUsageDescription" = "Helix connects to your computer, once you have linked it, to use its models, your Chats and Code.";
+"NSPhotoLibraryUsageDescription" = "Your photos are only used to attach an image to a Chat, when you ask for it.";
+"NSLocationWhenInUseUsageDescription" = "Helix never asks for your location. This notice comes from the camera library.";
+"NSSiriUsageDescription" = "Siri is used to ask one of your personas a question.";

@@ -28,7 +28,7 @@
  *     TokenRadius / TokenStroke.
  *   - No `x1Theme`, no `AppTheme.X1` export from theme module.
  */
-import {buildTheme, darkTheme, fontStyles, lightTheme} from '../theme';
+import {darkTheme, fontStyles, lightTheme} from '../theme';
 import {radius, spacing, stroke, typography} from '../../theme/tokens';
 
 describe('Theme builder — legacy surface preservation', () => {
@@ -114,17 +114,23 @@ describe('Theme builder — legacy surface preservation', () => {
 
     // All MD3 fonts use Inter (today's `fontStyles.regular`). The two
     // overrides keyed in theme.ts (`displayMedium` → bold,
-    // `titleSmall` → medium) still resolve to a `Inter-*` family.
-    it('bodyMedium fontFamily is Inter-Regular (pinned to today)', () => {
-      expect(lightTheme.fonts.bodyMedium.fontFamily).toBe('Inter-Regular');
+    // `titleSmall` → medium) still resolve to a `PlusJakartaSans-*` family.
+    it('bodyMedium fontFamily is PlusJakartaSans-Regular (pinned to today)', () => {
+      expect(lightTheme.fonts.bodyMedium.fontFamily).toBe(
+        'PlusJakartaSans-Regular',
+      );
     });
 
-    it("displayMedium fontFamily is Inter-Bold (today's override)", () => {
-      expect(lightTheme.fonts.displayMedium.fontFamily).toBe('Inter-Bold');
+    it("displayMedium fontFamily is PlusJakartaSans-Bold (today's override)", () => {
+      expect(lightTheme.fonts.displayMedium.fontFamily).toBe(
+        'PlusJakartaSans-Bold',
+      );
     });
 
-    it("titleSmall fontFamily is Inter-Medium (today's override)", () => {
-      expect(lightTheme.fonts.titleSmall.fontFamily).toBe('Inter-Medium');
+    it("titleSmall fontFamily is PlusJakartaSans-Medium (today's override)", () => {
+      expect(lightTheme.fonts.titleSmall.fontFamily).toBe(
+        'PlusJakartaSans-Medium',
+      );
     });
 
     const customStyles = [
@@ -153,20 +159,26 @@ describe('Theme builder — legacy surface preservation', () => {
     // `src/components/ChatInput/styles.ts:4,145,152,157,162` imports
     // this export. Removing or renaming any weight breaks that consumer.
     it('exports the full Inter weight map', () => {
-      expect(fontStyles.regular).toEqual({fontFamily: 'Inter-Regular'});
-      expect(fontStyles.medium).toEqual({fontFamily: 'Inter-Medium'});
-      expect(fontStyles.bold).toEqual({fontFamily: 'Inter-Bold'});
-      expect(fontStyles.thin).toEqual({fontFamily: 'Inter-Thin'});
-      expect(fontStyles.light).toEqual({fontFamily: 'Inter-Light'});
-      expect(fontStyles.semibold).toEqual({fontFamily: 'Inter-SemiBold'});
-      expect(fontStyles.extraBold).toEqual({fontFamily: 'Inter-ExtraBold'});
+      expect(fontStyles.regular).toEqual({
+        fontFamily: 'PlusJakartaSans-Regular',
+      });
+      expect(fontStyles.medium).toEqual({fontFamily: 'PlusJakartaSans-Medium'});
+      expect(fontStyles.bold).toEqual({fontFamily: 'PlusJakartaSans-Bold'});
+      expect(fontStyles.thin).toEqual({fontFamily: 'PlusJakartaSans-Thin'});
+      expect(fontStyles.light).toEqual({fontFamily: 'PlusJakartaSans-Light'});
+      expect(fontStyles.semibold).toEqual({
+        fontFamily: 'PlusJakartaSans-SemiBold',
+      });
+      expect(fontStyles.extraBold).toEqual({
+        fontFamily: 'PlusJakartaSans-ExtraBold',
+      });
     });
   });
 });
 
 describe('Theme builder — new token surface', () => {
   it('exposes theme.typography (resolved per locale)', () => {
-    // en-locale snapshot — Latin → Fraunces upright family.
+    // Écriture latine : la police de la marque.
     expect(lightTheme.typography.headlineH1).toEqual(typography.headlineH1);
     expect(lightTheme.typography.bodyM).toEqual(typography.bodyM);
     expect(lightTheme.typography.codeM).toEqual(typography.codeM);
@@ -180,25 +192,6 @@ describe('Theme builder — new token surface', () => {
   it('exposes theme.stroke matching the tokens module', () => {
     expect(lightTheme.stroke).toEqual(stroke);
     expect(darkTheme.stroke).toEqual(stroke);
-  });
-});
-
-describe('Theme builder — locale-aware typography', () => {
-  // buildTheme is a pure function. Direct invocation does not depend on
-  // MobX / store mocks — this is the unit-level contract.
-  it('en locale leaves headlineH1 in Fraunces-Medium', () => {
-    const theme = buildTheme({mode: 'light', language: 'en'});
-    expect(theme.typography.headlineH1.fontFamily).toBe('Fraunces-Medium');
-  });
-
-  it('ja locale swaps headlineH1 to Inter-Medium', () => {
-    const theme = buildTheme({mode: 'light', language: 'ja'});
-    expect(theme.typography.headlineH1.fontFamily).toBe('Inter-Medium');
-  });
-
-  it('codeM remains JetBrainsMono for non-Latin locales', () => {
-    const theme = buildTheme({mode: 'light', language: 'fa'});
-    expect(theme.typography.codeM.fontFamily).toBe('JetBrainsMono-Regular');
   });
 });
 

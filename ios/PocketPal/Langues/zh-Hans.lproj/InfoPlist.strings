@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "相机用于读取电脑上的二维码，以及向您选择的模型展示图片。";
+"NSMicrophoneUsageDescription" = "麦克风用于听写和与 AI 对话。您的语音在本机上转写。";
+"NSLocalNetworkUsageDescription" = "关联电脑后，Helix 会连接到它，以使用其中的模型、您的 Chat 和 Code。";
+"NSPhotoLibraryUsageDescription" = "仅在您要求时，照片才会用于向 Chat 添加图片。";
+"NSLocationWhenInUseUsageDescription" = "Helix 从不请求您的位置。此说明来自相机库。";
+"NSSiriUsageDescription" = "Siri 用于向您的某个角色提问。";

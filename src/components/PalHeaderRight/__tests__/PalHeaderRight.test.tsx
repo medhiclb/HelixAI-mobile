@@ -178,8 +178,8 @@ describe('PalHeaderRight', () => {
           expect.any(Error),
         );
         expect(Alert.alert).toHaveBeenCalledWith(
-          'Export Error',
-          'Failed to export all pals.',
+          'Export error',
+          'Your personas could not be exported.',
         );
       });
 
@@ -255,7 +255,7 @@ describe('PalHeaderRight', () => {
 
       await waitFor(() => {
         expect(Alert.alert).toHaveBeenCalledWith(
-          'Import Success',
+          'Import complete',
           expect.stringContaining('5'),
         );
       });
@@ -310,7 +310,7 @@ describe('PalHeaderRight', () => {
           expect.any(Error),
         );
         expect(Alert.alert).toHaveBeenCalledWith(
-          'Import Error',
+          'Import error',
           l10n.en.components.palHeaderRight.importError,
         );
       });

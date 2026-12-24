@@ -1,5 +1,4 @@
 {
-  "$schema": "https://raw.githubusercontent.com/a-ghorbani/pocketpal-device-rules/main/schema/rules.v2.schema.json",
   "schema_version": "2.0.0",
   "platform": "ios",
   "rules_version": "2026-11-06.1",
@@ -310,18 +309,6 @@
       "description": "5 candidate(s); primary: gemma-3-1b. Validated against community benchmarks.",
       "candidates": [
         {
-          "model": "gemma-3-1b",
-          "display_name": "Gemma 3 1B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-1b-it-GGUF",
-          "hf_filename": "gemma-3-1b-it-Q4_K_M.gguf",
-          "params": 999885952,
-          "size_bytes": 806058240,
-          "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
-          "min_ram_gb": 1.8,
-          "obs_tg": 30.0
-        },
-        {
           "model": "bonsai-1.7b",
           "display_name": "Bonsai 1.7B",
           "quant": "q1_0",
@@ -332,7 +319,8 @@
           "sha256": "3d7c6c90dd98717a203adb22d5eacd2581850e40aa5327e144b97766cae5f7e3",
           "min_ram_gb": 1.3,
           "obs_tg": 51.2,
-          "native_low_bit": true
+          "native_low_bit": true,
+          "hf_revision": "210a9e99f79cb184909d49595906526eb2b3dd9a"
         },
         {
           "model": "qwen3.5-0.8b",
@@ -350,39 +338,12 @@
             "hf_filename": "mmproj-F16.gguf",
             "size_bytes": 204987232,
             "sha256": "56e4c6cfe73b0c82e3e82bc518d7591997e61d81f723fc41a586f4fa69ea2453",
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "lfm2.5-350m",
-          "display_name": "LFM2.5 350M",
-          "quant": "q4_k_m",
-          "hf_repo": "LiquidAI/LFM2.5-350M-GGUF",
-          "hf_filename": "LFM2.5-350M-Q4_K_M.gguf",
-          "params": 354483968,
-          "size_bytes": 229312224,
-          "sha256": "7e6f72643caafc9a68256686638c4d7916f2cec76d1df478d4c3ddcd95a6aed4",
-          "min_ram_gb": 1.1,
-          "obs_tg": 88.2
-        },
-        {
-          "model": "lfm2.5-vl-450m",
-          "display_name": "LFM2.5-VL 450M",
-          "quant": "q4_k_m",
-          "hf_repo": "LiquidAI/LFM2.5-VL-450M-GGUF",
-          "hf_filename": "LFM2.5-VL-450M-Q4_K_M.gguf",
-          "params": 354483968,
-          "size_bytes": 229313568,
-          "sha256": "1093f1331319199bbcacdbd7ecc9aa6e5678db6b55073948d0f508be90c8ab68",
-          "min_ram_gb": 1.2,
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "LiquidAI/LFM2.5-VL-450M-GGUF",
-            "hf_filename": "mmproj-LFM2.5-VL-450m-Q8_0.gguf",
-            "size_bytes": 102815168,
-            "sha256": "ebfc428baa37efad8bae93864f914b2634a09009f91ad59f974fe1a1565d8561",
-            "modalities": ["vision"]
-          }
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0"
+          },
+          "hf_revision": "6ab461498e2023f6e3c1baea90a8f0fe38ab64d0"
         }
       ]
     },
@@ -398,30 +359,8 @@
           "params": 3075098624,
           "size_bytes": 1915305792,
           "sha256": "519732558d5fa7420ab058e1b776dcfe73da78013c2fe59c7ca43c325ef89132",
-          "min_ram_gb": 2.8
-        },
-        {
-          "model": "lfm2.5-2.6b",
-          "display_name": "LFM2.5 2.6B",
-          "quant": "q4_k_m",
-          "hf_repo": "LiquidAI/LFM2.5-2.6B-GGUF",
-          "hf_filename": "LFM2.5-2.6B-Q4_K_M.gguf",
-          "params": 2697198592,
-          "size_bytes": 1674455040,
-          "sha256": "02a8b7e17487d326e46d68ce0ba24211e1b80a14c4cd0597fa73c1cd697f52ed",
-          "min_ram_gb": 2.6
-        },
-        {
-          "model": "lfm3-1.7b",
-          "display_name": "LFM3 1.7B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-1.7B-GGUF",
-          "hf_filename": "LFM3-1.7B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615680,
-          "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
-          "min_ram_gb": 1.9,
-          "min_app_version": "1.22.0"
+          "min_ram_gb": 2.8,
+          "hf_revision": "86b3536ed1ca0dcb4716745642db4e6804bf3d32"
         },
         {
           "model": "qwen3.5-2b",
@@ -439,40 +378,12 @@
             "hf_repo": "unsloth/Qwen3.5-2B-GGUF",
             "hf_filename": "mmproj-F16.gguf",
             "size_bytes": 668227264,
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "lfm3-vl-2b",
-          "display_name": "LFM3-VL 2B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-          "hf_filename": "LFM3-VL-2B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615648,
-          "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
-          "min_ram_gb": 2.5,
-          "min_app_version": "1.22.0",
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-            "hf_filename": "mmproj-LFM3-VL-2B-Q8_0.gguf",
-            "size_bytes": 203031872,
-            "sha256": "c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab",
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "gemma-3-1b",
-          "display_name": "Gemma 3 1B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-1b-it-GGUF",
-          "hf_filename": "gemma-3-1b-it-Q4_K_M.gguf",
-          "params": 999885952,
-          "size_bytes": 806058240,
-          "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
-          "min_ram_gb": 1.8,
-          "obs_tg": 36.2
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae"
+          },
+          "hf_revision": "f6d5376be1edb4d416d56da11e5397a961aca8ae"
         },
         {
           "model": "spark-x2.6-1.7b",
@@ -484,7 +395,7 @@
           "size_bytes": 1768720512,
           "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
           "min_ram_gb": 2.8,
-          "min_app_version": "1.17.3"
+          "hf_revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81"
         },
         {
           "model": "ternary-bonsai-2-2b",
@@ -497,15 +408,18 @@
           "sha256": "c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650",
           "min_ram_gb": 2.0,
           "native_low_bit": true,
-          "min_app_version": "1.22.0",
           "multimodal": true,
           "mmproj": {
             "hf_repo": "prism-ml/Ternary-Bonsai-2-2B-gguf",
             "hf_filename": "Ternary-Bonsai-2-2B-mmproj-Q8_0.gguf",
             "size_bytes": 364664352,
             "sha256": "ac9934e8d7966d0d62442c202ec8fdad99a045dea79366c1a4a246a46f5c0533",
-            "modalities": ["vision"]
-          }
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
+          },
+          "hf_revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887"
         },
         {
           "model": "ternary-bonsai-2-4b",
@@ -518,52 +432,24 @@
           "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4",
           "min_ram_gb": 2.9,
           "native_low_bit": true,
-          "min_app_version": "1.22.0",
           "multimodal": true,
           "mmproj": {
             "hf_repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
             "hf_filename": "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
             "size_bytes": 366894624,
             "sha256": "db939d5f9b7014137810205e91d05e5f54afd72b0b3af9d33bd7d82f7906a55d",
-            "modalities": ["vision"]
-          }
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
+          },
+          "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
         }
       ]
     },
     "high": {
       "description": "11 candidate(s); primary: gemma-3-4b. Validated against community benchmarks.",
       "candidates": [
-        {
-          "model": "gemma-3-4b",
-          "display_name": "Gemma 3 4B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-4b-it-GGUF",
-          "hf_filename": "gemma-3-4b-it-Q4_K_M.gguf",
-          "params": 3880099328,
-          "size_bytes": 2489757856,
-          "sha256": "882e8d2db44dc554fb0ea5077cb7e4bc49e7342a1f0da57901c0802ea21a0863",
-          "min_ram_gb": 4.1,
-          "obs_tg": 11.2
-        },
-        {
-          "model": "gemma-4-e2b",
-          "display_name": "Gemma 4 E2B",
-          "quant": "q4_k_m",
-          "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
-          "hf_filename": "gemma-4-E2B-it-Q4_K_M.gguf",
-          "params": 4647450147,
-          "size_bytes": 3106738272,
-          "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
-          "min_ram_gb": 4.1,
-          "obs_tg": 33.0,
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
-            "hf_filename": "mmproj-F16.gguf",
-            "size_bytes": 985654080,
-            "modalities": ["vision"]
-          }
-        },
         {
           "model": "qwen3.5-4b",
           "display_name": "Qwen3.5 4B",
@@ -580,40 +466,12 @@
             "hf_repo": "unsloth/Qwen3.5-4B-GGUF",
             "hf_filename": "mmproj-F16.gguf",
             "size_bytes": 672423616,
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "lfm3-vl-2b",
-          "display_name": "LFM3-VL 2B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-          "hf_filename": "LFM3-VL-2B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615648,
-          "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
-          "min_ram_gb": 2.5,
-          "min_app_version": "1.22.0",
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-            "hf_filename": "mmproj-LFM3-VL-2B-Q8_0.gguf",
-            "size_bytes": 203031872,
-            "sha256": "c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab",
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "lfm3-1.7b",
-          "display_name": "LFM3 1.7B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-1.7B-GGUF",
-          "hf_filename": "LFM3-1.7B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615680,
-          "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
-          "min_ram_gb": 1.9,
-          "min_app_version": "1.22.0"
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+          },
+          "hf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
         },
         {
           "model": "ministral-3-3b",
@@ -625,18 +483,8 @@
           "size_bytes": 2146498528,
           "sha256": "fec9d28c7f8dab7c6857d54b56c8264cce57d6f6d9003bd4110f6457f071c65a",
           "min_ram_gb": 3.4,
-          "obs_tg": 36.0
-        },
-        {
-          "model": "tiny-aya-global",
-          "display_name": "Tiny Aya Global 3.35B",
-          "quant": "q4_k_m",
-          "hf_repo": "CohereLabs/tiny-aya-global-GGUF",
-          "hf_filename": "tiny-aya-global-q4_k_m.gguf",
-          "params": 3349227520,
-          "size_bytes": 2143977056,
-          "sha256": "d01d995272af305b2b843efcff8a10cf9869cf53e764cb72b0e91b777484570a",
-          "min_ram_gb": 3.2
+          "obs_tg": 36.0,
+          "hf_revision": "0a9035302dea19872c96076896304552890a73c2"
         },
         {
           "model": "granite-4.2-3b",
@@ -647,19 +495,8 @@
           "params": 3659737600,
           "size_bytes": 2244011552,
           "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
-          "min_ram_gb": 2.9
-        },
-        {
-          "model": "gemma-3-1b",
-          "display_name": "Gemma 3 1B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-1b-it-GGUF",
-          "hf_filename": "gemma-3-1b-it-Q4_K_M.gguf",
-          "params": 999885952,
-          "size_bytes": 806058240,
-          "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
-          "min_ram_gb": 1.8,
-          "obs_tg": 45.7
+          "min_ram_gb": 2.9,
+          "hf_revision": "c40945d71cd90f249a56985e8155551a9188dc30"
         },
         {
           "model": "spark-x2.6-1.7b",
@@ -671,7 +508,7 @@
           "size_bytes": 1768720512,
           "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
           "min_ram_gb": 2.8,
-          "min_app_version": "1.17.3"
+          "hf_revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81"
         },
         {
           "model": "ternary-bonsai-2-4b",
@@ -684,111 +521,24 @@
           "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4",
           "min_ram_gb": 2.9,
           "native_low_bit": true,
-          "min_app_version": "1.22.0",
           "multimodal": true,
           "mmproj": {
             "hf_repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
             "hf_filename": "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
             "size_bytes": 366894624,
             "sha256": "db939d5f9b7014137810205e91d05e5f54afd72b0b3af9d33bd7d82f7906a55d",
-            "modalities": ["vision"]
-          }
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
+          },
+          "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
         }
       ]
     },
     "flagship": {
       "description": "12 candidate(s); primary: gemma-3-4b. Validated against community benchmarks.",
       "candidates": [
-        {
-          "model": "gemma-3-4b",
-          "display_name": "Gemma 3 4B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-4b-it-GGUF",
-          "hf_filename": "gemma-3-4b-it-Q4_K_M.gguf",
-          "params": 3880099328,
-          "size_bytes": 2489757856,
-          "sha256": "882e8d2db44dc554fb0ea5077cb7e4bc49e7342a1f0da57901c0802ea21a0863",
-          "min_ram_gb": 4.1
-        },
-        {
-          "model": "gemma-4-e4b",
-          "display_name": "Gemma 4 E4B",
-          "quant": "q4_k_m",
-          "hf_repo": "unsloth/gemma-4-E4B-it-GGUF",
-          "hf_filename": "gemma-4-E4B-it-Q4_K_M.gguf",
-          "params": 7518069290,
-          "size_bytes": 4977171584,
-          "sha256": "85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87",
-          "min_ram_gb": 7.3,
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "unsloth/gemma-4-E4B-it-GGUF",
-            "hf_filename": "mmproj-F16.gguf",
-            "size_bytes": 990372672,
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "gemma-4-e2b",
-          "display_name": "Gemma 4 E2B",
-          "quant": "q4_k_m",
-          "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
-          "hf_filename": "gemma-4-E2B-it-Q4_K_M.gguf",
-          "params": 4647450147,
-          "size_bytes": 3106738272,
-          "sha256": "740185b21d22ceb83a11c3aa62ad5842ef32c70f6096d756bbee85a1e4ec34b8",
-          "min_ram_gb": 4.1,
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "unsloth/gemma-4-E2B-it-GGUF",
-            "hf_filename": "mmproj-F16.gguf",
-            "size_bytes": 985654080,
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "lfm2.5-8b-a1b",
-          "display_name": "LFM2.5 8B-A1B",
-          "quant": "q4_k_m",
-          "hf_repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
-          "hf_filename": "LFM2.5-8B-A1B-Q4_K_M.gguf",
-          "params": 8467856832,
-          "size_bytes": 5155564768,
-          "sha256": "4923ec14f06b968b74d663e5949867d2d9c3bf13a20b8be1a9f9af39989b2bb0",
-          "min_ram_gb": 6.2
-        },
-        {
-          "model": "lfm3-1.7b",
-          "display_name": "LFM3 1.7B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-1.7B-GGUF",
-          "hf_filename": "LFM3-1.7B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615680,
-          "sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
-          "min_ram_gb": 1.9,
-          "min_app_version": "1.22.0"
-        },
-        {
-          "model": "lfm3-vl-2b",
-          "display_name": "LFM3-VL 2B",
-          "quant": "q4_0",
-          "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-          "hf_filename": "LFM3-VL-2B-QAD-Q4_0.gguf",
-          "params": 1728801600,
-          "size_bytes": 1049615648,
-          "sha256": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
-          "min_ram_gb": 2.5,
-          "min_app_version": "1.22.0",
-          "multimodal": true,
-          "mmproj": {
-            "hf_repo": "LiquidAI/LFM3-VL-2B-GGUF",
-            "hf_filename": "mmproj-LFM3-VL-2B-Q8_0.gguf",
-            "size_bytes": 203031872,
-            "sha256": "c5c5b58d544a18da919172d2d0368090ea1a4a351b6feb7f8a326a264a5918ab",
-            "modalities": ["vision"]
-          }
-        },
         {
           "model": "qwen3.5-4b",
           "display_name": "Qwen3.5 4B",
@@ -804,19 +554,12 @@
             "hf_repo": "unsloth/Qwen3.5-4B-GGUF",
             "hf_filename": "mmproj-F16.gguf",
             "size_bytes": 672423616,
-            "modalities": ["vision"]
-          }
-        },
-        {
-          "model": "tiny-aya-global",
-          "display_name": "Tiny Aya Global 3.35B",
-          "quant": "q4_k_m",
-          "hf_repo": "CohereLabs/tiny-aya-global-GGUF",
-          "hf_filename": "tiny-aya-global-q4_k_m.gguf",
-          "params": 3349227520,
-          "size_bytes": 2143977056,
-          "sha256": "d01d995272af305b2b843efcff8a10cf9869cf53e764cb72b0e91b777484570a",
-          "min_ram_gb": 3.2
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
+          },
+          "hf_revision": "e87f176479d0855a907a41277aca2f8ee7a09523"
         },
         {
           "model": "granite-4.2-3b",
@@ -827,19 +570,8 @@
           "params": 3659737600,
           "size_bytes": 2244011552,
           "sha256": "e0406663965846ae22a403456eb826ccce5f450840491f71952f18a7cb78e7d5",
-          "min_ram_gb": 2.9
-        },
-        {
-          "model": "gemma-3-1b",
-          "display_name": "Gemma 3 1B",
-          "quant": "q4_k_m",
-          "hf_repo": "ggml-org/gemma-3-1b-it-GGUF",
-          "hf_filename": "gemma-3-1b-it-Q4_K_M.gguf",
-          "params": 999885952,
-          "size_bytes": 806058240,
-          "sha256": "8ccc5cd1f1b3602548715ae25a66ed73fd5dc68a210412eea643eb20eb75a135",
-          "min_ram_gb": 1.8,
-          "obs_tg": 85.6
+          "min_ram_gb": 2.9,
+          "hf_revision": "c40945d71cd90f249a56985e8155551a9188dc30"
         },
         {
           "model": "spark-x2.6-4b",
@@ -851,7 +583,7 @@
           "size_bytes": 3543441312,
           "sha256": "91cb2811aebb47ac916aa619d27d4cdd7f4143106b7917accb8ead4cd7f5cbd9",
           "min_ram_gb": 4.8,
-          "min_app_version": "1.17.3"
+          "hf_revision": "0a9d1b456a1d36262a7f2bf2196ca9458ce5b314"
         },
         {
           "model": "ternary-bonsai-2-4b",
@@ -864,15 +596,18 @@
           "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4",
           "min_ram_gb": 2.9,
           "native_low_bit": true,
-          "min_app_version": "1.22.0",
           "multimodal": true,
           "mmproj": {
             "hf_repo": "prism-ml/Ternary-Bonsai-2-4B-gguf",
             "hf_filename": "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
             "size_bytes": 366894624,
             "sha256": "db939d5f9b7014137810205e91d05e5f54afd72b0b3af9d33bd7d82f7906a55d",
-            "modalities": ["vision"]
-          }
+            "modalities": [
+              "vision"
+            ],
+            "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
+          },
+          "hf_revision": "50ebba61be85e5be07e8083db468ace0fc1bac43"
         }
       ]
     }

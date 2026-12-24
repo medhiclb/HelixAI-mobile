@@ -195,7 +195,7 @@ export const CompletionSettings: React.FC<Props> = ({
           buttons={[
             {
               value: '0',
-              label: 'Off',
+              label: l10n.misc.off,
             },
             {
               value: '1',
@@ -242,12 +242,12 @@ export const CompletionSettings: React.FC<Props> = ({
           buttons={[
             {
               value: 'unlimited',
-              label: 'Unlimited',
+              label: l10n.misc.unlimited,
               testID: 'n_predict-unlimited-btn',
             },
             {
               value: 'custom',
-              label: 'Custom',
+              label: l10n.misc.custom,
               testID: 'n_predict-custom-btn',
             },
           ]}

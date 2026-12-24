@@ -57,7 +57,6 @@ class DeepLinkService {
     this.subscription = this.eventEmitter.addListener(
       'onDeepLink',
       (params: DeepLinkParams) => {
-        console.log('Deep link received:', params);
         this.notifyListeners(params);
       },
     );
@@ -106,8 +105,8 @@ class DeepLinkService {
           this.notifyListeners(params);
         }
       }
-    } catch (error) {
-      console.error('Error getting initial URL:', error);
+    } catch {
+      console.error('Error getting initial URL');
     }
   }
 
@@ -129,8 +128,8 @@ class DeepLinkService {
         host: url.hostname,
         queryParams,
       };
-    } catch (error) {
-      console.error('Error parsing URL:', error);
+    } catch {
+      console.error('Error parsing URL');
       return null;
     }
   }

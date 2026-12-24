@@ -21,7 +21,7 @@ const formatSize = (bytes: number): string => {
   return `${Math.round(bytes / (1024 * 1024))} MB`;
 };
 
-// Users think "Pip is downloading", not the filename.
+// Users think "Assistant is downloading", not the filename.
 const ownerOf = (modelId: string, modelName: string) => {
   const pal = palStore.pals.find(
     p =>

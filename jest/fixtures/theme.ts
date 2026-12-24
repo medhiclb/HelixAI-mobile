@@ -10,7 +10,7 @@ const getByModeLocale = (mode: Mode, language: AvailableLanguage): Theme => {
   const key = `${mode}::${language}`;
   let theme = cache.get(key);
   if (!theme) {
-    theme = buildTheme({mode, language});
+    theme = buildTheme({mode});
     cache.set(key, theme);
   }
   return theme;
@@ -32,7 +32,7 @@ export const themeFixtures = {
 
   // Memoized theme factory keyed by (mode, language).
   // DS snapshot matrix uses this to render against real themes for
-  // mode in {light, dark} and locale in {en, fa, ...} without paying
+  // mode in {light, dark} and locale in {en, ar, ...} without paying
   // the buildTheme cost per test cell.
   byMode: (mode: Mode) => ({
     byLocale: (language: AvailableLanguage) => getByModeLocale(mode, language),

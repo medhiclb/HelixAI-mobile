@@ -21,9 +21,6 @@ export const mockUiStore = {
     setColorScheme(value);
   },
   autoNavigatetoChat: false,
-  benchmarkShareDialog: {
-    shouldShow: true,
-  },
   pageStates: {
     modelsScreen: {
       filters: [],
@@ -40,7 +37,6 @@ export const mockUiStore = {
   setAutoNavigateToChat: jest.fn(),
   setColorScheme: jest.fn(setColorScheme),
   setDisplayMemUsage: jest.fn(),
-  setBenchmarkShareDialogPreference: jest.fn(),
   showError: jest.fn(),
   setChatWarning: jest.fn(),
   clearChatWarning: jest.fn(),
@@ -48,18 +44,8 @@ export const mockUiStore = {
   hasWarnedToolCompat: jest.fn(() => false),
   markToolCompatWarned: jest.fn(),
   hasCompletedOnboarding: true,
-  onboardingTopicsSnapshot: [] as string[],
-  onboardingState: {
-    currentStep: 1 as 1 | 2 | 3 | 4 | 5 | 6,
-    selectedTopic: null as string | null,
-    selectedModelId: null as string | null,
-  },
-  setOnboardingStep: jest.fn(),
-  setOnboardingTopic: jest.fn(),
-  setOnboardingModelId: jest.fn(),
   completeOnboarding: jest.fn(),
   resetOnboarding: jest.fn(),
-  replayOnboarding: jest.fn(),
   dismissedDownloadIds: [] as string[],
   isDownloadBannerDismissed: jest.fn(() => false),
   dismissDownloadBanner: jest.fn(),

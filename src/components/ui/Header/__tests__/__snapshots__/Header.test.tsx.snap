@@ -16,7 +16,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -40,8 +40,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -53,8 +53,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -85,7 +85,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -109,8 +109,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -122,8 +122,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -154,7 +154,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -180,8 +180,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -193,8 +193,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -225,7 +225,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -251,8 +251,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -264,8 +264,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -296,7 +296,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -317,8 +317,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -330,8 +330,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -362,7 +362,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -383,8 +383,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -396,8 +396,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -428,7 +428,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -451,8 +451,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -464,8 +464,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -496,7 +496,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -519,8 +519,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -532,8 +532,8 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,
@@ -548,7 +548,7 @@ exports[`Header — snapshot matrix baseline (variant x size x {default,disabled
 </View>
 `;
 
-exports[`Header — snapshot matrix non-Latin font-fallback canary (canaryVariant x size=default x default x light x lang) leading-default-default-light-fa 1`] = `
+exports[`Header — snapshot matrix non-Latin font-fallback canary (canaryVariant x size=default x default x light x lang) leading-default-default-light-ar 1`] = `
 <View
   collapsable={false}
   pointerEvents="box-none"
@@ -564,7 +564,7 @@ exports[`Header — snapshot matrix non-Latin font-fallback canary (canaryVarian
       [
         {
           "alignItems": "center",
-          "backgroundColor": "#F9FAFB",
+          "backgroundColor": "#FFFFFF",
           "flexDirection": "row",
           "paddingHorizontal": 16,
           "paddingVertical": 8,
@@ -585,8 +585,8 @@ exports[`Header — snapshot matrix non-Latin font-fallback canary (canaryVarian
       <Text
         style={
           {
-            "color": "#333333",
-            "fontFamily": "Inter-Medium",
+            "color": "#191715",
+            "fontFamily": "PlusJakartaSans-Medium",
             "fontSize": 18,
             "fontWeight": "500",
             "lineHeight": 24,
@@ -598,8 +598,8 @@ exports[`Header — snapshot matrix non-Latin font-fallback canary (canaryVarian
       <Text
         style={
           {
-            "color": "#646466",
-            "fontFamily": "Inter-Regular",
+            "color": "#67615B",
+            "fontFamily": "PlusJakartaSans-Regular",
             "fontSize": 11,
             "fontWeight": "400",
             "lineHeight": 14,

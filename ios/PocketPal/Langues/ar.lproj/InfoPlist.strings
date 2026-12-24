@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "تُستخدم الكاميرا لقراءة رمز QR الخاص بحاسوبك ولعرض صورة على النموذج الذي تختاره.";
+"NSMicrophoneUsageDescription" = "يُستخدم الميكروفون للإملاء والتحدث مع الذكاء الاصطناعي. يُفرَّغ صوتك على هذا الهاتف.";
+"NSLocalNetworkUsageDescription" = "يتصل Helix بحاسوبك بعد ربطه لاستخدام نماذجه ومحادثات Chat وCode.";
+"NSPhotoLibraryUsageDescription" = "لا تُستخدم صورك إلا لإرفاق صورة بمحادثة Chat عندما تطلب ذلك.";
+"NSLocationWhenInUseUsageDescription" = "لا يطلب Helix موقعك أبدًا. هذا التنبيه مصدره مكتبة الكاميرا.";
+"NSSiriUsageDescription" = "يُستخدم Siri لطرح سؤال على إحدى شخصياتك.";

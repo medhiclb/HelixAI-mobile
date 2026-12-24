@@ -1,73 +1,58 @@
 /**
- * Color tokens — light and dark bindings.
+ * Couleurs de Helix, claires et sombres : ce sont celles de l'application de
+ * bureau (`src/styles/tokens.css` de HelixAI), converties en hexadécimal parce
+ * que `withOpacity` ne lit que cela.
  *
- * Sources:
- *   - Light values: current `createBaseColors(AppTheme.Light)` +
- *     `createSemanticColors(_, false)` output from `src/utils/theme.ts`,
- *     preserved verbatim (no visual regression).
- *   - Dark values: extracted from canonical Figma `RZxDJea4t6jnBZrV4YBacF`,
- *     dark band `3011:*`. Where the canonical dark binding disagreed with
- *     the current dark Theme value at a key with visible consumers, the
- *     current dark value wins to avoid visual regression; the disagreement
- *     is tracked as a designer follow-up.
- *
- * `withOpacity` calls are deferred to a util (not inlined as literals) so
- * the output is byte-identical to today's runtime computation — this is
- * what guarantees no visual regression for the surfaceContainer* + border
- * + placeholder etc keys that currently derive via opacity math.
- *
- * NOTE on imports: this module imports from `../../utils/colorUtils` only,
- * which is a pure utility (no React, no Paper, no MobX). The purity
- * constraint for this module forbids React/Paper/MobX imports only.
+ * Ce fichier ne dépend que de `colorUtils` : ni React, ni Paper, ni MobX.
  */
 import {withOpacity, stateLayerOpacity} from '../../utils/colorUtils';
 
 import {TokenColors} from './types';
 
-// Light base colors (verbatim from src/utils/theme.ts:111-147).
-const LIGHT_PRIMARY = '#333333';
-const LIGHT_SECONDARY = '#1E4DF6';
-const LIGHT_TERTIARY = '#7880FF';
-const LIGHT_ERROR = '#FF653F';
-const LIGHT_BACKGROUND = '#ffffff';
-const LIGHT_ON_BACKGROUND = '#111111';
-const LIGHT_SURFACE = '#F9FAFB';
-const LIGHT_ON_SURFACE = '#333333';
-const LIGHT_INVERSE_ON_SURFACE = '#fcfcfc';
+// Les couleurs claires de base.
+const LIGHT_PRIMARY = '#191715';
+const LIGHT_SECONDARY = '#2463EB';
+const LIGHT_TERTIARY = '#198F6C';
+const LIGHT_ERROR = '#D32222';
+const LIGHT_BACKGROUND = '#F9F8F6';
+const LIGHT_ON_BACKGROUND = '#191715';
+const LIGHT_SURFACE = '#FFFFFF';
+const LIGHT_ON_SURFACE = '#191715';
+const LIGHT_INVERSE_ON_SURFACE = '#F9F8F6';
 
 export const lightColors: TokenColors = {
   // MD3 base palette (light)
   primary: LIGHT_PRIMARY,
-  onPrimary: '#FFFFFF',
-  primaryContainer: '#DEE0E6',
-  onPrimaryContainer: '#2D2F33',
+  onPrimary: '#F9F8F6',
+  primaryContainer: '#EAE7E1',
+  onPrimaryContainer: '#191715',
   secondary: LIGHT_SECONDARY,
   onSecondary: '#FFFFFF',
-  secondaryContainer: '#E0E0E0',
-  onSecondaryContainer: '#424242',
+  secondaryContainer: '#EAE7E1',
+  onSecondaryContainer: '#37332F',
   tertiary: LIGHT_TERTIARY,
   onTertiary: '#FFFFFF',
-  tertiaryContainer: '#F1F3FF',
-  onTertiaryContainer: '#013332',
+  tertiaryContainer: '#E0F5EF',
+  onTertiaryContainer: '#0C4534',
   error: LIGHT_ERROR,
   onError: '#FFFFFF',
-  errorContainer: '#E6ACA9',
-  onErrorContainer: '#330B09',
+  errorContainer: '#FDE3E3',
+  onErrorContainer: '#7B1414',
   background: LIGHT_BACKGROUND,
   onBackground: LIGHT_ON_BACKGROUND,
   surface: LIGHT_SURFACE,
   onSurface: LIGHT_ON_SURFACE,
-  surfaceVariant: '#e4e4e6',
-  onSurfaceVariant: '#646466',
-  outline: withOpacity(LIGHT_PRIMARY, 0.05),
-  outlineVariant: '#a1a1a1',
-  mutedLight: '#e5e3e1',
+  surfaceVariant: '#F0EEEA',
+  onSurfaceVariant: '#67615B',
+  outline: '#E3E1DD',
+  outlineVariant: '#B9B5AC',
+  mutedLight: '#EAE7E1',
   // Figma `Color/Secondary/Default` — the secondary surface used by
   // small DS buttons (back chevron, audio glyph) over the muted canvas.
-  secondaryDefault: '#f3f2f2',
+  secondaryDefault: '#F0EEEA',
   // MD3 extras
   surfaceDisabled: withOpacity('#fcfcfc', 0.12),
-  onSurfaceDisabled: withOpacity('#333333', 0.38),
+  onSurfaceDisabled: withOpacity(LIGHT_ON_SURFACE, 0.38),
   inverseSurface: '#858585',
   inverseOnSurface: LIGHT_INVERSE_ON_SURFACE,
   inversePrimary: '#DEE0E6',
@@ -112,7 +97,7 @@ export const lightColors: TokenColors = {
   menuDangerText: LIGHT_ERROR,
 
   // Messages
-  authorBubbleBackground: '#f2f2f2',
+  authorBubbleBackground: '#EEECE7',
   receivedMessageDocumentIcon: LIGHT_PRIMARY,
   sentMessageDocumentIcon: LIGHT_ON_SURFACE,
   userAvatarImageBackground: 'transparent',
@@ -125,12 +110,12 @@ export const lightColors: TokenColors = {
   searchBarBackground: 'rgba(118, 118, 128, 0.12)',
 
   // Thinking bubble
-  thinkingBubbleBackground: '#f0f5fa',
-  thinkingBubbleText: '#0a5999',
-  thinkingBubbleBorder: 'rgba(10, 89, 153, 0.4)',
-  thinkingBubbleShadow: '#0a5999',
-  thinkingBubbleChevronBackground: 'rgba(10, 89, 153, 0.1)',
-  thinkingBubbleChevronBorder: 'rgba(10, 89, 153, 0.2)',
+  thinkingBubbleBackground: '#F5F3F0',
+  thinkingBubbleText: '#67615B',
+  thinkingBubbleBorder: '#DAD8D2',
+  thinkingBubbleShadow: '#67615B',
+  thinkingBubbleChevronBackground: '#EAE7E1',
+  thinkingBubbleChevronBorder: '#DAD8D2',
 
   // Status bar
   bgStatusActive: '#22c55e',
@@ -161,48 +146,46 @@ export const lightColors: TokenColors = {
   },
 };
 
-// Dark base values from canonical Figma. Where the canonical dark binding
-// differs visibly from the current dark Theme value, the current value
-// wins to avoid visual regression (tracked as a designer follow-up).
-const DARK_PRIMARY = '#DADDE6';
-const DARK_SECONDARY = '#95ABE6';
-const DARK_TERTIARY = '#80E6E4';
-const DARK_ERROR = '#FF653F';
-const DARK_BACKGROUND = '#000000';
-const DARK_ON_BACKGROUND = '#ffffff';
-const DARK_SURFACE = '#0E0E0E';
-const DARK_ON_SURFACE = '#E2E2E2';
-const DARK_INVERSE_ON_SURFACE = '#333333';
+// Les couleurs sombres de base.
+const DARK_PRIMARY = '#F3F1ED';
+const DARK_SECONDARY = '#739BF2';
+const DARK_TERTIARY = '#2DBE92';
+const DARK_ERROR = '#E45858';
+const DARK_BACKGROUND = '#161413';
+const DARK_ON_BACKGROUND = '#F0EEEA';
+const DARK_SURFACE = '#1E1C1A';
+const DARK_ON_SURFACE = '#F0EEEA';
+const DARK_INVERSE_ON_SURFACE = '#1C1A17';
 
 export const darkColors: TokenColors = {
   // MD3 base palette (dark) — verbatim from canonical Figma
   primary: DARK_PRIMARY,
-  onPrimary: '#44464C',
-  primaryContainer: '#5B5E66',
-  onPrimaryContainer: '#DEE0E6',
+  onPrimary: '#1C1A17',
+  primaryContainer: '#413D3A',
+  onPrimaryContainer: '#F0EEEA',
   secondary: DARK_SECONDARY,
   onSecondary: '#11214C',
-  secondaryContainer: '#424242',
-  onSecondaryContainer: '#E0E0E0',
+  secondaryContainer: '#3B3835',
+  onSecondaryContainer: '#EAE7E1',
   tertiary: DARK_TERTIARY,
-  onTertiary: '#014C4C',
-  tertiaryContainer: '#016665',
-  onTertiaryContainer: '#9EE6E5',
+  onTertiary: '#161413',
+  tertiaryContainer: '#18392F',
+  onTertiaryContainer: '#B3E6D6',
   error: DARK_ERROR,
   onError: '#4C100D',
-  errorContainer: '#661511',
-  onErrorContainer: '#E6ACA9',
+  errorContainer: '#4A1C1C',
+  onErrorContainer: '#F9C8C8',
   background: DARK_BACKGROUND,
   onBackground: DARK_ON_BACKGROUND,
   surface: DARK_SURFACE,
   onSurface: DARK_ON_SURFACE,
-  surfaceVariant: '#646466',
-  onSurfaceVariant: '#e3e4e6',
-  outline: '#444444',
-  outlineVariant: '#a1a1a1',
-  mutedLight: '#3a3937',
+  surfaceVariant: '#2B2926',
+  onSurfaceVariant: '#AAA59D',
+  outline: '#363330',
+  outlineVariant: '#605C57',
+  mutedLight: '#363330',
   // Figma `Color/Secondary/Default` — dark binding from canonical file.
-  secondaryDefault: '#2a2928',
+  secondaryDefault: '#2B2926',
   // MD3 extras
   surfaceDisabled: withOpacity('#333333', 0.12),
   onSurfaceDisabled: withOpacity('#e5e5e6', 0.38),
@@ -242,7 +225,7 @@ export const darkColors: TokenColors = {
   focusStateOpacity: stateLayerOpacity.focus,
 
   // Menu
-  menuBackground: '#2a2a2a',
+  menuBackground: '#23211F',
   menuBackgroundDimmed: withOpacity(DARK_SURFACE, 0.9),
   menuBackgroundActive: withOpacity(DARK_PRIMARY, 0.08),
   menuSeparator: withOpacity(DARK_PRIMARY, 0.5),
@@ -251,7 +234,7 @@ export const darkColors: TokenColors = {
   menuDangerText: DARK_ERROR,
 
   // Messages
-  authorBubbleBackground: '#212121',
+  authorBubbleBackground: '#312E2B',
   receivedMessageDocumentIcon: DARK_PRIMARY,
   sentMessageDocumentIcon: DARK_ON_SURFACE,
   userAvatarImageBackground: 'transparent',
@@ -264,12 +247,12 @@ export const darkColors: TokenColors = {
   searchBarBackground: 'rgba(28, 28, 30, 0.92)',
 
   // Thinking bubble
-  thinkingBubbleBackground: '#142e4d',
-  thinkingBubbleText: '#6abaff',
-  thinkingBubbleBorder: 'rgba(74, 140, 199, 0.6)',
-  thinkingBubbleShadow: '#4a9fff',
-  thinkingBubbleChevronBackground: 'rgba(74, 140, 199, 0.15)',
-  thinkingBubbleChevronBorder: 'rgba(74, 140, 199, 0.3)',
+  thinkingBubbleBackground: '#23211F',
+  thinkingBubbleText: '#AAA59D',
+  thinkingBubbleBorder: '#413D3A',
+  thinkingBubbleShadow: '#413D3A',
+  thinkingBubbleChevronBackground: '#312E2B',
+  thinkingBubbleChevronBorder: '#413D3A',
 
   // Status bar
   bgStatusActive: '#22c55e',

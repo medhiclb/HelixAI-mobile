@@ -10,19 +10,19 @@ import AppIntents
 
 @available(iOS 16.0, *)
 struct OpenPalChatIntent: AppIntent {
-    static var title: LocalizedStringResource = "Open Pal Chat"
-    static var description = IntentDescription("Open PocketPal and start chatting with a specific Pal")
+    static var title: LocalizedStringResource = "Ouvrir un Chat"
+    static var description = IntentDescription("Ouvrir Helix et commencer un Chat avec un persona")
     
     static var openAppWhenRun: Bool = true // Open the app
     
-    @Parameter(title: "Pal", description: "The Pal to chat with")
+    @Parameter(title: "Persona", description: "Le persona avec qui discuter")
     var pal: PalEntity
     
-    @Parameter(title: "Message", description: "Optional message to prefill", default: nil)
+    @Parameter(title: "Message", description: "Message à préparer (facultatif)", default: nil)
     var message: String?
     
     static var parameterSummary: some ParameterSummary {
-        Summary("Open chat with \(\.$pal)") {
+        Summary("Chat : \(\.$pal)") {
             \.$message
         }
     }
@@ -31,7 +31,7 @@ struct OpenPalChatIntent: AppIntent {
     func perform() async throws -> some IntentResult {
         // Build deep link URL
         var urlComponents = URLComponents()
-        urlComponents.scheme = "pocketpal"
+        urlComponents.scheme = "helixai"
         urlComponents.host = "chat"
         
         var queryItems: [URLQueryItem] = [

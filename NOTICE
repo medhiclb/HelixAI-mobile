@@ -1,0 +1,41 @@
+Helix mobile
+============
+
+Helix mobile is the phone companion of HelixAI
+(https://github.com/medhiclb/HelixAI).
+
+It is a fork of PocketPal AI v1.25.1
+(https://github.com/a-ghorbani/pocketpal-ai),
+Copyright (c) 2024 Asghar Ghorbani, distributed under the MIT License.
+The full text is in LICENSE and applies to all the code inherited from
+PocketPal AI. PocketPal AI and its author neither endorse nor maintain this
+fork.
+
+Additions and changes made for Helix are
+Copyright (C) 2026 Medhi Clabaut
+and are licensed under the GNU Affero General Public License v3.0, like
+HelixAI. The full text is in LICENSES/AGPL-3.0.txt. They are, in particular:
+
+  - src/helix/
+  - ios/PocketPal/Helix/
+  - android/app/src/main/java/com/pocketpalai/helix/ and its tests
+  - scripts/helix/ and jest/helix/
+  - the Hindi catalogue and the completed French catalogue in src/locales/
+
+The application as a whole is therefore distributed under the terms of the
+AGPL-3.0, the MIT notice above being kept.
+
+Internal names (the Xcode project, the com.pocketpal packages) are kept so that
+fixes from the original project stay easy to bring in.
+
+Removed from the original project: PalsHub, in-app purchases, Firebase,
+Supabase, Google and Apple sign-in, feedback and benchmark uploads, web search,
+the local API server.
+
+Third-party components keep their own licences. Those of the bundled voice
+engine are in src/assets/licenses/ and shown in the app, under "About". The
+Plus Jakarta Sans typeface is under the SIL Open Font License 1.1.
+
+Models are not part of this software. The built-in catalogue only offers models
+under Apache-2.0 or MIT; a model found through the Hugging Face search keeps the
+licence chosen by its author.

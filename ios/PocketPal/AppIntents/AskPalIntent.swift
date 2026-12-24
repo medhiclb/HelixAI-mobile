@@ -10,19 +10,19 @@ import AppIntents
 
 @available(iOS 16.0, *)
 struct AskPalIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ask Pal"
-    static var description = IntentDescription("Ask a question to a specific Pal and get an AI response")
+    static var title: LocalizedStringResource = "Demander à un persona"
+    static var description = IntentDescription("Posez une question à l'un de vos personas, et recevez sa réponse")
     
     static var openAppWhenRun: Bool = false // Run in background
     
-    @Parameter(title: "Pal", description: "The Pal to ask")
+    @Parameter(title: "Persona", description: "Le persona à interroger")
     var pal: PalEntity
     
-    @Parameter(title: "Message", description: "Your question or message")
+    @Parameter(title: "Message", description: "Votre question ou votre message")
     var message: String
     
     static var parameterSummary: some ParameterSummary {
-        Summary("Ask \(\.$pal) \(\.$message)")
+        Summary("\(\.$pal) : \(\.$message)")
     }
     
     @MainActor
@@ -57,7 +57,6 @@ struct AskPalIntent: AppIntent {
             var finalSystemPrompt = pal.systemPrompt
             if let params = pal.parameters, !params.isEmpty {
                 finalSystemPrompt = MustacheRenderer.render(template: pal.systemPrompt, parameters: params)
-                print("[LlamaInferenceEngine] Rendered system prompt: \(finalSystemPrompt)")
             }
 
             // Use model ID for cache validation
@@ -109,11 +108,11 @@ enum AskPalError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyMessage:
-            return "Please provide a message to send to the Pal"
+            return NSLocalizedString("Écrivez un message pour le persona.", comment: "")
         case .noModelAvailable:
-            return "No AI model is available. Please download a model in the PocketPal app first."
-        case .inferenceFailed(let details):
-            return "Failed to generate response: \(details)"
+            return NSLocalizedString("Aucun modèle n'est disponible. Téléchargez-en un dans Helix.", comment: "")
+        case .inferenceFailed:
+            return NSLocalizedString("La réponse n'a pas pu être produite.", comment: "")
         }
     }
 }

@@ -14,53 +14,63 @@ import enData from '../en.json';
 import type {Translations} from '../types';
 import type {AvailableLanguage} from '../index';
 
-const EXPECTED_SECTIONS = [
-  'common',
-  'settings',
-  'memory',
-  'storage',
-  'generation',
-  'models',
-  'completionParams',
-  'about',
-  'feedback',
-  'components',
-  'palsScreen',
-  'validation',
-  'camera',
-  'video',
-  'screenTitles',
-  'chat',
-  'benchmark',
-  'errors',
-  'simulator',
-  'voiceAndSpeech',
-  'htmlPreview',
-  'onboarding',
-  'downloadBanner',
-  'voiceInput',
-  'voiceMode',
-  'plus',
+const ALL_LANGUAGES: AvailableLanguage[] = [
+  'fr',
+  'en',
+  'es',
+  'de',
+  'ar',
+  'zh',
+  'ja',
+  'ru',
+  'hi',
 ];
 
-const ALL_LANGUAGES: AvailableLanguage[] = [
-  'en',
-  'ar',
-  'es',
-  'fa',
-  'he',
-  'id',
-  'ja',
-  'ko',
-  'ms',
-  'pl',
-  'pt',
-  'pt_BR',
-  'ru',
-  'uk',
-  'zh',
-  'zh_Hant',
-];
+/** Toutes les feuilles d'un catalogue, par chemin. */
+const feuilles = (noeud: any, chemin = ''): Array<[string, string]> =>
+  typeof noeud === 'string'
+    ? [[chemin, noeud]]
+    : Object.entries(noeud).flatMap(([cle, valeur]) =>
+        feuilles(valeur, chemin ? `${chemin}.${cle}` : cle),
+      );
+const variables = (modele: string) =>
+  (modele.match(/\{\{\w+\}\}/g) ?? []).sort();
+
+describe('catalogues complets', () => {
+  const source = new Map(feuilles(enData));
+
+  it.each(ALL_LANGUAGES)(
+    '%s a toutes les clés et les mêmes variables',
+    lang => {
+      const traduit = new Map(feuilles(require(`../${lang}.json`)));
+      expect([...traduit.keys()].sort()).toEqual([...source.keys()].sort());
+      for (const [cle, modele] of source) {
+        expect([cle, variables(traduit.get(cle)!)]).toEqual([
+          cle,
+          variables(modele),
+        ]);
+      }
+    },
+  );
+
+  it.each(ALL_LANGUAGES)(
+    '%s ne contient ni tiret cadratin ni autre marque',
+    lang => {
+      for (const [cle, valeur] of feuilles(require(`../${lang}.json`))) {
+        expect([cle, valeur.includes('\u2014')]).toEqual([cle, false]);
+        if (cle !== 'about.description') {
+          expect([cle, /pocket\s?pal/i.test(valeur)]).toEqual([cle, false]);
+        }
+      }
+    },
+  );
+
+  it('le français dit Chat, jamais Discussion', () => {
+    for (const [cle, valeur] of feuilles(require('../fr.json'))) {
+      expect([cle, /discussion/i.test(valeur)]).toEqual([cle, false]);
+    }
+  });
+});
 
 const NON_EN_LANGUAGES = ALL_LANGUAGES.filter(l => l !== 'en');
 
@@ -73,17 +83,6 @@ describe('l10n object', () => {
   it('l10n.en is eagerly loaded and equals raw enData', () => {
     expect(l10n.en).toBe(enData); // same reference, not a copy
   });
-
-  it.each(ALL_LANGUAGES)(
-    'l10n.%s has all expected top-level sections',
-    lang => {
-      const sections = Object.keys(l10n[lang]);
-      for (const section of EXPECTED_SECTIONS) {
-        expect(sections).toContain(section);
-      }
-      expect(sections).toHaveLength(EXPECTED_SECTIONS.length);
-    },
-  );
 
   it('l10n.en matches the raw en.json data', () => {
     expect(l10n.en).toEqual(enData);
@@ -140,15 +139,6 @@ describe('l10n object', () => {
       expect(lang in l10n).toBe(true);
     }
     expect('xx' in l10n).toBe(false);
-    expect('fr' in l10n).toBe(false);
-  });
-
-  it('returns undefined for unsupported language key', () => {
-    // Access a property that does not exist on the l10n object
-
-    expect((l10n as any).xx).toBeUndefined();
-
-    expect((l10n as any).fr).toBeUndefined();
   });
 
   it('Object.keys does NOT trigger lazy-loading getters', () => {
@@ -196,42 +186,6 @@ describe('exports', () => {
     for (const lang of supportedLanguages) {
       expect(languageDisplayNames[lang]).toContain(`(${lang.toUpperCase()})`);
     }
-  });
-
-  it('languageDisplayNames contains expected values', () => {
-    expect(languageDisplayNames.en).toBe('English (EN)');
-    expect(languageDisplayNames.ar).toBe(
-      '\u0627\u0644\u0639\u0631\u0628\u064A\u0629 (AR)',
-    );
-    expect(languageDisplayNames.es).toBe('Español (ES)');
-    expect(languageDisplayNames.fa).toBe('\u0641\u0627\u0631\u0633\u06CC (FA)');
-    expect(languageDisplayNames.he).toBe('\u05E2\u05D1\u05E8\u05D9\u05EA (HE)');
-    expect(languageDisplayNames.id).toBe('Indonesia (ID)');
-    expect(languageDisplayNames.ja).toBe('\u65E5\u672C\u8A9E (JA)');
-    expect(languageDisplayNames.ko).toBe('\uD55C\uAD6D\uC5B4 (KO)');
-    expect(languageDisplayNames.ms).toBe('Melayu (MS)');
-    expect(languageDisplayNames.pl).toBe('Polski (PL)');
-    expect(languageDisplayNames.pt).toBe('Português (PT)');
-    expect(languageDisplayNames.pt_BR).toBe('Português (PT_BR)');
-    expect(languageDisplayNames.ru).toBe(
-      '\u0420\u0443\u0441\u0441\u043A\u0438\u0439 (RU)',
-    );
-    expect(languageDisplayNames.uk).toBe(
-      '\u0423\u043A\u0440\u0430\u0457\u043D\u0441\u044C\u043A\u0430 (UK)',
-    );
-    expect(languageDisplayNames.zh).toBe('\u4E2D\u6587 (ZH)');
-    expect(languageDisplayNames.zh_Hant).toBe(
-      '\u7E41\u9AD4\u4E2D\u6587 (ZH_HANT)',
-    );
-  });
-
-  it('resolves pt and pt_BR to different translations', () => {
-    // European vs Brazilian Portuguese are separate locales, and their
-    // Settings header strings happen to be identical — so a wiring mistake
-    // that pointed both at one JSON would not show up on screen.
-    expect(l10n.pt.settings.useMmapDescription).not.toBe(
-      l10n.pt_BR.settings.useMmapDescription,
-    );
   });
 
   it('languageDisplayNames has exactly the same keys as supportedLanguages', () => {

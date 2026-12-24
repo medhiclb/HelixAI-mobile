@@ -34,6 +34,7 @@ import {palStore} from '../../store';
 import type {Pal, TalentRef} from '../../types/pal';
 
 import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 
 import {Sheet} from '..';
 
@@ -116,7 +117,7 @@ export const PalSheet: React.FC<PalSheetProps> = observer(
         if (param.required) {
           dynamicFields[param.key] = z
             .string()
-            .min(1, `${param.label} is required`);
+            .min(1, t(l10n.misc.requiredField, {name: param.label}));
         } else {
           dynamicFields[param.key] = z.string().optional();
         }

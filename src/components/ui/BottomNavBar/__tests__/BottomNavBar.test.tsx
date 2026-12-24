@@ -49,6 +49,6 @@ runSnapshotMatrix(
   {
     variants: ['default'] as const,
     sizes: ['m'] as const,
-    langs: ['fa'] as const,
+    langs: ['ar'] as const,
   },
 );

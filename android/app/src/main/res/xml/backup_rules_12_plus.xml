@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <data-extraction-rules>
     <cloud-backup disableIfNoEncryptionCapabilities="true">
+        <!-- Le lien avec l'ordinateur : chiffré par le Keystore de cet appareil,
+             il ne servirait à rien ailleurs, et n'a pas à en sortir. -->
+        <exclude domain="file" path="datastore/RN_KEYCHAIN.preferences_pb"/>
+        <exclude domain="sharedpref" path="RN_KEYCHAIN.xml"/>
         <exclude domain="file" path="models/"/>
-        <!-- Neural TTS model files (Supertonic, ~265 MB) live under files/tts/ -->
+        <!-- Neural TTS model files live under files/tts/ -->
         <exclude domain="file" path="tts/"/>
         <!-- Whisper ASR model files (up to ~547 MB) live under files/asr/ -->
         <exclude domain="file" path="asr/"/>
@@ -14,6 +18,10 @@
     </cloud-backup>
 
     <device-transfer>
+        <!-- Le lien avec l'ordinateur : chiffré par le Keystore de cet appareil,
+             il ne servirait à rien ailleurs, et n'a pas à en sortir. -->
+        <exclude domain="file" path="datastore/RN_KEYCHAIN.preferences_pb"/>
+        <exclude domain="sharedpref" path="RN_KEYCHAIN.xml"/>
         <exclude domain="file" path="models/"/>
         <exclude domain="file" path="tts/"/>
         <exclude domain="file" path="asr/"/>

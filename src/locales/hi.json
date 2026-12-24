@@ -1,0 +1,1350 @@
+{
+  "common": {
+    "cancel": "रद्द करें",
+    "delete": "हटाएँ",
+    "dismiss": "बंद करें",
+    "rename": "नाम बदलें",
+    "reset": "रीसेट करें",
+    "save": "सहेजें",
+    "stop": "रोकें",
+    "update": "अपडेट करें",
+    "error": "त्रुटि",
+    "networkError": "नेटवर्क की समस्या। फिर से कोशिश करें।",
+    "downloadETA": "शेष समय",
+    "calculating": "गणना हो रही है...",
+    "second": "सेकंड",
+    "seconds": "सेकंड",
+    "year": "वर्ष",
+    "years": "वर्ष",
+    "month": "महीना",
+    "months": "महीने",
+    "week": "सप्ताह",
+    "weeks": "सप्ताह",
+    "day": "दिन",
+    "days": "दिन",
+    "hour": "घंटा",
+    "hours": "घंटे",
+    "minute": "मिनट",
+    "minutes": "मिनट",
+    "ok": "ठीक है",
+    "close": "बंद करें",
+    "gallery": "गैलरी",
+    "noResults": "कोई परिणाम नहीं"
+  },
+  "settings": {
+    "modelInitializationSettings": "मॉडल शुरू करने की सेटिंग",
+    "openCLQuantizationNote": "OpenCL के साथ शुद्ध Q4_0 मॉडल सबसे तेज़ चलते हैं।",
+    "openCLDocsLink": "विवरण के लिए llama.cpp का OpenCL दस्तावेज़ देखें।",
+    "layersOnGPU": "GPU पर परतें: {{gpuLayers}}",
+    "deviceSelection": "डिवाइस चुनें",
+    "deviceSelectionIOS": "गणना चिप (Metal)",
+    "deviceSelectionIOSDescription": "Metal GPU या केवल CPU चुनें",
+    "deviceSelectionAndroidDescription": "गणना चिप चुनें: CPU, GPU या Hexagon NPU",
+    "cpuOnlyNoAccelerators": "केवल CPU: कोई हार्डवेयर एक्सेलरेटर नहीं मिला",
+    "contextSize": "संदर्भ का आकार",
+    "contextSizePlaceholder": "संदर्भ का आकार लिखें (न्यूनतम {{minContextSize}})",
+    "invalidContextSizeError": "सही संख्या लिखें (न्यूनतम {{minContextSize}})",
+    "modelReloadNotice": "बदलाव लागू करने के लिए मॉडल को फिर से लोड करना होगा।",
+    "advancedSettings": "उन्नत सेटिंग",
+    "batchSize": "बैच का आकार",
+    "batchSizeDescription": "बैच का आकार: {{batchSize}}{{effectiveBatch}}",
+    "effectiveLabel": "प्रभावी",
+    "physicalBatchSize": "भौतिक बैच का आकार",
+    "physicalBatchSizeDescription": "भौतिक बैच का आकार: {{physicalBatchSize}}{{effectivePhysicalBatch}}",
+    "cpuThreads": "CPU थ्रेड",
+    "cpuThreadsDescription": "{{maxThreads}} में से {{threads}} थ्रेड उपयोग में",
+    "imageMaxTokens": "छवि के अधिकतम टोकन",
+    "imageMaxTokensDescription": "छवि पढ़ने के लिए अधिकतम टोकन: {{tokens}}{{effectiveTokens}} (कम = तेज़, कम बारीकी)",
+    "flashAttention": "Flash Attention",
+    "flashAttentionIOSDescription": "कम मेमोरी वाला अटेंशन (Metal पर अपने-आप चालू)",
+    "flashAttentionAndroidDescription": "OpenCL की स्थिति सहेजने के लिए इसे बंद रखें",
+    "flashAttentionAuto": "अपने-आप",
+    "flashAttentionOn": "चालू",
+    "flashAttentionOff": "बंद",
+    "keyCacheType": "कुंजी कैश का प्रकार",
+    "keyCacheTypeDescription": "कुंजी की गणना के लिए कैश का प्रकार चुनें",
+    "keyCacheTypeDisabledDescription": "कैश का प्रकार बदलने के लिए Flash Attention चालू करें",
+    "valueCacheType": "मान कैश का प्रकार",
+    "valueCacheTypeDescription": "मान की गणना के लिए कैश का प्रकार चुनें",
+    "valueCacheTypeDisabledDescription": "कैश का प्रकार बदलने के लिए Flash Attention चालू करें",
+    "memorySettings": "मेमोरी",
+    "useMlock": "मेमोरी में बनाए रखें",
+    "useMlockDescription": "मॉडल को RAM में ही रखता है, उसे संपीड़ित या स्वैप नहीं होने देता",
+    "useMmap": "मेमोरी मैपिंग",
+    "useMmapDescription": "मॉडल की फ़ाइल ज़रूरत के अनुसार पढ़ता है, जिससे वह जल्दी लोड होता है",
+    "weightRepacking": "वेट को फिर से व्यवस्थित करें",
+    "weightRepackingDescription": "मेमोरी मैपिंग बंद होने पर, थोड़ी अधिक मेमोरी लेकर आपका संदेश तेज़ी से पढ़ता है। उत्तर लिखने की गति नहीं बदलती।",
+    "speculativeDecoding": "स्पेक्युलेटिव डिकोडिंग",
+    "speculativeDecodingDescription": "एक छोटा सहायक मॉडल (या अंतर्निहित MTP) अगले शब्दों का अनुमान लगाकर लिखना तेज़ करता है। प्रायोगिक।",
+    "speculativeNotMTPCapable": "सक्रिय मॉडल इसका उपयोग नहीं कर सकता और कोई उपयुक्त सहायक मॉडल नहीं है, इसलिए इसका असर नहीं होगा। संगत मॉडलों पर यह अपने-आप लागू होता है।",
+    "speculativeDraftModel": "सहायक मॉडल",
+    "speculativeDraftModelDescription": "सक्रिय मॉडल के लिए टोकन सुझाता है।",
+    "speculativeDraftModelNone": "कोई नहीं (अंतर्निहित MTP)",
+    "speculativeDraftModelIgnoredOverridden": "सक्रिय मॉडल का अपना सहायक मॉडल है, इसलिए यह चुनाव अनदेखा किया जाता है।",
+    "speculativeDraftModelIgnoredIncompatible": "यह सहायक मॉडल सक्रिय मॉडल के साथ संगत नहीं है, इसलिए इसे अनदेखा किया जाता है।",
+    "speculativeDraftModelIgnoredNotCapable": "इस मॉडल में सहायक परतें नहीं हैं, इसलिए इसका उपयोग सहायक मॉडल के रूप में नहीं हो सकता।",
+    "speculativeDraftKeyCacheType": "सहायक मॉडल का कुंजी कैश",
+    "speculativeDraftValueCacheType": "सहायक मॉडल का मान कैश",
+    "speculativeDraftNGpuLayers": "GPU पर सहायक परतें",
+    "speculativeDraftNGpuLayersDescription": "GPU को दी जाने वाली सहायक मॉडल की परतों की संख्या।",
+    "speculativeDraftCacheTypeInactiveDescription": "स्पेक्युलेटिव डिकोडिंग चलने पर लागू होता है।",
+    "ttsAvailability": "पढ़कर सुनाना",
+    "ttsAvailabilityDescription": "उत्तरों को बोलकर सुनाता है।",
+    "ttsAvailabilityLowMemoryWarning": "इस डिवाइस में मेमोरी कम है: सुनाना रुक-रुककर हो सकता है।",
+    "modelLoadingSettings": "मॉडल लोड करने की सेटिंग",
+    "autoOffloadLoad": "अपने-आप उतारें/लोड करें",
+    "autoOffloadLoadDescription": "ऐप पृष्ठभूमि में जाने पर मॉडल को मेमोरी से हटाएँ।",
+    "autoNavigateToChat": "अपने-आप चैट पर जाएँ",
+    "autoNavigateToChatDescription": "लोड शुरू होने पर चैट खोलें।",
+    "appSettings": "ऐप की सेटिंग",
+    "language": "भाषा",
+    "languageSheetTitle": "भाषा",
+    "languageSearchPlaceholder": "भाषा खोजें",
+    "darkMode": "गहरा रंग",
+    "displayMemoryUsage": "मेमोरी का उपयोग दिखाएँ",
+    "displayMemoryUsageDescription": "चैट पेज पर मेमोरी का उपयोग दिखाएँ।",
+    "exportOptions": "निर्यात के विकल्प",
+    "exportLegacyChats": "पुरानी चैट निर्यात करें",
+    "exportLegacyChatsDescription": "अगर पुरानी चैट का स्थानांतरण नहीं हो पाया हो, तो यहाँ से उन्हें वापस पाएँ।",
+    "exportButton": "निर्यात करें",
+    "importSuccess": "{{count}} चैट आयात की गईं।",
+    "importError": "चैट आयात नहीं हो सकीं। फ़ाइल का प्रारूप जाँचें।",
+    "apiSettingsTitle": "API सेटिंग",
+    "huggingFaceTokenLabel": "Hugging Face टोकन",
+    "tokenIsSetDescription": "टोकन सेट है। सीमित पहुँच वाले मॉडलों के लिए ज़रूरी है।",
+    "setTokenDescription": "Hugging Face के सीमित पहुँच वाले मॉडलों के लिए टोकन सेट करें।",
+    "setTokenButton": "टोकन सेट करें",
+    "useHfTokenLabel": "HF टोकन का उपयोग करें",
+    "useHfTokenDescription": "अनुरोधों में टोकन का उपयोग करें। अगर टोकन से साइन-इन में समस्या हो, तो इसे बंद करें।",
+    "cacheStorageTitle": "कैश और स्टोरेज",
+    "clearPalCaches": "शॉर्टकट का कैश साफ़ करें",
+    "clearPalCachesDescription": "शॉर्टकट को तेज़ करने वाला अस्थायी डेटा हटाता है। आपके पर्सोना और चैट पर असर नहीं होता।",
+    "clearCachesButton": "कैश साफ़ करें",
+    "clearCachesConfirmTitle": "शॉर्टकट का कैश साफ़ करें?",
+    "clearCachesConfirmMessage": "कैश का सारा डेटा हट जाएगा ({{fileCount}} फ़ाइलें, {{size}})। पहली बार शॉर्टकट थोड़े धीमे हो सकते हैं। आपके पर्सोना और चैट पर असर नहीं होगा।",
+    "clearCachesSuccess": "कैश की {{count}} फ़ाइलें हटाई गईं।",
+    "clearCachesError": "कैश साफ़ नहीं हो सका। फिर से कोशिश करें।",
+    "noCachesToClear": "कैश पहले से खाली है।",
+    "removeRemoteModel": "{{modelName}} ({{serverName}}) हटाएँ?",
+    "routerModels": {
+      "cancel": "रद्द करें",
+      "loadFailed": "यह मॉडल लोड नहीं हुआ।",
+      "unloadNotReleased": "सर्वर ने इस मॉडल को मुक्त नहीं किया।",
+      "serverUnreachable": "इस सर्वर से संपर्क नहीं हो सका।",
+      "waitStopped": "इस मॉडल का इंतज़ार बंद किया गया।",
+      "failureWithServerWords": "{{label}}\n\n“{{message}}”",
+      "dismiss": "बंद करें"
+    }
+  },
+  "memory": {
+    "shortWarning": "मेमोरी की चेतावनी",
+    "multimodalWarning": "इस डिवाइस में छवियाँ समझने वाले मॉडल के लिए शायद पर्याप्त संसाधन नहीं हैं।",
+    "memoryTight": "मेमोरी सीमित है",
+    "lowMemory": "मेमोरी कम है",
+    "memoryDetailMessage": "इस मॉडल को लगभग {{needed}} चाहिए, जबकि लगभग {{available}} ही उपलब्ध है। ऐप के उपयोग के साथ यह अनुमान सुधरता है।",
+    "estimatedMemory": "अनुमानित मेमोरी: लगभग {{size}}",
+    "alerts": {
+      "memoryWarningTitle": "मेमोरी की चेतावनी",
+      "memoryWarningMessage": "यह मॉडल उपलब्ध मेमोरी से बड़ा हो सकता है, जिससे ऐप अस्थिर हो सकता है। फिर भी लोड करें?",
+      "multimodalWarningTitle": "डिवाइस की क्षमता",
+      "multimodalWarningMessage": "इस डिवाइस में छवियाँ समझने वाले मॉडल के लिए शायद पर्याप्त संसाधन नहीं हैं, और ऐप अस्थिर हो सकता है। फिर भी आगे बढ़ें?",
+      "combinedWarningTitle": "डिवाइस की क्षमता",
+      "combinedWarningMessage": "यह मॉडल उपलब्ध मेमोरी से बड़ा हो सकता है और इस डिवाइस में छवियों के लिए शायद पर्याप्त संसाधन नहीं हैं। ऐप अस्थिर हो सकता है। फिर भी आगे बढ़ें?",
+      "cancel": "रद्द करें",
+      "continue": "जारी रखें"
+    }
+  },
+  "storage": {
+    "checkFailed": "स्टोरेज की जाँच नहीं हो सकी",
+    "lowStorage": "स्टोरेज कम है! मॉडल {{modelSize}} > खाली {{freeSpace}}"
+  },
+  "generation": {
+    "modelNotInitialized": "मॉडल अभी शुरू नहीं हुआ है",
+    "failedToGenerate": "उत्तर नहीं लिखा जा सका"
+  },
+  "models": {
+    "fileManagement": {
+      "fileAlreadyExists": "फ़ाइल पहले से मौजूद है",
+      "fileAlreadyExistsMessage": "इस नाम की फ़ाइल पहले से मौजूद है। आप क्या करना चाहेंगे?",
+      "replace": "बदलें",
+      "keepBoth": "दोनों रखें",
+      "copyingModel": "मॉडल की फ़ाइल कॉपी हो रही है...",
+      "copyFailed": "मॉडल की फ़ाइल कॉपी नहीं हो सकी"
+    },
+    "labels": {
+      "localModel": "स्थानीय",
+      "hfModel": "HF",
+      "unknownGroup": "अज्ञात",
+      "availableToUse": "उपयोग के लिए तैयार",
+      "availableToDownload": "डाउनलोड के लिए उपलब्ध",
+      "useAddButtonForMore": "और मॉडल खोजने के लिए + बटन दबाएँ"
+    },
+    "vision": "दृष्टि",
+    "mmproj": "प्रोजेक्टर",
+    "multimodal": {
+      "settings": "छवियाँ",
+      "projectionModels": "प्रोजेक्शन मॉडल",
+      "noCompatibleModels": "कोई संगत प्रोजेक्शन मॉडल नहीं मिला",
+      "selected": "चुना गया",
+      "select": "चुनें",
+      "download": "डाउनलोड करें",
+      "projectionMissingWarning": "प्रोजेक्शन मॉडल नहीं है",
+      "projectionMissingShort": "प्रोजेक्शन नहीं है",
+      "reloadModelTitle": "मॉडल फिर से लोड करें",
+      "reloadModelMessage": "नया प्रोजेक्शन मॉडल लागू करने के लिए मॉडल को फिर से लोड करना होगा। अभी लोड करें?",
+      "reload": "फिर से लोड करें",
+      "deleteProjectionTitle": "प्रोजेक्शन मॉडल हटाएँ",
+      "deleteProjectionMessage": "यह प्रोजेक्शन मॉडल हटाएँ?",
+      "cannotDeleteTitle": "हटाया नहीं जा सकता",
+      "visionControls": {
+        "enableVision": "इसे छवियाँ देखने दें",
+        "visionEnabled": "छवियाँ चालू हैं",
+        "projectionModelSize": "प्रोजेक्शन मॉडल के लिए +{{size}}",
+        "includesVisionCapability": "छवियाँ देख सकता है",
+        "requiresProjectionModel": "पहले कोई संगत प्रोजेक्शन मॉडल डाउनलोड करें"
+      },
+      "cannotDeleteActive": "यह प्रोजेक्शन मॉडल अभी उपयोग में है।",
+      "cannotDeleteInUse": "डाउनलोड किए गए ये मॉडल इस प्रोजेक्शन मॉडल का उपयोग करते हैं:",
+      "dependentModels": "संबंधित मॉडल:",
+      "visionWillBeDisabled": "ये मॉडल अब छवियाँ नहीं देख पाएँगे।"
+    },
+    "buttons": {
+      "addFromHuggingFace": "Hugging Face से जोड़ें",
+      "addLocalModel": "फ़ोन से मॉडल जोड़ें",
+      "reset": "रीसेट करें"
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Hugging Face के मॉडल",
+      "menuTitleDownloaded": "डाउनलोड किए गए मॉडल",
+      "menuTitleGrouped": "मॉडल के प्रकार से समूह बनाएँ",
+      "menuTitleReset": "मॉडल सूची रीसेट करें"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "रीसेट करें",
+      "confirmReset": "रीसेट की पुष्टि"
+    },
+    "chatTemplate": {
+      "label": "मूल चैट टेम्पलेट:"
+    },
+    "details": {
+      "title": "उपलब्ध GGUF फ़ाइलें"
+    },
+    "modelFile": {
+      "alerts": {
+        "cannotRemoveTitle": "हटाया नहीं जा सकता",
+        "modelPreset": "यह मॉडल पहले से शामिल है।",
+        "downloadedFirst": "यह मॉडल डाउनलोड है। पहले उसकी फ़ाइल हटाएँ।",
+        "removeTitle": "मॉडल हटाएँ",
+        "removeMessage": "इस मॉडल को सूची से हटाएँ?",
+        "removeError": "मॉडल हटाया नहीं जा सका।",
+        "alreadyDownloadedTitle": "मॉडल पहले से डाउनलोड है",
+        "alreadyDownloadedMessage": "यह मॉडल पहले से डाउनलोड है।",
+        "deleteTitle": "मॉडल हटाएँ",
+        "deleteMessage": "डाउनलोड किया गया यह मॉडल हटाएँ?"
+      },
+      "buttons": {
+        "remove": "हटाएँ"
+      },
+      "warnings": {
+        "storage": {
+          "message": "पर्याप्त स्टोरेज उपलब्ध नहीं है।",
+          "shortMessage": "स्टोरेज कम है"
+        },
+        "memory": {
+          "message": "मॉडल का आकार डिवाइस की कुल मेमोरी के करीब या उससे अधिक है। ऐप अनपेक्षित व्यवहार कर सकता है।"
+        },
+        "legacy": {
+          "message": "पुराना क्वांटाइज़ेशन प्रारूप: मॉडल शायद न चले।",
+          "shortMessage": "पुराना क्वांटाइज़ेशन"
+        },
+        "multiple": "{{count}} चेतावनियाँ"
+      },
+      "labels": {
+        "downloadSpeed": "{{speed}}"
+      }
+    },
+    "search": {
+      "noResults": "कोई मॉडल नहीं मिला",
+      "loadingMore": "और लोड हो रहा है...",
+      "searchPlaceholder": "Hugging Face पर मॉडल खोजें",
+      "modelUpdatedLong": "{{time}} पहले अपडेट हुआ",
+      "modelUpdatedShort": "{{time}} पहले",
+      "modelUpdatedJustNowLong": "अभी-अभी अपडेट हुआ",
+      "modelUpdatedJustNowShort": "अभी-अभी",
+      "errorOccurred": "मॉडल लोड नहीं हो सके। फिर से कोशिश करें।",
+      "filters": {
+        "author": "लेखक",
+        "authorPlaceholder": "लेखक से छाँटें...",
+        "sortBy": "क्रम",
+        "clearFilters": "फ़िल्टर हटाएँ",
+        "sortRelevance": "प्रासंगिकता",
+        "sortDownloads": "डाउनलोड",
+        "sortRecent": "हाल में अपडेट",
+        "sortLikes": "सबसे पसंदीदा"
+      }
+    },
+    "modelCard": {
+      "alerts": {
+        "deleteTitle": "मॉडल हटाएँ",
+        "deleteMessage": "डाउनलोड किया गया यह मॉडल हटाएँ?",
+        "removeTitle": "मॉडल हटाएँ",
+        "removeMessage": "इस मॉडल को सूची से हटाएँ?"
+      },
+      "buttons": {
+        "settings": "सेटिंग",
+        "download": "डाउनलोड करें",
+        "remove": "हटाएँ",
+        "load": "लोड करें",
+        "offload": "उतारें"
+      },
+      "labels": {
+        "skills": "क्षमताएँ: ",
+        "vision": "दृष्टि",
+        "visionSupported": "समर्थित",
+        "visionNotSupported": "समर्थित नहीं",
+        "visionUnknown": "अज्ञात",
+        "capabilities": "क्षमताएँ।",
+        "modelName": "मॉडल का नाम",
+        "contextLength": "संदर्भ की लंबाई",
+        "architecture": "आर्किटेक्चर",
+        "author": "लेखक",
+        "requiresProjectionModel": "प्रोजेक्शन मॉडल ज़रूरी है",
+        "downloadProjectionModel": "प्रोजेक्शन मॉडल डाउनलोड करें",
+        "viewModelCardOnHuggingFace": "Hugging Face पर मॉडल का पेज देखें",
+        "draftOnlyReason": "केवल सहायक मॉडल। इसे सेटिंग → स्पेक्युलेटिव डिकोडिंग में चुनें।"
+      },
+      "projectorOffer": {
+        "rowTitle": "छवियाँ देखने के लिए प्रोजेक्शन मॉडल चाहिए",
+        "download": "डाउनलोड करें",
+        "downloading": "प्रोजेक्शन मॉडल डाउनलोड हो रहा है · {{progress}}%",
+        "a11yWithSize": "प्रोजेक्शन मॉडल डाउनलोड करें, {{size}}"
+      },
+      "accessibility": {
+        "expandDetails": "विवरण दिखाएँ",
+        "collapseDetails": "विवरण छिपाएँ",
+        "memoryWarning": "मेमोरी की चेतावनी",
+        "downloadProgress": "डाउनलोड की प्रगति",
+        "settingsButton": "मॉडल की सेटिंग",
+        "deleteButton": "मॉडल हटाएँ"
+      }
+    },
+    "modelSettings": {
+      "template": {
+        "label": "टेम्पलेट:",
+        "editButton": "बदलें",
+        "dialogTitle": "चैट टेम्पलेट बदलें",
+        "note1": "ध्यान दें: टेम्पलेट बदलने से BOS, EOS और सिस्टम निर्देश बदल सकते हैं।",
+        "note2": "Nunjucks का उपयोग होता है। मॉडल का अपना टेम्पलेट रखने के लिए खाली छोड़ें।",
+        "placeholder": "अपना चैट टेम्पलेट यहाँ लिखें...",
+        "closeButton": "बंद करें"
+      },
+      "stopWords": {
+        "label": "रोकने वाले शब्द",
+        "placeholder": "रोकने वाला नया शब्द जोड़ें"
+      },
+      "tokenSettings": {
+        "bos": "BOS",
+        "eos": "EOS",
+        "addGenerationPrompt": "उत्तर शुरू करने का संकेत जोड़ें",
+        "systemPrompt": "सिस्टम निर्देश"
+      }
+    },
+    "modelDescription": {
+      "size": "आकार: ",
+      "parameters": "पैरामीटर: ",
+      "separator": " | ",
+      "notAvailable": "उपलब्ध नहीं"
+    },
+    "modelCapabilities": {
+      "questionAnswering": "प्रश्नों के उत्तर",
+      "summarization": "सारांश",
+      "reasoning": "तर्क",
+      "roleplay": "भूमिका निभाना",
+      "instructions": "निर्देशों का पालन",
+      "code": "कोड लिखना",
+      "math": "गणित",
+      "multilingual": "बहुभाषी",
+      "rewriting": "पुनर्लेखन",
+      "creativity": "रचनात्मक लेखन",
+      "vision": "दृष्टि",
+      "mtp": "स्पेक्युलेटिव (MTP)",
+      "mtpDraft": "सहायक मॉडल"
+    }
+  },
+  "completionParams": {
+    "include_thinking_in_context": "मॉडल की सोच को अगले संदर्भ में शामिल करता है। इसे बंद करने से जगह बचती है, पर उत्तरों पर असर पड़ सकता है।",
+    "jinja": "चैट को Jinja टेम्पलेट से तैयार करता है। अधिकतर नए मॉडलों के लिए इसे चालू रखें।",
+    "grammar": "लिखे जाने वाले पाठ को तय व्याकरण या प्रारूप में रखता है",
+    "stop": "वे वाक्यांश जिन पर लिखना रुक जाता है",
+    "n_predict": "लिखे जाने वाले टोकन की अधिकतम संख्या। सीमा न रखने के लिए असीमित, या अपना मान देने के लिए कस्टम चुनें।",
+    "n_probs": "वैकल्पिक शब्दों की संभावना दिखाता है।",
+    "top_k": "शब्दों के चुनाव को K सबसे संभावित विकल्पों तक सीमित करता है। कम मान से उत्तर अधिक केंद्रित होते हैं",
+    "top_p": "रचनात्मकता और सुसंगति में संतुलन। अधिक मान (1.0 के पास) से उत्तर अधिक रचनात्मक पर कम केंद्रित हो सकते हैं",
+    "min_p": "किसी टोकन को चुनने की न्यूनतम संभावना। असंभव शब्द हटाकर बेतुके उत्तर घटाता है",
+    "temperature": "रचनात्मकता और पूर्वानुमेयता का संतुलन। अधिक मान से उत्तर अधिक रचनात्मक पर कम केंद्रित होते हैं",
+    "penalty_last_n": "दोहराव की जाँच कितने पीछे तक हो। अधिक मान लंबे दोहराव को रोकता है",
+    "penalty_repeat": "शब्दों के दोहराव को घटाता है। अधिक मान से भाषा अधिक विविध होती है",
+    "penalty_freq": "बहुत बार आए शब्दों को घटाता है। अधिक मान से शब्दावली बढ़ती है",
+    "penalty_present": "विषयों और विचारों के दोहराव को घटाता है। अधिक मान से सामग्री अधिक विविध होती है",
+    "mirostat": "उत्तर की रचनात्मकता पर उन्नत नियंत्रण। 1 या 2 (अधिक सहज) चुनने पर यादृच्छिकता लगातार अपने-आप समायोजित होती है।",
+    "mirostat_tau": "Mirostat का लक्षित रचनात्मकता स्तर। अधिक मान से उत्तर अधिक विविध, कम मान से अधिक केंद्रित होते हैं।",
+    "mirostat_eta": "Mirostat कितनी जल्दी समायोजन करे। अधिक मान = तेज़ समायोजन",
+    "dry_multiplier": "DRY (दोहराव रोकने) की शक्ति। अधिक मान दोहराव को मज़बूती से रोकता है",
+    "dry_base": "DRY में दोहराव का मूल दंड। अधिक मान अधिक सख़्त होता है",
+    "dry_allowed_length": "DRY का दंड लगने से पहले कितने शब्द दोहराए जा सकते हैं",
+    "dry_penalty_last_n": "DRY में दोहराव कितने पीछे तक खोजा जाए",
+    "dry_sequence_breakers": "वे चिह्न जो DRY में दोहराव की गिनती फिर से शुरू करते हैं",
+    "ignore_eos": "मॉडल रुकना चाहे तब भी लिखना जारी रखता है। लंबे उत्तर पाने में उपयोगी",
+    "logit_bias": "उत्तर में किसी खास शब्द के आने की संभावना बदलता है",
+    "seed": "यादृच्छिक संख्या का बीज। एक जैसे परिणाम दोहराने में उपयोगी",
+    "xtc_probability": "XTC से टोकन हटाए जाने की संभावना। 0 = बंद",
+    "xtc_threshold": "XTC से हटाए जाने के लिए न्यूनतम संभावना। (0.5 से अधिक होने पर XTC बंद)",
+    "typical_p": "पैरामीटर p के साथ लोकली टिपिकल सैंपलिंग। 1.0 = बंद"
+  },
+  "about": {
+    "description": "Helix, आपके फ़ोन पर और आपके घर में आपका AI। फ़ोन पर चलने वाला AI llama.cpp और llama.rn पर आधारित है; यह ऐप PocketPal AI से बना है।",
+    "supportProject": "परियोजना का समर्थन करें",
+    "supportProjectDescription": "Helix मुक्त और निःशुल्क है। अगर यह आपको पसंद आए, तो दूसरों को बताएँ:",
+    "githubButton": "GitHub पर स्टार दें",
+    "versionCopiedTitle": "संस्करण कॉपी हुआ",
+    "versionCopiedDescription": "संस्करण की जानकारी क्लिपबोर्ड पर कॉपी हो गई",
+    "privacyPolicy": "गोपनीयता",
+    "openSourceNotices": "मुक्त सॉफ़्टवेयर की सूचनाएँ",
+    "phononNoticesCredit": "Phonon आवाज़ मॉडल और आवाज़ें Gradium की हैं, Apache-2.0 लाइसेंस के तहत। Kyutai के Pocket TTS और Mimi कोडेक पर आधारित।"
+  },
+  "components": {
+    "attachmentButton": {
+      "attachmentButtonAccessibilityLabel": "मीडिया भेजें"
+    },
+    "bubble": {
+      "msPerToken": "{{value}} ms/टोकन",
+      "tokensPerSec": "{{value}} टोकन/सेकंड",
+      "promptTokensPerSec": "{{value}} पढ़े गए टोकन/सेकंड",
+      "cachedTokens": "कैश में {{value}}",
+      "ttft": "पहले टोकन तक {{value}} ms",
+      "draftAccepted": "सहायक: {{accepted}}/{{total}} ({{pct}}%)",
+      "interrupted": "रोका गया",
+      "truncated": "कट गया: संदर्भ शायद भर चुका है"
+    },
+    "exportUtils": {
+      "fileSaved": "फ़ाइल सहेजी गई",
+      "fileSavedMessage": "फ़ाइल आपके डाउनलोड फ़ोल्डर में {{filename}} नाम से सहेजी गई है",
+      "share": "साझा करें",
+      "ok": "ठीक है",
+      "shareError": "साझा नहीं हो सका",
+      "shareErrorMessage": "फ़ाइल साझा नहीं हो सकी। फिर से कोशिश करें।",
+      "saveOptions": "सहेजने के विकल्प",
+      "saveOptionsMessage": "सीधे डाउनलोड में सहेजा नहीं जा सका। क्या आप फ़ाइल साझा करना चाहेंगे?",
+      "cancel": "रद्द करें",
+      "shareContentErrorMessage": "सामग्री साझा नहीं हो सकी। फिर से कोशिश करें।",
+      "exportError": "निर्यात नहीं हो सका",
+      "exportErrorMessage": "फ़ाइल निर्यात करते समय समस्या आई। फिर से कोशिश करें।",
+      "permissionRequired": "स्टोरेज की अनुमति चाहिए",
+      "permissionMessage": "आपका निर्यात डाउनलोड फ़ोल्डर में सहेजने के लिए अनुमति चाहिए।",
+      "permissionDenied": "अनुमति नहीं मिली",
+      "permissionDeniedMessage": "स्टोरेज की अनुमति के बिना निर्यात काम नहीं करेगा।",
+      "continue": "जारी रखें"
+    },
+    "thinkingBubble": {
+      "reasoning": "तर्क"
+    },
+    "messageMenuButton": {
+      "accessibilityLabel": "और कार्रवाइयाँ",
+      "openMenuAction": "संदेश का मेनू खोलें"
+    },
+    "markdownView": {
+      "selectionMenu": {
+        "copy": "कॉपी करें",
+        "copyAsMarkdown": "Markdown के रूप में कॉपी करें",
+        "copyImageUrl": "छवि का पता कॉपी करें",
+        "copyImageUrls": "{{count}} छवियों के पते कॉपी करें"
+      },
+      "accessibility": {
+        "bulletPoint": "बुलेट",
+        "nestedBulletPoint": "अंदरूनी बुलेट",
+        "orderedItem": "सूची का आइटम {{n}}",
+        "nestedOrderedItem": "अंदरूनी सूची का आइटम {{n}}",
+        "quote": "उद्धरण",
+        "nestedQuote": "अंदरूनी उद्धरण",
+        "tableRow": "पंक्ति {{n}}: {{content}}",
+        "rotorHeadings": "शीर्षक",
+        "rotorLinks": "लिंक",
+        "rotorImages": "छवियाँ"
+      }
+    },
+    "pendingIndicator": {
+      "preparingTool": "टूल तैयार हो रहा है",
+      "buildingPage": "पेज बन रहा है",
+      "calculating": "गणना हो रही है",
+      "lookingUpTime": "समय देखा जा रहा है",
+      "stopping": "रुक रहा है…"
+    },
+    "toolMetrics": {
+      "tokens": "{{count}} टोकन",
+      "elapsed": "{{seconds}} से."
+    },
+    "chatEmptyPlaceholder": {
+      "noModelsTitle": "कोई मॉडल उपलब्ध नहीं",
+      "noModelsDescription": "इस फ़ोन पर चैट शुरू करने के लिए एक मॉडल डाउनलोड करें",
+      "noModelsButton": "मॉडल डाउनलोड करें",
+      "activateModelTitle": "शुरू करने के लिए मॉडल चालू करें",
+      "activateModelDescription": "मॉडल चुनें और डाउनलोड करें। फिर उसके पास लोड करें दबाएँ और चैट शुरू करें।",
+      "activateModelButton": "मॉडल चुनें",
+      "loading": "लोड हो रहा है...",
+      "gettingReadyTitle": "{{name}} तैयार हो रहा है",
+      "gettingReadyDescription": "यह पर्सोना तैयार होते ही आपको बताया जाएगा। डाउनलोड देखने के लिए ऊपर का बैनर दबाएँ।"
+    },
+    "chatInput": {
+      "inputPlaceholder": "संदेश",
+      "thinkingToggle": {
+        "enableThinking": "सोचना चालू करें",
+        "disableThinking": "सोचना बंद करें",
+        "thinkingEnabled": "सोचना चालू है",
+        "thinkText": "सोचें",
+        "cycleEffort": "सोचने का प्रयास: {{level}}। स्तर बदलने के लिए दो बार दबाएँ"
+      }
+    },
+    "completionSettings": {
+      "serverDefault": "सर्वर का मान",
+      "usingServerDefault": "सर्वर का मान: {{value}}",
+      "usingServerDefaultUnreported": "सर्वर का मान (बताया नहीं गया)",
+      "resetToServerDefault": "सर्वर का मान: {{value}} · वापस लाएँ",
+      "resetToServerDefaultAccessibilityLabel": "{{name}} को सर्वर के मान {{value}} पर वापस लाएँ"
+    },
+    "chatGenerationSettingsSheet": {
+      "invalidValues": "अमान्य मान",
+      "invalidNumericValuesMessage": "सही संख्या होनी चाहिए",
+      "pleaseCorrect": "इन्हें ठीक करें:",
+      "ok": "ठीक है",
+      "saveChanges": "बदलाव सहेजें",
+      "saveAsPreset": "प्रीसेट के रूप में सहेजें",
+      "title_session": "लेखन की सेटिंग (यह चैट)",
+      "title_preset": "लेखन की सेटिंग (प्रीसेट)",
+      "resetToSystemDefaults": "मूल सेटिंग पर लौटें",
+      "resetToPreset": "प्रीसेट पर लौटें",
+      "applytoPresetAlert": {
+        "title": "हो गया",
+        "message": "ये सेटिंग आगे की सभी चैट पर लागू होंगी"
+      },
+      "palSettings": "पर्सोना की सेटिंग",
+      "settingsSource": "सेटिंग का स्रोत"
+    },
+    "palGenerationSettingsSheet": {
+      "title": "लेखन की सेटिंग: {{palName}}",
+      "invalidValues": "अमान्य मान",
+      "invalidNumericValuesMessage": "सही संख्या होनी चाहिए",
+      "pleaseCorrect": "इन्हें ठीक करें:",
+      "ok": "ठीक है",
+      "error": "त्रुटि",
+      "resetToGlobal": "सामान्य सेटिंग पर लौटें",
+      "resetToSystem": "मूल सेटिंग पर लौटें",
+      "clearPalSettings": "पर्सोना की सेटिंग हटाएँ",
+      "customSettingsFor": "{{palName}} की अपनी सेटिंग",
+      "inheritedSettingsFor": "{{palName}} को मिली सेटिंग"
+    },
+    "chatHeaderTitle": {
+      "defaultTitle": "चैट"
+    },
+    "fileMessage": {
+      "fileButtonAccessibilityLabel": "फ़ाइल"
+    },
+    "chatPalModelPickerSheet": {
+      "modelsTab": "मॉडल",
+      "palsTab": "पर्सोना",
+      "noPal": "कोई पर्सोना नहीं",
+      "disablePal": "सक्रिय पर्सोना बंद करें",
+      "assistantType": "सहायक",
+      "videoType": "वीडियो",
+      "confirmationTitle": "पुष्टि",
+      "modelSwitchMessage": "इस पर्सोना का डिफ़ॉल्ट मॉडल अलग है ({{modelName}})। उस मॉडल पर जाएँ?",
+      "keepButton": "यही रखें",
+      "switchButton": "बदलें"
+    },
+    "downloadErrorDialog": {
+      "downloadFailedTitle": "डाउनलोड नहीं हुआ",
+      "downloadFailedMessage": "मॉडल डाउनलोड नहीं हो सका: {{message}}",
+      "unauthorizedTitle": "साइन-इन नहीं हुआ",
+      "unauthorizedMessage": "आपका Hugging Face टोकन अमान्य या समाप्त लगता है। इसे सेटिंग में अपडेट करें।",
+      "forbiddenTitle": "पहुँच नहीं है",
+      "forbiddenMessage": "इस मॉडल तक पहुँचने की अनुमति नहीं है। जाँचें कि:",
+      "forbiddenSteps": [
+        "आपके टोकन में \"read\" की अनुमति है",
+        "आपने इस मॉडल के लिए अनुमति माँगी और वह मिल गई",
+        "मॉडल के मालिक ने आपका अनुरोध स्वीकार किया"
+      ],
+      "getTokenTitle": "Hugging Face टोकन पाएँ",
+      "getTokenMessage": "यह मॉडल डाउनलोड करने के लिए Hugging Face टोकन चाहिए।",
+      "getTokenSteps": [
+        "huggingface.co पर जाकर साइन इन करें",
+        "Settings > Access Tokens खोलें",
+        "\"read\" अनुमति वाला नया टोकन बनाएँ",
+        "टोकन कॉपी करके टोकन वाले खाने में चिपकाएँ"
+      ],
+      "tokenDisabledTitle": "टोकन बंद है",
+      "tokenDisabledMessage": "Hugging Face टोकन सेट है, पर अभी बंद है। इस मॉडल के लिए टोकन चाहिए। जारी रखने के लिए उसे चालू करें।",
+      "enableAndRetry": "चालू करें और फिर कोशिश करें",
+      "goToSettings": "सेटिंग खोलें",
+      "tryAgain": "फिर कोशिश करें",
+      "viewOnHuggingFace": "HF पर मॉडल देखें ↗"
+    },
+    "headerRight": {
+      "deleteChatTitle": "चैट हटाएँ",
+      "deleteChatMessage": "यह चैट हटाएँ?",
+      "generationSettings": "लेखन की सेटिंग",
+      "model": "मॉडल",
+      "duplicateChatHistory": "चैट की प्रति बनाएँ",
+      "makeChatTemporary": "चैट को अस्थायी बनाएँ",
+      "export": "निर्यात/आयात",
+      "exportCurrentSession": "यह चैट निर्यात करें",
+      "exportCurrentSessionMarkdown": "Markdown के रूप में निर्यात करें",
+      "exportAllSessions": "सभी चैट निर्यात करें",
+      "exportChatSession": "चैट निर्यात करें",
+      "importSessions": "चैट आयात करें"
+    },
+    "hfTokenSheet": {
+      "title": "Hugging Face टोकन",
+      "description": "सीमित पहुँच वाले मॉडलों के लिए ज़रूरी",
+      "inputLabel": "निजी एक्सेस टोकन",
+      "inputPlaceholder": "अपना टोकन यहाँ चिपकाएँ",
+      "save": "टोकन सहेजें",
+      "saved": "टोकन सहेजा गया",
+      "reset": "टोकन हटाएँ",
+      "resetSuccess": "टोकन हटाया गया",
+      "instructions": "टोकन कैसे पाएँ:",
+      "instructionsSteps": [
+        "huggingface.co पर जाकर साइन इन करें",
+        "Settings > Access Tokens खोलें",
+        "\"read\" अनुमति वाला नया टोकन बनाएँ",
+        "टोकन कॉपी करके नीचे चिपकाएँ"
+      ],
+      "getTokenLink": "huggingface.co से टोकन लें ↗",
+      "error": {
+        "saving": "टोकन सहेजा नहीं जा सका",
+        "missing": "Hugging Face टोकन ज़रूरी है",
+        "invalid": "टोकन अमान्य या समाप्त है"
+      },
+      "gatedModelIndicator": "टोकन ज़रूरी",
+      "searchErrorHint": "आपका Hugging Face टोकन अमान्य या समाप्त है। खोज जारी रखने के लिए सेटिंग में टोकन हटाएँ या उसका उपयोग बंद करें।",
+      "disableAndRetry": "टोकन बंद करें और फिर कोशिश करें"
+    },
+    "modelSettingsSheet": {
+      "modelSettings": "मॉडल की सेटिंग",
+      "saveChanges": "बदलाव सहेजें",
+      "reasoningSection": "तर्क",
+      "isReasoningModel": "सोचने वाला मॉडल",
+      "isReasoningModelHelp": "इस मॉडल के लिए सोचने का नियंत्रण दिखाएँ, भले ही वह अपने-आप पहचाना न गया हो।",
+      "supportsEffort": "प्रयास के कई स्तर समर्थित",
+      "effortValues": "इस मॉडल में उपलब्ध प्रयास के स्तर",
+      "effortLevels": {
+        "minimal": "न्यूनतम",
+        "low": "कम",
+        "medium": "मध्यम",
+        "high": "अधिक",
+        "xhigh": "बहुत अधिक",
+        "max": "अधिकतम"
+      }
+    },
+    "modelsHeaderRight": {
+      "menuTitleHf": "Hugging Face के मॉडल",
+      "menuTitleDownloaded": "डाउनलोड किए गए मॉडल",
+      "menuTitleGrouped": "मॉडल के प्रकार से समूह बनाएँ",
+      "menuTitleReset": "मॉडल सूची रीसेट करें"
+    },
+    "modelsResetDialog": {
+      "proceedWithReset": "रीसेट करें",
+      "confirmReset": "रीसेट की पुष्टि"
+    },
+    "palSheet": {
+      "title": {
+        "edit": "पर्सोना बदलें",
+        "newPal": "नया पर्सोना",
+        "newVideoPal": "नया वीडियो पर्सोना"
+      },
+      "description": "विवरण",
+      "descriptionPlaceholder": "इस पर्सोना के बारे में कुछ शब्द लिखें",
+      "parameters": "पैरामीटर",
+      "generationSettings": "लेखन की सेटिंग",
+      "configureGenerationSettings": "लेखन की सेटिंग बदलें",
+      "validation": {
+        "nameRequired": "नाम ज़रूरी है",
+        "generatingPromptRequired": "AI से निर्देश लिखवाने के लिए पर्सोना का उद्देश्य बताएँ",
+        "promptModelRequired": "निर्देश लिखने वाला मॉडल चुनें"
+      },
+      "talents": "कौशल",
+      "talentNames": {
+        "render_html": "HTML पूर्वावलोकन",
+        "calculate": "गणित",
+        "datetime": "तारीख और समय"
+      },
+      "talentDescriptions": {
+        "render_html": "चैट में ही HTML पेज दिखाता है",
+        "calculate": "गणित के सवाल हल करता है",
+        "datetime": "अभी की तारीख और समय बताता है"
+      },
+      "greeting": {
+        "sectionLabel": "स्वागत",
+        "textLabel": "स्वागत संदेश",
+        "textPlaceholder": "खाली चैट में यह पर्सोना क्या कहे?",
+        "suggestedPromptsLabel": "सुझाव",
+        "addPromptButton": "सुझाव जोड़ें",
+        "promptPlaceholder": "सुझाव के लिए छोटा अनुरोध",
+        "removePromptLabel": "सुझाव हटाएँ"
+      }
+    },
+    "assistantPalSheet": {
+      "title": {
+        "create": "सहायक बनाएँ"
+      },
+      "palName": "पर्सोना का नाम",
+      "palNamePlaceholder": "नाम",
+      "defaultModel": "डिफ़ॉल्ट मॉडल",
+      "defaultModelPlaceholder": "मॉडल चुनें",
+      "create": "बनाएँ"
+    },
+    "modelNotAvailable": {
+      "noModelsDownloaded": "आपने अभी कोई मॉडल डाउनलोड नहीं किया है। पहले एक मॉडल डाउनलोड करें।",
+      "downloadAModel": "मॉडल डाउनलोड करें",
+      "defaultModelNotDownloaded": "यह पर्सोना एक मॉडल सुझाता है जिसे डाउनलोड करना होगा। आप कोई दूसरा भी चुन सकते हैं।",
+      "recommendedModel": "सुझाया गया मॉडल",
+      "cancelDownload": "डाउनलोड रद्द करें",
+      "download": "डाउनलोड करें"
+    },
+    "sendButton": {
+      "accessibilityLabel": "भेजें"
+    },
+    "systemPromptSection": {
+      "sectionTitle": "सिस्टम निर्देश",
+      "useAIPrompt": "सिस्टम निर्देश AI से लिखवाएँ",
+      "modelSelector": {
+        "label": "लिखने वाला मॉडल चुनें*",
+        "sublabel": "सुझाव: Qwen3.5 2B या 4B।",
+        "placeholder": "मॉडल चुनें"
+      },
+      "generatingPrompt": {
+        "label": "उद्देश्य और संदर्भ",
+        "placeholder": "इस पर्सोना की भूमिका, उद्देश्य या स्थिति बताएँ..."
+      },
+      "buttons": {
+        "loadingModel": "मॉडल लोड हो रहा है...",
+        "stopGenerating": "लिखना रोकें",
+        "generatePrompt": "सिस्टम निर्देश लिखवाएँ",
+        "resetParameters": "पैरामीटर रीसेट करें",
+        "resetTemplate": "मूल निर्देश वापस लाएँ"
+      },
+      "systemPrompt": {
+        "label": "सिस्टम निर्देश",
+        "sublabel": "अपनी ज़रूरत के हिसाब से इसे बेझिझक बदलें और आज़माएँ",
+        "placeholder": "आप एक मददगार सहायक हैं"
+      },
+      "warnings": {
+        "promptChanged": "सिस्टम निर्देश हाथ से बदला गया है"
+      },
+      "generationBusy": "एक उत्तर अभी चल रहा है। उसके पूरा होने पर फिर कोशिश करें।"
+    },
+    "sidebarContent": {
+      "menuItems": {
+        "chat": "चैट",
+        "models": "मॉडल",
+        "pals": "पर्सोना",
+        "benchmark": "गति परीक्षण",
+        "settings": "सेटिंग",
+        "appInfo": "ऐप की जानकारी"
+      },
+      "deleteChatTitle": "चैट हटाएँ",
+      "deleteChatMessage": "यह चैट हटाएँ?",
+      "nSelected": "{{count}} चुनी गईं",
+      "selectAll": "सब चुनें",
+      "bulkDeleteTitle": "चैट हटाएँ",
+      "bulkDeleteMessage": "{{count}} चैट हटाएँ? इसे वापस नहीं लाया जा सकता।",
+      "bulkDeleteError": "चैट हटाई नहीं जा सकीं। फिर से कोशिश करें।",
+      "exportError": "चैट निर्यात नहीं हो सकी। फिर से कोशिश करें।",
+      "bulkExportError": "चैट निर्यात नहीं हो सकीं। फिर से कोशिश करें।",
+      "pin": "पिन करें",
+      "unpin": "पिन हटाएँ",
+      "dateGroups": {
+        "pinned": "पिन की गई",
+        "today": "आज",
+        "yesterday": "कल",
+        "thisWeek": "इस सप्ताह",
+        "lastWeek": "पिछले सप्ताह",
+        "twoWeeksAgo": "2 सप्ताह पहले",
+        "threeWeeksAgo": "3 सप्ताह पहले",
+        "fourWeeksAgo": "4 सप्ताह पहले",
+        "lastMonth": "पिछले महीने",
+        "older": "और पुरानी"
+      }
+    },
+    "usageStats": {
+      "tooltip": {
+        "title": "मेमोरी का उपयोग",
+        "used": "उपयोग में: ",
+        "total": "कुल: ",
+        "usage": "उपयोग: "
+      },
+      "byteSizes": [
+        "बाइट",
+        "KB",
+        "MB",
+        "GB"
+      ]
+    },
+    "chatView": {
+      "menuItems": {
+        "copy": "कॉपी करें",
+        "regenerate": "फिर से लिखें",
+        "regenerateWith": "इससे फिर लिखें",
+        "edit": "बदलें"
+      }
+    },
+    "palHeaderRight": {
+      "exportAllPals": "सभी पर्सोना निर्यात करें",
+      "importPals": "पर्सोना आयात करें",
+      "importSuccess": "{{count}} पर्सोना आयात किए गए।",
+      "importError": "पर्सोना आयात नहीं हो सके। फ़ाइल का प्रारूप जाँचें।"
+    }
+  },
+  "palsScreen": {
+    "systemPrompt": "सिस्टम निर्देश",
+    "captureInterval": "छवियों के बीच का अंतर",
+    "captureIntervalUnit": "ms",
+    "world": "दुनिया",
+    "toneStyle": "लहजा और शैली",
+    "aiRole": "AI की भूमिका",
+    "userRole": "मेरी भूमिका",
+    "prompt": "अनुरोध",
+    "assistant": "सहायक",
+    "roleplay": "भूमिका निभाना",
+    "video": "वीडियो",
+    "deletePal": "पर्सोना हटाएँ",
+    "search": "खोजें",
+    "profile": "प्रोफ़ाइल",
+    "addPal": "पर्सोना जोड़ें",
+    "account": "खाता",
+    "filters": {
+      "all": "सभी",
+      "local": "स्थानीय",
+      "video": "वीडियो",
+      "free": "निःशुल्क"
+    },
+    "labels": {
+      "free": "निःशुल्क",
+      "private": "निजी",
+      "download": "डाउनलोड करें"
+    },
+    "sortOptions": {
+      "newest": "सबसे नए",
+      "oldest": "सबसे पुराने",
+      "rating": "सबसे अच्छे"
+    }
+  },
+  "validation": {
+    "nameRequired": "नाम ज़रूरी है"
+  },
+  "camera": {
+    "permissionTitle": "कैमरे की अनुमति चाहिए",
+    "permissionMessage": "मॉडल को छवि दिखाने के लिए Helix को कैमरा चाहिए",
+    "requestingPermission": "कैमरे की अनुमति माँगी जा रही है...",
+    "noDevice": "कोई कैमरा नहीं मिला",
+    "errorTitle": "कैमरे की समस्या",
+    "errorMessage": "फ़ोटो नहीं ली जा सकी",
+    "flip": "पलटें",
+    "startCamera": "कैमरा शुरू करें",
+    "promptPlaceholder": "आप इस छवि के बारे में क्या जानना चाहते हैं?",
+    "takePhoto": "कैमरा"
+  },
+  "video": {
+    "permissionTitle": "कैमरे की अनुमति चाहिए",
+    "permissionMessage": "जो दिखता है उसका वर्णन करने के लिए Helix को कैमरा चाहिए",
+    "requestingPermission": "कैमरे की अनुमति माँगी जा रही है...",
+    "noDevice": "कोई कैमरा नहीं मिला",
+    "errorTitle": "कैमरे की समस्या",
+    "errorMessage": "कैमरे में समस्या आई",
+    "flip": "पलटें",
+    "startCamera": "कैमरा शुरू करें",
+    "promptPlaceholder": "कैमरे में दिख रही चीज़ के बारे में आप क्या जानना चाहते हैं?",
+    "captureInterval": "छवियों के बीच का अंतर",
+    "captureIntervalUnit": "ms",
+    "emptyPlaceholder": {
+      "title": "लाइव दृश्य",
+      "subtitle": "कैमरा जो देखता है उसका वर्णन इसी फ़ोन पर तुरंत करता है",
+      "experimentalNotice": "यह प्रायोगिक सुविधा है। सटीकता मॉडल पर और गति आपके डिवाइस पर निर्भर करती है।",
+      "howToUse": "उपयोग कैसे करें:",
+      "step1": "• चाहें तो वर्णन को दिशा देने के लिए अनुरोध बदलें",
+      "step2": "• शुरू करने के लिए कैमरा बटन दबाएँ",
+      "step3": "• कैमरा चलते समय छवियों के बीच का अंतर बदलें",
+      "step4": "• सामान्य लिखित चैट के लिए दूसरा पर्सोना चुनें"
+    }
+  },
+  "screenTitles": {
+    "chat": "चैट",
+    "models": "मॉडल",
+    "pals": "पर्सोना",
+    "benchmark": "गति परीक्षण",
+    "settings": "सेटिंग",
+    "appInfo": "ऐप की जानकारी"
+  },
+  "chat": {
+    "conversationReset": "चैट रीसेट हुई",
+    "modelNotLoaded": "मॉडल लोड नहीं है। पहले मॉडल शुरू करें।",
+    "completionFailed": "उत्तर पूरा नहीं हुआ: ",
+    "toolCallTruncated": "टूल का अनुरोध कट गया: मॉडल की जगह शायद ख़त्म हो गई। संदर्भ बढ़ाएँ या छोटा अनुरोध करें।",
+    "speculativeInitFailed": "इस मॉडल के लिए स्पेक्युलेटिव डिकोडिंग शुरू नहीं हो सकी, शायद मेमोरी कम है। इसे सेटिंग → उन्नत सेटिंग में बंद करके फिर कोशिश करें।",
+    "loadingModel": "मॉडल लोड हो रहा है...",
+    "typeYourMessage": "अपना संदेश यहाँ लिखें",
+    "load": "लोड करें",
+    "goToModels": "मॉडल पर जाएँ",
+    "readyToChat": "चैट के लिए तैयार? पिछला मॉडल लोड करें।",
+    "pleaseLoadModel": "चैट करने के लिए मॉडल लोड करें।",
+    "multimodalNotEnabled": "यह मॉडल छवियाँ नहीं देखता: वे दिखेंगी, पर AI उन्हें नहीं पढ़ेगा।",
+    "cannotSendWithoutModel": "पहले एक मॉडल लोड करें",
+    "toolCompatWarning": "यह मॉडल शायद टूल का उपयोग नहीं कर सकता। परिणाम भरोसेमंद नहीं हो सकते।",
+    "softCapWarning": "बेहतर उत्तरों के लिए नई चैट शुरू करें।",
+    "contextWarning": "यह चैट लंबी हो रही है और जल्द ही जगह ख़त्म हो सकती है।",
+    "contextRemoteHedged": "यह उत्तर शायद कट गया है। फिर से भेजें या अनुरोध छोटा करें।",
+    "contextFull": "इस चैट में जगह नहीं बची। नई चैट शुरू करें या संदर्भ बढ़ाएँ।",
+    "contextFullRemote": "इस चैट में जगह नहीं बची। नई चैट शुरू करें।",
+    "contextFullEscalated": "अब भी जगह नहीं है। नई चैट शुरू करें, या जारी रखने के लिए संदर्भ बढ़ाएँ।",
+    "contextFullHeavyTalent": "इस चैट में जगह नहीं बची: {{talent}} को अधिक जगह चाहिए। नई चैट शुरू करें या संदर्भ बढ़ाएँ।",
+    "contextBannerDismiss": "बंद करें",
+    "contextNewChat": "नई चैट",
+    "contextMoreRoom": "और जगह",
+    "increaseContextTitle": "इस चैट को और जगह दें",
+    "increaseContextBody": "जगह यानी मॉडल की कामकाजी मेमोरी: वह इस चैट का कितना हिस्सा एक साथ याद रख सकता है। जितनी अधिक जगह, उत्तर कटने से पहले उतनी लंबी चैट।",
+    "increaseContextTokensUnit": "टोकन",
+    "increaseContextWordsRam": "लगभग {{words}} शब्द · ≈{{ram}} RAM",
+    "increaseContextFitsChip": "ठीक है",
+    "increaseContextTightChip": "सीमित",
+    "increaseContextWontFitChip": "बहुत बड़ा",
+    "increaseContextFitsStatus": "इस डिवाइस के लिए आरामदायक।",
+    "increaseContextFitsUnconstrainedStatus": "RAM भरपूर है: सीमा केवल मॉडल की है।",
+    "increaseContextTightStatus": "लगभग {{tokens}} से आगे इस डिवाइस की मेमोरी कम पड़ सकती है और वह धीमा हो सकता है। फिर भी कोशिश की जा सकती है।",
+    "increaseContextWontFitStatus": "लगभग {{tokens}} इस डिवाइस की मेमोरी में शायद नहीं आएँगे। छोटा आकार चुनें।",
+    "increaseContextModelMax": "{{tokens}} · मॉडल का अधिकतम",
+    "increaseContextHedge": "फिर से लोड होने में कुछ सेकंड लगते हैं। आपकी चैट से कुछ नहीं खोता।",
+    "increaseContextAdvanced": "उन्नत",
+    "increaseContextAdvancedBody": "इस चैट का संदर्भ: {{from}} → {{to}} टोकन (मॉडल का अधिकतम {{max}})। डिवाइस की सीमा एक अनुमान है, जो बड़े संदर्भ लोड होने पर बढ़ती है।",
+    "increaseContextSliderA11yLabel": "संदर्भ का आकार",
+    "increaseContextSliderA11yValue": "{{tokens}} टोकन",
+    "increaseContextConfirmSize": "{{size}} पर सेट करें",
+    "increaseContextReloadingShort": "फिर से लोड हो रहा है…",
+    "increaseContextNoFitBody": "यह डिवाइस इस मॉडल को और जगह नहीं दे सकता। जारी रखने के लिए नई चैट शुरू करें।",
+    "increaseContextCancel": "अभी नहीं",
+    "increaseContextReloading": "मॉडल अधिक जगह के साथ फिर से लोड हो रहा है…",
+    "increaseContextSuccess": "संदर्भ {{target}} टोकन तक बढ़ाया गया।",
+    "increaseContextFailure": "संदर्भ नहीं बढ़ाया जा सका। पिछली सेटिंग वापस लाई गई।",
+    "palLoadHint": "इस पर्सोना को अक्सर मौजूदा संदर्भ से अधिक जगह चाहिए।",
+    "toolUsedChip": "{{name}} का उपयोग किया",
+    "toolErrorBlock": "{{name}} विफल रहा",
+    "routerLoading": "मॉडल लोड हो रहा है…",
+    "routerLoadingPercent": "मॉडल लोड हो रहा है · {{percent}}%"
+  },
+  "htmlPreview": {
+    "defaultTitle": "पूर्वावलोकन",
+    "showPreview": "पूर्वावलोकन दिखाएँ",
+    "showCode": "HTML कोड दिखाएँ",
+    "copyHtml": "HTML कॉपी करें",
+    "closePreview": "पूर्वावलोकन बंद करें",
+    "openFullscreen": "पूरी स्क्रीन पर खोलें: {{title}}"
+  },
+  "benchmark": {
+    "title": "गति परीक्षण",
+    "modelSelector": {
+      "prompt": "मॉडल चुनें",
+      "noModels": "कोई मॉडल डाउनलोड नहीं है"
+    },
+    "buttons": {
+      "advancedSettings": "उन्नत सेटिंग",
+      "startTest": "परीक्षण शुरू करें",
+      "runningTest": "परीक्षण चल रहा है...",
+      "clearAll": "सब साफ़ करें",
+      "done": "हो गया",
+      "cancel": "रद्द करें",
+      "delete": "हटाएँ",
+      "share": "साझा करें",
+      "sharing": "साझा हो रहा है..."
+    },
+    "messages": {
+      "pleaseSelectModel": "पहले एक मॉडल चुनकर शुरू करें",
+      "testWarning": "ध्यान दें: बड़े मॉडलों पर परीक्षण में 2 से 5 मिनट लग सकते हैं और शुरू होने के बाद इसे रोका नहीं जा सकता।",
+      "keepScreenOpen": "कृपया यह स्क्रीन खुली रखें।",
+      "initializingModel": "मॉडल शुरू हो रहा है...",
+      "modelMaxValue": "(अधिकतम: {{maxValue}})",
+      "testFailed": "परीक्षण नहीं चल सका। चल रहा उत्तर पूरा होने दें, फिर कोशिश करें।"
+    },
+    "dialogs": {
+      "advancedSettings": {
+        "title": "उन्नत सेटिंग",
+        "testProfile": "परीक्षण का प्रकार",
+        "customParameters": "अपने पैरामीटर",
+        "description": "खास ज़रूरत के लिए परीक्षण के पैरामीटर बदलें।"
+      },
+      "deleteResult": {
+        "title": "परिणाम हटाएँ",
+        "message": "परीक्षण का यह परिणाम हटाएँ?"
+      },
+      "clearAllResults": {
+        "title": "सभी परिणाम हटाएँ",
+        "message": "परीक्षण के सभी परिणाम हटाएँ?"
+      }
+    },
+    "sections": {
+      "testResults": "परीक्षण के परिणाम"
+    },
+    "benchmarkResultCard": {
+      "modelMeta": {
+        "params": "पैरामीटर"
+      },
+      "config": {
+        "title": "परीक्षण की सेटिंग",
+        "format": "PP: {{pp}} • TG: {{tg}} • PL: {{pl}} • दोहराव: {{nr}}"
+      },
+      "modelSettings": {
+        "title": "मॉडल की सेटिंग",
+        "context": "संदर्भ: {{context}}",
+        "batch": "बैच: {{batch}}",
+        "ubatch": "UBatch: {{ubatch}}",
+        "cpuThreads": "CPU थ्रेड: {{threads}}",
+        "gpuLayers": "GPU परतें: {{layers}}",
+        "device": "डिवाइस: {{device}}",
+        "flashAttentionEnabled": "Flash Attention चालू",
+        "flashAttentionDisabled": "Flash Attention बंद",
+        "cacheTypes": "कैश के प्रकार: {{cacheK}}/{{cacheV}}"
+      },
+      "results": {
+        "promptProcessing": "संदेश पढ़ना",
+        "tokenGeneration": "उत्तर लिखना",
+        "totalTime": "कुल समय",
+        "peakMemory": "अधिकतम मेमोरी",
+        "tokensPerSecond": "टोकन/से."
+      }
+    },
+    "deviceInfoCard": {
+      "title": "डिवाइस की जानकारी",
+      "deviceSummary": "{{brand}} {{model}} • {{systemName}} {{systemVersion}}",
+      "coreSummary": "{{cores}} कोर • {{memory}}",
+      "sections": {
+        "basicInfo": "सामान्य जानकारी",
+        "cpuDetails": "CPU का विवरण",
+        "gpuDetails": "GPU का विवरण",
+        "hexagonDetails": "Hexagon DSP",
+        "appInfo": "ऐप की जानकारी"
+      },
+      "fields": {
+        "architecture": "आर्किटेक्चर",
+        "totalMemory": "कुल मेमोरी",
+        "deviceId": "डिवाइस ID",
+        "cpuCores": "CPU कोर",
+        "cpuModel": "CPU मॉडल",
+        "chipset": "चिपसेट",
+        "instructions": "निर्देश समूह",
+        "version": "संस्करण",
+        "gpuType": "GPU का प्रकार",
+        "gpuRenderer": "रेंडरर",
+        "gpuVendor": "निर्माता",
+        "metalSupport": "Metal समर्थन",
+        "openclSupport": "OpenCL समर्थन"
+      },
+      "instructions": {
+        "format": "FP16: {{fp16}}, DotProd: {{dotProd}}, SVE: {{sve}}, I8MM: {{i8mm}}",
+        "yes": "✓",
+        "no": "✗"
+      }
+    }
+  },
+  "errors": {
+    "unexpectedError": "कोई अनपेक्षित समस्या आई",
+    "hfAuthenticationError": "Hugging Face साइन-इन: टोकन नहीं है या अमान्य है",
+    "hfAuthenticationErrorSearch": "Hugging Face साइन-इन: टोकन अमान्य है",
+    "authenticationError": "साइन-इन: टोकन नहीं है या अमान्य है",
+    "hfAuthorizationError": "Hugging Face: इस संसाधन तक पहुँचने की अनुमति नहीं है",
+    "authorizationError": "इस संसाधन तक पहुँचने की अनुमति नहीं है",
+    "hfServerError": "Hugging Face के सर्वर में समस्या है",
+    "serverError": "सर्वर में समस्या है",
+    "hfNetworkTimeout": "Hugging Face ने समय पर उत्तर नहीं दिया",
+    "networkTimeout": "समय पर उत्तर नहीं मिला",
+    "hfNetworkError": "Hugging Face से संपर्क नहीं हो सका",
+    "networkError": "सर्वर से संपर्क नहीं हो सका",
+    "downloadSetupFailedTitle": "डाउनलोड शुरू नहीं हुआ",
+    "downloadSetupFailedMessage": "मॉडल का डाउनलोड तैयार नहीं हो सका: {{message}}",
+    "downloadNotTheModel": "मिली हुई फ़ाइल मॉडल नहीं है। अपना कनेक्शन जाँचें और फिर कोशिश करें।",
+    "cameraErrorTitle": "कैमरे की समस्या",
+    "cameraErrorMessage": "फ़ोटो नहीं ली जा सकी",
+    "galleryErrorTitle": "गैलरी की समस्या",
+    "galleryErrorMessage": "छवियाँ नहीं चुनी जा सकीं"
+  },
+  "simulator": {
+    "cameraNotAvailable": "सिम्युलेटर में कैमरा नहीं है। असली डिवाइस का उपयोग करें।"
+  },
+  "voiceAndSpeech": {
+    "sectionTitle": "आवाज़",
+    "voiceRowTitle": "आवाज़",
+    "previewButton": "सुनें",
+    "stopPreviewButton": "सुनना बंद करें",
+    "speakingNotificationTitle": "Helix बोल रहा है",
+    "speakingNotificationStop": "रोकें",
+    "speakingNotificationChannel": "पढ़कर सुनाना",
+    "voicesTitle": "आवाज़ें",
+    "voicesEmptyHint": "किसी भी आवाज़ को इंस्टॉल करके उपयोग करने के लिए उसे दबाएँ। सिस्टम की आवाज़ें हमेशा उपलब्ध हैं।",
+    "supertonicStepsLabel": "गुणवत्ता (डिफ़्यूज़न चरण)",
+    "supertonicLanguageLabel": "भाषा",
+    "supertonicLanguageAuto": "अपने-आप",
+    "supertonicLanguageSheetTitle": "भाषा",
+    "supertonicLanguageSearchPlaceholder": "भाषा खोजें",
+    "supertonicLanguageNames": {
+      "ar": "अरबी",
+      "bg": "बुल्गारियाई",
+      "hr": "क्रोएशियाई",
+      "cs": "चेक",
+      "da": "डेनिश",
+      "nl": "डच",
+      "en": "अंग्रेज़ी",
+      "et": "एस्टोनियाई",
+      "fi": "फ़िनिश",
+      "fr": "फ़्रेंच",
+      "de": "जर्मन",
+      "el": "यूनानी",
+      "hi": "हिन्दी",
+      "hu": "हंगेरियाई",
+      "id": "इंडोनेशियाई",
+      "it": "इतालवी",
+      "ja": "जापानी",
+      "ko": "कोरियाई",
+      "lv": "लातवियाई",
+      "lt": "लिथुआनियाई",
+      "pl": "पोलिश",
+      "pt": "पुर्तगाली",
+      "ro": "रोमानियाई",
+      "ru": "रूसी",
+      "sk": "स्लोवाक",
+      "sl": "स्लोवेनियाई",
+      "es": "स्पेनिश",
+      "sv": "स्वीडिश",
+      "tr": "तुर्की",
+      "uk": "यूक्रेनियाई",
+      "vi": "वियतनामी"
+    },
+    "toggleAutoSpeakLabel": "अपने-आप सुनाना चालू या बंद करें",
+    "openSettingsLabel": "आवाज़ की सेटिंग",
+    "playMessageLabel": "संदेश सुनें",
+    "stopMessageLabel": "सुनना रोकें",
+    "autoSpeakLabel": "उत्तर अपने-आप सुनाएँ",
+    "autoSpeakDescription": "नए उत्तर आते ही सुनाए जाते हैं।",
+    "engineChipKitten": "Kitten",
+    "engineChipKokoro": "Kokoro",
+    "engineChipSupertonic": "Supertonic",
+    "engineChipPhonon": "Phonon",
+    "engineChipSystem": "सिस्टम",
+    "stepsCount": "{{steps}} चरण",
+    "engineKittenTagline": "सबसे हल्की और भरोसेमंद। पुराने डिवाइस के लिए सबसे अच्छी।",
+    "engineKokoroTagline": "सबसे अच्छी गुणवत्ता। शुरू होने में धीमी।",
+    "engineSupertonicTagline": "सबसे जल्दी शुरू होती है। अधिक RAM लेती है।",
+    "enginePhononTagline": "जल्दी शुरू होती है और कम RAM लेती है। केवल अंग्रेज़ी।",
+    "enginePhononCredit": "मॉडल और आवाज़ें Gradium की (Apache-2.0), Kyutai के Mimi पर आधारित।",
+    "engineSystemTagline": "सिस्टम की आवाज़ें। हमेशा उपलब्ध, कुछ इंस्टॉल नहीं करना।",
+    "engineSystemTitleIos": "iOS की आवाज़ें",
+    "engineSystemTitleAndroid": "Android की आवाज़ें",
+    "engineSystemTier": "हमेशा उपलब्ध",
+    "engineTierLightest": "सबसे हल्की",
+    "engineTierBestQuality": "सबसे अच्छी गुणवत्ता",
+    "engineTierFastestStart": "सबसे तेज़ शुरुआत",
+    "engineTierNatural": "स्वाभाविक अंग्रेज़ी",
+    "engineSpecsLine": "{{voices}} आवाज़ें  ·  {{sizeMb}} MB  ·  लगभग {{ramMb}} MB RAM",
+    "engineSystemSpecsLine": "{{voices}} आवाज़ें",
+    "engineRemoveTitle": "{{engineTitle}} हटाएँ?",
+    "engineRemoveBody": "इस डिवाइस पर लगभग {{sizeMb}} MB खाली होंगे।",
+    "engineRemoveCancel": "रद्द करें",
+    "engineRemoveConfirm": "हटाएँ",
+    "engineInstallCta": "इंस्टॉल करें · {{sizeMb}} MB",
+    "engineDownloadingLabel": "डाउनलोड हो रहा है…  {{pct}}%  ·  {{mbDone}} / {{sizeMb}} MB",
+    "engineRetryCta": "फिर कोशिश करें",
+    "voicesEmptyState": "कोई आवाज़ नहीं मिली।",
+    "kokoroDeviceNote": "कुछ आवाज़ें सभी डिवाइस पर नहीं चलतीं।",
+    "systemNeedsInternet": "इंटरनेट चाहिए",
+    "systemVoiceNumber": "आवाज़ {{number}}",
+    "systemQualityEnhanced": "बेहतर",
+    "systemOnDeviceSection": "इस फ़ोन पर",
+    "systemLanguagesLabel": "भाषाएँ",
+    "systemGetMoreVoices": "और आवाज़ें पाएँ",
+    "systemNoVoicesForLanguage": "इस फ़ोन पर अभी {{language}} की कोई आवाज़ नहीं है।",
+    "systemIosSettingsHint": "सेटिंग > सुलभता > बोली गई सामग्री > आवाज़ें में आवाज़ें जोड़ें।",
+    "systemIosReadAndSpeakHint": "सेटिंग > सुलभता > पढ़ें और बोलें > आवाज़ें में आवाज़ें जोड़ें।",
+    "systemLanguageSheetTitle": "आवाज़ की भाषा",
+    "systemLanguageSearchPlaceholder": "भाषा खोजें",
+    "insufficientStorage": "जगह कम है: यह इंजन इंस्टॉल करने के लिए {{requiredMb}} MB खाली करें ({{freeMb}} MB उपलब्ध)।"
+  },
+  "voiceInput": {
+    "micLabel": "बोलकर लिखें",
+    "recordingLabel": "रिकॉर्ड हो रहा है",
+    "stopLabel": "रोकें और लिखें",
+    "cancelLabel": "बोलकर लिखना रद्द करें",
+    "transcribingLabel": "लिखा जा रहा है…",
+    "setupLabel": "बोलकर लिखना सेट करें",
+    "setupSheetTitle": "बोलकर लिखना सेट करें",
+    "setupSheetBody": "एक छोटा डाउनलोड, फिर आप बिना इंटरनेट के बोलकर लिख सकते हैं।",
+    "settingTitle": "बोलकर लिखना",
+    "settingDescription": "चैट में माइक दबाकर बोलें। आपकी बात इसी डिवाइस पर लिखी जाती है।",
+    "unsupportedDeviceHelper": "यह डिवाइस सुझाई गई क्षमता से कम है। बोलकर लिखना धीमा हो सकता है या रुक सकता है।",
+    "spokenLanguageLabel": "बोली जाने वाली भाषा",
+    "spokenLanguageAuto": "अपने-आप पहचानें",
+    "spokenLanguageDetected": "पहचानी गई भाषा: {{language}}",
+    "resetLanguageCta": "रीसेट करें",
+    "recordingLanguageAuto": "भाषा: अपने-आप",
+    "recordingLanguage": "भाषा: {{code}} (रीसेट के लिए दबाएँ)",
+    "waitingForChatLabel": "उत्तर पूरा होने के बाद लिखा जाएगा…",
+    "tierNameBase": "Base",
+    "tierNameSmall": "Small",
+    "tierNameLargeTurbo": "Large Turbo",
+    "tierHintBase": "डिफ़ॉल्ट, तेज़",
+    "tierHintSmall": "अधिक सटीक, धीमा। दूसरी भाषाओं के लिए बेहतर",
+    "tierHintLargeTurbo": "अधिकतर फ़ोन पर बहुत धीमा",
+    "tierSizeLabel": "{{sizeMb}} MB",
+    "installCta": "डाउनलोड करें",
+    "downloadingLabel": "डाउनलोड हो रहा है…",
+    "retryCta": "फिर कोशिश करें",
+    "removeCta": "हटाएँ",
+    "useCta": "उपयोग करें",
+    "inUseLabel": "उपयोग में",
+    "modelSectionHelper": "बोलकर लिखने और वॉइस मोड में काम आता है।",
+    "errorPermissionDenied": "बोलकर लिखने के लिए माइक की अनुमति चाहिए।",
+    "errorPermissionBlocked": "माइक की अनुमति बंद है। उसे सेटिंग में चालू करें।",
+    "errorTranscribeFailed": "लिखा नहीं जा सका। फिर से कोशिश करें।",
+    "errorNotInstalled": "बोलकर लिखने के लिए आवाज़ का मॉडल डाउनलोड करें।",
+    "errorInsufficientMemory": "इस चैट मॉडल और बोलकर लिखने के लिए फ़ोन की मेमोरी से अधिक मेमोरी चाहिए। छोटा मॉडल आज़माएँ।",
+    "memoryAlertTitle": "मेमोरी सीमित है",
+    "memoryAlertBody": "बोलकर लिखने को इस चैट मॉडल के साथ अतिरिक्त मेमोरी चाहिए। ऐप बहुत धीमा हो सकता है या बंद हो सकता है।",
+    "memoryAlertTryAnyway": "फिर भी कोशिश करें",
+    "errorMicUnavailable": "माइक जवाब नहीं दे रहा। फिर कोशिश करें, या छोटा चैट मॉडल चुनें।",
+    "errorTranscriptPartial": "आपकी बात का कुछ हिस्सा लिखा नहीं जा सका।",
+    "openSettingsLabel": "सेटिंग खोलें",
+    "insufficientStorage": "जगह कम है: यह मॉडल इंस्टॉल करने के लिए {{requiredMb}} MB खाली करें ({{freeMb}} MB उपलब्ध)।"
+  },
+  "voiceMode": {
+    "settingTitle": "वॉइस मोड",
+    "settingDescription": "चैट में मॉडल से बात करें और उसके उत्तर सुनें।",
+    "unsupportedDeviceHelper": "इस फ़ोन पर धीमा हो सकता है।",
+    "startingTitle": "शुरू हो रहा है",
+    "startingHint": "वाक् पहचान और आवाज़ लोड हो रही हैं। पहली बार थोड़ा अधिक समय लग सकता है।",
+    "startFailed": "वॉइस मोड शुरू नहीं हो सका। फिर कोशिश करें।",
+    "micFailed": "माइक का उपयोग नहीं हो सका, इसलिए वॉइस मोड बंद हो गया।",
+    "listeningTitle": "सुन रहा है",
+    "listeningHint": "बात पूरी होने पर रुकें, या भेजने के लिए बादल दबाएँ",
+    "thinkingTitle": "सोच रहा है",
+    "thinkingHint": "रद्द करने के लिए बादल दबाएँ",
+    "speakingTitle": "बोल रहा है",
+    "speakingHint": "बीच में रोकने के लिए बादल दबाएँ",
+    "mutedTitle": "माइक बंद है",
+    "mutedHint": "फिर से बोलने के लिए माइक दबाएँ",
+    "errorTranscribe": "ठीक से सुनाई नहीं दिया। फिर कोशिश करें।",
+    "errorReply": "उत्तर नहीं मिला। फिर कोशिश करें।",
+    "errorSpeech": "उत्तर सुनाया नहीं जा सका।",
+    "pullDownHint": "चैट देखने के लिए नीचे खींचें",
+    "showChatLabel": "चैट दिखाएँ",
+    "swipeUpHint": "वॉइस मोड के लिए ऊपर स्वाइप करें",
+    "cloudLabel": "वॉइस मोड का बादल",
+    "openViewLabel": "वॉइस मोड खोलें",
+    "micSwitchLabel": "माइक",
+    "endLabel": "वॉइस मोड बंद करें",
+    "setupTitle": "वॉइस मोड सेट करें",
+    "setupBody": "दो छोटे मॉडल आपके फ़ोन पर चलते हैं, ताकि आप बिना इंटरनेट के बात कर सकें।",
+    "sttRowTitle": "वाक् पहचान",
+    "sttRowModel": "Whisper {{tier}} · {{size}}",
+    "sttProgress": "{{total}} में से {{done}}",
+    "sttDownloadFailed": "डाउनलोड नहीं हुआ। फिर कोशिश करें।",
+    "installedLabel": "इंस्टॉल है",
+    "voiceRowTitle": "आवाज़",
+    "voiceRowReady": "{{voice}} · तैयार",
+    "voiceRowChoose": "उत्तर सुनाने के लिए एक आवाज़ चुनें।",
+    "voiceRowFileMissing": "{{voice}} अभी डाउनलोड नहीं है। जारी रखने पर वह डाउनलोड होगी।",
+    "voiceRowFileFailed": "{{voice}} डाउनलोड नहीं हो सकी। इंटरनेट से जुड़ें और फिर कोशिश करें।",
+    "chooseVoiceCta": "आवाज़ चुनें",
+    "micNote": "इसके बाद माइक की अनुमति माँगी जाएगी।",
+    "micDenied": "वॉइस मोड के लिए माइक की अनुमति चाहिए।",
+    "continueCta": "जारी रखें",
+    "memoryTightTitle": "मेमोरी सीमित है",
+    "memoryTightBody": "वॉइस मोड तीन मॉडल एक साथ लोड रखता है। इस फ़ोन पर ऐप धीमा हो सकता है या बंद हो सकता है।",
+    "memoryWontFitTitle": "मेमोरी पर्याप्त नहीं है",
+    "memoryWontFitBody": "इन मॉडलों को इस फ़ोन की मेमोरी से अधिक चाहिए। वॉइस मोड के लिए छोटा मॉडल चुनें।",
+    "memoryChatRow": "चैट मॉडल · {{name}}",
+    "memorySttRowModel": "वाक् पहचान · Whisper {{tier}}",
+    "memoryVoiceRow": "आवाज़ · {{name}}",
+    "memoryNeeded": "ज़रूरत",
+    "memoryNeededOfTotal": "इस फ़ोन पर {{total}} में से {{needed}}",
+    "continueAnywayCta": "फिर भी जारी रखें",
+    "chooseSmallerModelCta": "छोटा मॉडल चुनें",
+    "startLabel": "वॉइस मोड शुरू करें",
+    "teaserBody": "हाथ लगाए बिना बात करें। Helix बोलकर उत्तर देता है।"
+  },
+  "downloadBanner": {
+    "titleByPal": "{{name}} डाउनलोड हो रहा है",
+    "titleByModel": "{{name}} डाउनलोड हो रहा है",
+    "extraInProgress": "और {{count}} चल रहे हैं",
+    "failedTitle": "डाउनलोड पूरा नहीं हुआ",
+    "retry": "फिर कोशिश करें"
+  },
+  "misc": {
+    "switchModelTitle": "मॉडल बदलें?",
+    "switchModelMessage": "इस पर्सोना के लिए \"{{name}}\" पर जाएँ?",
+    "keepCurrentModel": "मौजूदा रखें",
+    "switchModel": "बदलें",
+    "exportErrorTitle": "निर्यात नहीं हो सका",
+    "importErrorTitle": "आयात नहीं हो सका",
+    "importSuccessTitle": "आयात पूरा हुआ",
+    "exportSessionFailed": "यह चैट निर्यात नहीं हो सकी।",
+    "exportAllSessionsFailed": "आपकी चैट निर्यात नहीं हो सकीं।",
+    "exportPersonasFailed": "आपके पर्सोना निर्यात नहीं हो सके।",
+    "exportLegacyFailed": "पुरानी चैट निर्यात नहीं हो सकीं। शायद फ़ाइल अब मौजूद नहीं है।",
+    "editingMessage": "संदेश संपादित हो रहा है",
+    "imagePreview": "चित्र पूर्वावलोकन {{total}} में से {{n}}",
+    "removeImage": "चित्र {{n}} हटाएँ",
+    "messageInput": "आपका संदेश",
+    "addImage": "चित्र जोड़ें",
+    "camera": "कैमरा",
+    "selectPersona": "पर्सोना चुनें",
+    "persona": "पर्सोना:",
+    "personaNamed": "पर्सोना ({{name}})",
+    "startVideo": "वीडियो विश्लेषण शुरू करें",
+    "off": "बंद",
+    "unlimited": "असीमित",
+    "custom": "कस्टम",
+    "defaultSetting": "डिफ़ॉल्ट",
+    "fast": "तेज़",
+    "upgradingDatabase": "आपका डेटा अपडेट हो रहा है...",
+    "upgradingDatabaseDetail": "ऐप बंद न करें, इसमें कुछ समय लग सकता है।",
+    "dateTag": "मौजूदा तारीख और समय",
+    "dateTagDetail": "इस्तेमाल के समय भरा जाता है",
+    "dateTagInsert": "मौजूदा तारीख और समय डालने के लिए टैप करें",
+    "selectParameter": "चुनें: {{name}}",
+    "requiredField": "{{name}}: ज़रूरी है",
+    "filterByAuthor": "लेखक के अनुसार छाँटें",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें",
+    "filters": "फ़िल्टर",
+    "view": "दृश्य",
+    "resetDetail": "मॉडल की सेटिंग (सिस्टम निर्देश, चैट टेम्पलेट, तापमान आदि) अपने डिफ़ॉल्ट मान पर लौट जाती हैं।",
+    "resetKeeps": "डाउनलोड किए गए मॉडल और आपकी अपनी फ़ाइलें बनी रहती हैं।",
+    "templateMode": "टेम्पलेट",
+    "systemPrompt": "सिस्टम निर्देश",
+    "templateAdvanced": "टेम्पलेट (उन्नत)",
+    "templateHelp": "मूल टेम्पलेट संपादित करें। पैरामीटर दोहरे कोष्ठकों में लिखे जाते हैं।",
+    "promptPending": "अंतिम निर्देश देखने के लिए ऊपर के पैरामीटर भरें...",
+    "downloadModel": "मॉडल डाउनलोड करें",
+    "offloadModel": "मॉडल मेमोरी से हटाएँ",
+    "loadModel": "मॉडल मेमोरी में लोड करें",
+    "personaNotFoundTitle": "पर्सोना नहीं मिला",
+    "personaNotFound": "\"{{name}}\" इस फ़ोन पर नहीं है। शायद उसे हटा दिया गया है।",
+    "openChatErrorTitle": "चैट नहीं खुल सकी",
+    "generatingPreview": "पूर्वावलोकन तैयार हो रहा है…",
+    "tokenOf": "{{name}} टोकन",
+    "usePrompt": "यह प्रश्न इस्तेमाल करें: {{prompt}}",
+    "newTitle": "नया शीर्षक",
+    "fieldRequired": "यह फ़ील्ड ज़रूरी है",
+    "validNumber": "सही संख्या दर्ज करें",
+    "valueBetween": "मान {{min}} और {{max}} के बीच होना चाहिए",
+    "valueAtLeast": "मान कम से कम {{min}} होना चाहिए",
+    "valueAtMost": "मान अधिकतम {{max}} होना चाहिए",
+    "fileSizeMismatch": "मॉडल फ़ाइल का आकार अपेक्षित नहीं है ({{expected}} के बजाय {{actual}})। इसे हटाकर फिर से डाउनलोड करें।",
+    "integrityFailed": "मॉडल फ़ाइल की जाँच नहीं हो सकी। फिर कोशिश करें।",
+    "color": "रंग",
+    "remote": "रिमोट"
+  }
+}

@@ -68,11 +68,11 @@ describe('UIStore', () => {
       expect(uiStore.language).toBe('ja');
     });
 
-    it('should fall back to en for unknown language', () => {
+    it('should fall back to fr for unknown language', () => {
       // Simulate a persisted language value that is no longer supported
       // @ts-ignore - Testing invalid input
       uiStore._language = 'xx';
-      expect(uiStore.language).toBe('en');
+      expect(uiStore.language).toBe('fr');
     });
 
     it('should return correct l10n translations for selected language', () => {
@@ -85,10 +85,10 @@ describe('UIStore', () => {
       expect(uiStore.l10n).toBe(l10n.en);
     });
 
-    it('should return en translations when language is unknown (fallback)', () => {
+    it('should return fr translations when language is unknown (fallback)', () => {
       // @ts-ignore - Testing invalid input
       uiStore._language = 'xx';
-      expect(uiStore.l10n).toBe(l10n.en);
+      expect(uiStore.l10n).toBe(l10n.fr);
     });
 
     it('supportedLanguages getter returns from locales registry', () => {
@@ -103,82 +103,12 @@ describe('UIStore', () => {
 
     it('defaults hasCompletedOnboarding=false on a fresh store', () => {
       expect(uiStore.hasCompletedOnboarding).toBe(false);
-      expect(uiStore.onboardingTopicsSnapshot).toEqual([]);
-      expect(uiStore.onboardingState).toEqual({
-        currentStep: 1,
-        selectedTopic: null,
-        selectedModelId: null,
-      });
-    });
-
-    it('setOnboardingStep updates currentStep', () => {
-      uiStore.setOnboardingStep(3);
-      expect(uiStore.onboardingState.currentStep).toBe(3);
-    });
-
-    it('setOnboardingTopic overwrites the single selection', () => {
-      uiStore.setOnboardingTopic('smartchat');
-      expect(uiStore.onboardingState.selectedTopic).toBe('smartchat');
-      uiStore.setOnboardingTopic('coding');
-      expect(uiStore.onboardingState.selectedTopic).toBe('coding');
-      uiStore.setOnboardingTopic(null);
-      expect(uiStore.onboardingState.selectedTopic).toBeNull();
-    });
-
-    it('setOnboardingModelId writes the picked id (or null)', () => {
-      uiStore.setOnboardingModelId('model-a');
-      expect(uiStore.onboardingState.selectedModelId).toBe('model-a');
-      uiStore.setOnboardingModelId(null);
-      expect(uiStore.onboardingState.selectedModelId).toBeNull();
-    });
-
-    it('completeOnboarding flips the flag, derives snapshot, resets state', () => {
-      uiStore.setOnboardingStep(5);
-      uiStore.setOnboardingTopic('coding');
-      uiStore.setOnboardingModelId('model-a');
-      uiStore.completeOnboarding({
-        topic: 'coding',
-        modelId: 'model-a',
-      });
-      expect(uiStore.hasCompletedOnboarding).toBe(true);
-      expect(uiStore.onboardingTopicsSnapshot).toEqual(['coding']);
-      expect(uiStore.onboardingState).toEqual({
-        currentStep: 1,
-        selectedTopic: null,
-        selectedModelId: null,
-      });
-    });
-
-    it('completeOnboarding with null topic writes an empty snapshot (Skip / else path)', () => {
-      uiStore.completeOnboarding({topic: null, modelId: null});
-      expect(uiStore.hasCompletedOnboarding).toBe(true);
-      expect(uiStore.onboardingTopicsSnapshot).toEqual([]);
     });
 
     it('resetOnboarding returns to the clean state', () => {
-      uiStore.completeOnboarding({topic: 'smartchat', modelId: 'm'});
+      uiStore.completeOnboarding();
       uiStore.resetOnboarding();
       expect(uiStore.hasCompletedOnboarding).toBe(false);
-      expect(uiStore.onboardingTopicsSnapshot).toEqual([]);
-      expect(uiStore.onboardingState).toEqual({
-        currentStep: 1,
-        selectedTopic: null,
-        selectedModelId: null,
-      });
-    });
-
-    it('replayOnboarding re-enters the flow but keeps the topic snapshot', () => {
-      uiStore.completeOnboarding({topic: 'coding', modelId: 'm'});
-      uiStore.replayOnboarding();
-      expect(uiStore.hasCompletedOnboarding).toBe(false);
-      // Snapshot from prior completion survives so a Skip mid-replay
-      // doesn't wipe the user's existing topic preference.
-      expect(uiStore.onboardingTopicsSnapshot).toEqual(['coding']);
-      expect(uiStore.onboardingState).toEqual({
-        currentStep: 1,
-        selectedTopic: null,
-        selectedModelId: null,
-      });
     });
   });
 });

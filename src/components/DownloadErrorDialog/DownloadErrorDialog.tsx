@@ -60,7 +60,8 @@ export const DownloadErrorDialog: React.FC<DownloadErrorDialogProps> = ({
     }
 
     if (error.code === 'authentication') {
-      if (error.message?.includes('Token is missing')) {
+      // Le message est traduit : on lit l'état du jeton, pas une phrase.
+      if (!hfStore.isTokenPresent) {
         return 'noToken';
       }
       return 'unauthorized';

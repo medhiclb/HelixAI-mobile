@@ -7,8 +7,8 @@ import {MD3Theme} from 'react-native-paper';
 import DeviceInfo from 'react-native-device-info';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 
-import {l10n} from '../locales';
-import {modelStore} from '../store';
+import {l10n, t} from '../locales';
+import {modelStore, uiStore} from '../store';
 import {getHFDefaultSettings} from './chat';
 import {formatBytes, formatNumber} from './formatters';
 import {getVerboseDateTimeRepresentation} from './formatters';
@@ -609,9 +609,10 @@ export const checkModelFileIntegrity = async (
         // If hash doesn't match and file size doesn't match, consider it corrupted
         return {
           isValid: false,
-          errorMessage: `Model file size mismatch (${formatBytes(
-            actualSize,
-          )} vs ${formatBytes(expectedSize)}). Please delete and redownload.`,
+          errorMessage: t(uiStore.l10n.misc.fileSizeMismatch, {
+            actual: formatBytes(actualSize),
+            expected: formatBytes(expectedSize),
+          }),
         };
       }
 
@@ -633,7 +634,7 @@ export const checkModelFileIntegrity = async (
     console.error('Error checking file integrity:', error);
     return {
       isValid: false,
-      errorMessage: 'Error checking file integrity. Please try again.',
+      errorMessage: uiStore.l10n.misc.integrityFailed,
     };
   }
 };
@@ -852,7 +853,6 @@ export function getQuantRank(level: string): number {
 
 export * from './cacheUtils';
 export * from './errors';
-export * from './fb';
 export * from './formatters';
 export * from './mtp';
 export * from './multimodalHelpers';

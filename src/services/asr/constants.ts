@@ -145,7 +145,7 @@ export const ASR_DISK_HEADROOM_FACTOR = 1.2;
 
 /** HuggingFace base URL for the whisper.cpp GGML models. */
 const WHISPER_CPP_BASE_URL =
-  'https://huggingface.co/ggerganov/whisper.cpp/resolve/main';
+  'https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1';
 
 /**
  * Per-tier model manifests. Each tier is an independent on-disk install with

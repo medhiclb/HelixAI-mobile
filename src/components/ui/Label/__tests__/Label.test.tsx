@@ -24,6 +24,6 @@ runSnapshotMatrix(
     ] as const,
     sizes: ['s', 'm'] as const,
     states: ['default'] as const,
-    langs: ['fa'] as const,
+    langs: ['ar'] as const,
   },
 );

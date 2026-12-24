@@ -29,13 +29,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={false}
     />
   </View>
@@ -71,13 +71,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={true}
     />
   </View>
@@ -113,13 +113,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={false}
     />
   </View>
@@ -155,13 +155,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={true}
     />
   </View>
@@ -197,13 +197,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={false}
     />
   </View>
@@ -239,13 +239,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={true}
     />
   </View>
@@ -281,13 +281,13 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={false}
     />
   </View>
@@ -323,20 +323,20 @@ exports[`Switch — snapshot matrix baseline (variant x size x {default,disabled
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={true}
     />
   </View>
 </View>
 `;
 
-exports[`Switch — snapshot matrix non-Latin font-fallback canary (canaryVariant x size=default x default x light x lang) default-default-default-light-fa 1`] = `
+exports[`Switch — snapshot matrix non-Latin font-fallback canary (canaryVariant x size=default x default x light x lang) default-default-default-light-ar 1`] = `
 <View
   collapsable={false}
   pointerEvents="box-none"
@@ -365,13 +365,13 @@ exports[`Switch — snapshot matrix non-Latin font-fallback canary (canaryVarian
       onChange={[Function]}
       onResponderTerminationRequest={[Function]}
       onStartShouldSetResponder={[Function]}
-      onTintColor="#333333"
+      onTintColor="#191715"
       style={
         {
           "alignSelf": "flex-start",
         }
       }
-      tintColor="#333333"
+      tintColor="#191715"
       value={false}
     />
   </View>

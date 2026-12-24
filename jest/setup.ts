@@ -1,19 +1,6 @@
 import 'react-native-gesture-handler/jestSetup';
 import mockClipboard from '@react-native-clipboard/clipboard/jest/clipboard-mock.js';
 
-import 'react-native-gesture-handler/jestSetup';
-
-// __E2E__ is a build-time constant in prod/e2e builds (see babel.config.js),
-// but in Jest the transform-define plugin is disabled so it stays a runtime
-// global. Default to true so adapter tests render their components; tests
-// that assert the DCE gate override with `(global as any).__E2E__ = false`.
-(global as any).__E2E__ = true;
-// Onboarding bypass flag: default off in Jest so the AutomationBridge
-// adapter renders but no-ops; tests that need the bypass-on path override
-// with `(global as any).__E2E_SKIP_ONBOARDING__ = true`.
-(global as any).__E2E_SKIP_ONBOARDING__ = false;
-(global as any).__PLUS_STORE_GATE__ = true;
-
 jest.mock('react-native-haptic-feedback');
 
 jest.mock('react-native-keyboard-controller', () => {
@@ -63,13 +50,7 @@ import {mockServerStore} from '../__mocks__/stores/serverStore';
 import {mockRouterStore} from '../__mocks__/stores/routerStore';
 import {mockTTSStore} from '../__mocks__/stores/ttsStore';
 import {mockASRStore} from '../__mocks__/stores/asrStore';
-import {
-  mockVoiceEntitlement,
-  mockVoiceModeStore,
-} from '../__mocks__/stores/voiceModeStore';
-import {mockSearchProviderStore} from '../__mocks__/stores/searchProviderStore';
-import {mockPurchaseStore} from '../__mocks__/stores/purchaseStore';
-import {mockLocalApiServerStore} from '../__mocks__/stores/localApiServerStore';
+import {mockVoiceModeStore} from '../__mocks__/stores/voiceModeStore';
 
 jest.mock('@react-native-clipboard/clipboard', () => mockClipboard);
 
@@ -126,9 +107,6 @@ jest.mock('react-native-safe-area-context', () => {
 
 jest.mock('../src/store', () => {
   const {UIStore} = require('../__mocks__/stores/uiStore');
-  const {
-    isValidLocalApiPort,
-  } = require('../__mocks__/stores/localApiServerStore');
   return {
     modelStore: mockModelStore,
     UIStore,
@@ -144,11 +122,6 @@ jest.mock('../src/store', () => {
     ttsStore: mockTTSStore,
     asrStore: mockASRStore,
     voiceModeStore: mockVoiceModeStore,
-    voiceEntitlement: mockVoiceEntitlement,
-    searchProviderStore: mockSearchProviderStore,
-    purchaseStore: mockPurchaseStore,
-    localApiServerStore: mockLocalApiServerStore,
-    isValidLocalApiPort,
     defaultCompletionSettings: mockDefaultCompletionSettings,
     NEW_SESSION_TITLE: 'New Session',
   };
@@ -219,11 +192,3 @@ jest.mock('../src/database', () => {
     database: require('../__mocks__/database').mockDatabase,
   };
 });
-
-jest.mock('../src/services', () => {
-  return require('../__mocks__/services');
-});
-
-jest.mock('../src/services/palshub/accountDeletion', () =>
-  require('../__mocks__/services/palshub/accountDeletion'),
-);

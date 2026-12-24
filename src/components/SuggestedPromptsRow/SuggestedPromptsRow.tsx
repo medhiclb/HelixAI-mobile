@@ -2,6 +2,8 @@ import React, {useMemo} from 'react';
 import {Pressable, ScrollView, Text, View} from 'react-native';
 
 import {useTheme} from '../../hooks';
+import {L10nContext} from '../../utils';
+import {t} from '../../locales';
 
 import {createStyles} from './styles';
 
@@ -25,6 +27,7 @@ export const SuggestedPromptsRow: React.FC<SuggestedPromptsRowProps> = ({
   onSelect,
   disabled = false,
 }) => {
+  const l10n = React.useContext(L10nContext);
   const theme = useTheme();
   const styles = useMemo(() => createStyles(theme), [theme]);
 
@@ -45,7 +48,7 @@ export const SuggestedPromptsRow: React.FC<SuggestedPromptsRowProps> = ({
             disabled={disabled}
             accessibilityRole="button"
             accessibilityState={{disabled}}
-            accessibilityLabel={`Use prompt: ${prompt}`}
+            accessibilityLabel={t(l10n.misc.usePrompt, {prompt})}
             testID={`suggested-prompt-chip-${idx}`}
             style={({pressed}) => [
               styles.chip,

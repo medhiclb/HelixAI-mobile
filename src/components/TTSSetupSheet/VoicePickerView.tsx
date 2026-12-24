@@ -62,13 +62,7 @@ import {l10n as locales, t} from '../../locales';
 type L10n = (typeof locales)['en'];
 type DownloadState = 'not_installed' | 'downloading' | 'ready' | 'error';
 
-const ENGINE_ORDER: EngineId[] = [
-  'phonon',
-  'kitten',
-  'kokoro',
-  'supertonic',
-  'system',
-];
+const ENGINE_ORDER: EngineId[] = ['phonon', 'kitten', 'kokoro', 'system'];
 
 const engineTitle = (engineId: EngineId, l: L10n): string => {
   switch (engineId) {

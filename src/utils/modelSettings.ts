@@ -1,4 +1,6 @@
 import {CompletionParams} from './completionTypes';
+import {t} from '../locales';
+import {uiStore} from '../store/UIStore';
 import {defaultCompletionParams} from './completionSettingsVersions';
 
 export const LEGACY_QUANTIZATION_WARNINGS = [
@@ -141,6 +143,7 @@ export const validateNumericField = (
     return {isValid: true};
   }
 
+  const {misc} = uiStore.l10n;
   const numValue = typeof value === 'string' ? parseInt(value, 10) : value;
 
   if (
@@ -149,19 +152,19 @@ export const validateNumericField = (
   ) {
     return {
       isValid: false,
-      errorMessage: 'This field is required',
+      errorMessage: misc.fieldRequired,
     };
   }
 
   if (isNaN(numValue)) {
     return {
       isValid: !rule.required,
-      errorMessage: rule.required ? 'Please enter a valid number' : undefined,
+      errorMessage: rule.required ? misc.validNumber : undefined,
     };
   }
 
   if (typeof value === 'string' && !/^-?\d*\.?\d*$/.test(value)) {
-    return {isValid: false, errorMessage: 'Please enter a valid number'};
+    return {isValid: false, errorMessage: misc.validNumber};
   }
 
   const aboveMin = rule.min === undefined || numValue >= rule.min;
@@ -171,11 +174,11 @@ export const validateNumericField = (
   let errorMessage: string | undefined;
   if (!isValid) {
     if (rule.min !== undefined && rule.max !== undefined) {
-      errorMessage = `Value must be between ${rule.min} and ${rule.max}`;
+      errorMessage = t(misc.valueBetween, {min: rule.min, max: rule.max});
     } else if (rule.min !== undefined) {
-      errorMessage = `Value must be at least ${rule.min}`;
+      errorMessage = t(misc.valueAtLeast, {min: rule.min});
     } else if (rule.max !== undefined) {
-      errorMessage = `Value must be at most ${rule.max}`;
+      errorMessage = t(misc.valueAtMost, {max: rule.max});
     }
   }
   return {isValid, errorMessage};

@@ -13,7 +13,7 @@ describe('LOOKIE_DEFAULT_MODEL', () => {
 
   it('bakes the download url and HF file metadata so no fetch is needed', () => {
     expect(LOOKIE_DEFAULT_MODEL.downloadUrl).toMatch(
-      /^https:\/\/huggingface\.co\/.+\/resolve\/main\/.+\.gguf$/,
+      /^https:\/\/huggingface\.co\/.+\/resolve\/[0-9a-f]{40}\/.+\.gguf$/,
     );
     expect(LOOKIE_DEFAULT_MODEL.hfModelFile?.url).toBe(
       LOOKIE_DEFAULT_MODEL.downloadUrl,

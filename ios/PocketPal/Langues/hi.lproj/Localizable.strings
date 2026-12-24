@@ -1,0 +1,13 @@
+"Demander à un persona" = "पर्सोना से पूछें";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "अपने किसी पर्सोना से सवाल पूछें और उसका जवाब पाएँ";
+"Persona" = "पर्सोना";
+"Le persona à interroger" = "जिस पर्सोना से पूछना है";
+"Message" = "संदेश";
+"Votre question ou votre message" = "आपका सवाल या संदेश";
+"Ouvrir un Chat" = "Chat खोलें";
+"Ouvrir Helix et commencer un Chat avec un persona" = "Helix खोलें और किसी पर्सोना के साथ Chat शुरू करें";
+"Le persona avec qui discuter" = "जिस पर्सोना से बात करनी है";
+"Message à préparer (facultatif)" = "पहले से लिखा संदेश (वैकल्पिक)";
+"Écrivez un message pour le persona." = "पर्सोना के लिए संदेश लिखें।";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "कोई मॉडल उपलब्ध नहीं है। Helix में एक डाउनलोड करें।";
+"La réponse n'a pas pu être produite." = "जवाब तैयार नहीं हो सका।";

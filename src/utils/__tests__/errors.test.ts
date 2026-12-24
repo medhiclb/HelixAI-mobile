@@ -4,7 +4,6 @@ import {
   createMultimodalWarning,
   NetworkError,
   ServerError,
-  AppCheckError,
 } from '../errors';
 
 // Mock uiStore
@@ -48,32 +47,6 @@ describe('errors.ts', () => {
       expect(error.name).toBe('ServerError');
       expect(error.message).toBe('Server is down');
       expect(error instanceof Error).toBe(true);
-    });
-
-    it('should create AppCheckError correctly', () => {
-      const error = new AppCheckError('App check failed');
-      expect(error.name).toBe('AppCheckError');
-      expect(error.message).toBe('App check failed');
-      expect(error instanceof Error).toBe(true);
-    });
-  });
-
-  describe('createErrorState', () => {
-    it('should handle axios 401 errors', () => {
-      const axiosError = {
-        isAxiosError: true,
-        response: {status: 401},
-        config: {url: 'https://huggingface.co/api/models'},
-      };
-      jest.spyOn(axios, 'isAxiosError').mockReturnValue(true);
-
-      const errorState = createErrorState(axiosError, 'search', 'huggingface');
-
-      expect(errorState.code).toBe('authentication');
-      expect(errorState.service).toBe('huggingface');
-      expect(errorState.message).toBe('HF authentication error during search');
-      expect(errorState.context).toBe('search');
-      expect(errorState.recoverable).toBe(true);
     });
 
     it('should handle axios 403 errors', () => {

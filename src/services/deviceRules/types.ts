@@ -54,6 +54,7 @@ export interface Classifier {
 export interface RuleMmproj {
   hfRepo: string;
   hfFilename: string;
+  hfRevision?: string;
   sizeBytes: number;
   modalities?: string[]; // forward-compat hint; engine reports actual support at load
 }
@@ -63,6 +64,7 @@ export interface RuleMmproj {
 export interface RuleDraft {
   hfRepo: string;
   hfFilename: string;
+  hfRevision?: string;
   sizeBytes: number;
 }
 
@@ -76,6 +78,8 @@ export interface RuleCandidate {
   displayName?: string; // optional UI name; falls back to the derived name
   hfRepo: string; // "author/repo"
   hfFilename: string;
+  /** Révision épinglée : le fichier offert est celui dont la licence a été lue. */
+  hfRevision?: string;
   params?: number;
   sizeBytes?: number;
   minRamGb?: number;

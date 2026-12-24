@@ -1,0 +1,13 @@
+"Demander à un persona" = "向角色提问";
+"Posez une question à l'un de vos personas, et recevez sa réponse" = "向您的某个角色提问并获得回答";
+"Persona" = "角色";
+"Le persona à interroger" = "要提问的角色";
+"Message" = "消息";
+"Votre question ou votre message" = "您的问题或消息";
+"Ouvrir un Chat" = "打开 Chat";
+"Ouvrir Helix et commencer un Chat avec un persona" = "打开 Helix 并与角色开始 Chat";
+"Le persona avec qui discuter" = "要对话的角色";
+"Message à préparer (facultatif)" = "预填的消息（可选）";
+"Écrivez un message pour le persona." = "请给角色写一条消息。";
+"Aucun modèle n'est disponible. Téléchargez-en un dans Helix." = "没有可用的模型。请在 Helix 中下载一个。";
+"La réponse n'a pas pu être produite." = "无法生成回答。";

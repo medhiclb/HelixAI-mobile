@@ -176,7 +176,7 @@ export const ModelFileCard: FC<ModelFileCardProps> = observer(
                   const removed = modelStore.removeModelFromList(model);
                   if (!removed) {
                     Alert.alert(
-                      'Error',
+                      l10n.common.error,
                       l10n.models.modelFile.alerts.removeError,
                     );
                   }
@@ -396,7 +396,7 @@ export const ModelFileCard: FC<ModelFileCardProps> = observer(
                   <View>
                     <IconButton
                       testID="download-button"
-                      accessibilityLabel="Download model"
+                      accessibilityLabel={l10n.misc.downloadModel}
                       icon={downloadIcon}
                       onPress={
                         isDownloaded

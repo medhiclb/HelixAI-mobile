@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "कैमरा आपके कंप्यूटर का QR कोड पढ़ने और चुने हुए मॉडल को तस्वीर दिखाने के काम आता है।";
+"NSMicrophoneUsageDescription" = "माइक्रोफ़ोन बोलकर लिखने और AI से बात करने के काम आता है। आपकी आवाज़ इसी फ़ोन पर लिखी जाती है।";
+"NSLocalNetworkUsageDescription" = "जोड़े जाने के बाद Helix आपके कंप्यूटर से जुड़ता है, ताकि उसके मॉडल, आपके Chat और Code इस्तेमाल हो सकें।";
+"NSPhotoLibraryUsageDescription" = "आपकी तस्वीरें केवल आपके कहने पर Chat में जोड़ने के काम आती हैं।";
+"NSLocationWhenInUseUsageDescription" = "Helix कभी आपका स्थान नहीं माँगता। यह सूचना कैमरा लाइब्रेरी की वजह से है।";
+"NSSiriUsageDescription" = "Siri आपके किसी पर्सोना से सवाल पूछने के काम आता है।";

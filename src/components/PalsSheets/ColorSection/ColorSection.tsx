@@ -4,6 +4,7 @@ import {observer} from 'mobx-react-lite';
 import {useFormContext, Controller} from 'react-hook-form';
 
 import {useTheme} from '../../../hooks';
+import {L10nContext} from '../../../utils';
 import {createStyles} from './styles';
 import {SectionDivider} from '../SectionDivider';
 import type {PalFormData} from '../types';
@@ -62,13 +63,14 @@ const DualColorCircle = ({
 };
 
 export const ColorSection = observer(() => {
+  const l10n = React.useContext(L10nContext);
   const {control} = useFormContext<PalFormData>();
   const theme = useTheme();
   const styles = createStyles(theme);
 
   return (
     <View>
-      <SectionDivider label="Color" />
+      <SectionDivider label={l10n.misc.color} />
       <Controller
         control={control}
         name="color"

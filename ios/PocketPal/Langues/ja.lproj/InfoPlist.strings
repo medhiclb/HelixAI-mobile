@@ -1,0 +1,6 @@
+"NSCameraUsageDescription" = "カメラは、パソコンのQRコードの読み取りと、選んだモデルに画像を見せるために使います。";
+"NSMicrophoneUsageDescription" = "マイクは、音声入力とAIとの会話に使います。音声はこの電話の中で文字に変換されます。";
+"NSLocalNetworkUsageDescription" = "Helixは、連携したパソコンに接続し、そのモデル、Chat、Codeを使えるようにします。";
+"NSPhotoLibraryUsageDescription" = "写真は、あなたが頼んだときにChatへ画像を添付するためだけに使います。";
+"NSLocationWhenInUseUsageDescription" = "Helixが位置情報を求めることはありません。この説明はカメラのライブラリによるものです。";
+"NSSiriUsageDescription" = "Siriは、ペルソナに質問するために使います。";

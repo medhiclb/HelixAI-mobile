@@ -37,14 +37,13 @@ describe('engineRegistry', () => {
     expect(engine.id).toBe('phonon');
   });
 
-  it('getAllEngines returns the five engines in setup-sheet order: phonon, kitten, kokoro, supertonic, system', () => {
+  it('getAllEngines returns the offered engines in setup-sheet order: phonon, kitten, kokoro, system', () => {
     const all = getAllEngines();
-    expect(all).toHaveLength(5);
+    expect(all).toHaveLength(4);
     expect(all.map(e => e.id)).toEqual([
       'phonon',
       'kitten',
       'kokoro',
-      'supertonic',
       'system',
     ]);
   });
@@ -71,9 +70,7 @@ describe('engineRegistry', () => {
 
   it('every engine has an entry in the voice mode memory fit table', () => {
     expect(Object.keys(TTS_ENGINE_RUNTIME_BYTES).sort()).toEqual(
-      getAllEngines()
-        .map(e => e.id)
-        .sort(),
+      ['supertonic', ...getAllEngines().map(e => e.id)].sort(),
     );
     expect(TTS_ENGINE_RUNTIME_BYTES.phonon).toBe(200 * 1024 * 1024);
   });

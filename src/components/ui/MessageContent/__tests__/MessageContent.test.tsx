@@ -18,6 +18,6 @@ runSnapshotMatrix(
     variants: ['user', 'assistant', 'system'] as const,
     sizes: ['m'] as const,
     states: ['default'] as const,
-    langs: ['fa'] as const,
+    langs: ['ar'] as const,
   },
 );

@@ -39,7 +39,7 @@ runSnapshotMatrix(
   {
     variants: ['display', 'selectable', 'input'] as const,
     sizes: ['s', 'm'] as const,
-    langs: ['fa'] as const,
+    langs: ['ar'] as const,
     rtlCanaryVariant: 'selectable',
   },
 );

@@ -150,7 +150,7 @@ export const ProjectionModelSelector = observer(
                 l10n.models.multimodal.cannotDeleteTitle,
                 error instanceof Error
                   ? error.message
-                  : 'Unknown error occurred',
+                  : l10n.errors.unexpectedError,
                 [{text: l10n.common.ok, style: 'default'}],
               );
             }

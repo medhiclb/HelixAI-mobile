@@ -15,6 +15,7 @@ import com.facebook.soloader.SoLoader
 import com.pocketpal.KeepAwakePackage
 import com.pocketpal.HardwareInfoPackage
 import com.pocketpal.NavigationBarPackage
+import com.pocketpal.helix.HelixReseauPackage
 import com.pocketpal.download.DownloadPackage
 import com.pocketpal.speech.SpeechPlaybackPackage
 
@@ -31,13 +32,11 @@ class MainApplication : Application(), ReactApplication {
               add(DownloadPackage())
               add(NavigationBarPackage())
               add(SpeechPlaybackPackage())
+              add(HelixReseauPackage())
             }
 
         override fun getJSMainModuleName(): String = "index"
 
-        // Independent of BuildConfig.DEBUG: releaseE2e is `debuggable=true`
-        // for `adb run-as` but must still load the baked bundle, not from
-        // a locally-running Metro server.
         override fun getUseDeveloperSupport(): Boolean = BuildConfig.USE_DEV_SUPPORT
 
         override val isNewArchEnabled: Boolean = BuildConfig.IS_NEW_ARCHITECTURE_ENABLED

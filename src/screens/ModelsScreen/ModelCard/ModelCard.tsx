@@ -211,7 +211,7 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
                       l10n.models.multimodal.cannotDeleteTitle,
                       error instanceof Error
                         ? error.message
-                        : 'Unknown error occurred',
+                        : l10n.errors.unexpectedError,
                       [{text: l10n.common.ok, style: 'default'}],
                     );
                   }
@@ -353,7 +353,7 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
       if (!model.serverId || !model.remoteModelId) {
         return;
       }
-      const sName = model.serverName || 'Remote';
+      const sName = model.serverName || l10n.misc.remote;
       Alert.alert(
         l10n.common.delete,
         t(l10n.settings.removeRemoteModel, {
@@ -678,7 +678,9 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
       return (
         <Button
           testID={isActiveModel ? 'offload-button' : 'load-button'}
-          accessibilityLabel={isActiveModel ? 'Offload model' : 'Load model'}
+          accessibilityLabel={
+            isActiveModel ? l10n.misc.offloadModel : l10n.misc.loadModel
+          }
           icon={isActiveModel ? 'eject' : 'play-circle-outline'}
           onPress={handlePress}
           style={[styles.primaryActionButton, getButtonStyle()]}
@@ -792,7 +794,7 @@ export const ModelCard: React.FC<ModelCardProps> = observer(
                       color={theme.colors.primary}
                     />
                     <Text style={styles.serverLinkText}>
-                      {model.serverName || 'Remote'}
+                      {model.serverName || l10n.misc.remote}
                     </Text>
                   </TouchableOpacity>
                 ) : (

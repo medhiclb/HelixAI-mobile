@@ -400,7 +400,9 @@ export const SystemPromptSection = observer(
             {/* Template Mode Toggle */}
             <View style={styles.templateModeHeader}>
               <Text style={[theme.fonts.titleMedium]}>
-                {showTemplateMode ? 'Template Mode' : 'System Prompt'}
+                {showTemplateMode
+                  ? l10n.misc.templateMode
+                  : l10n.misc.systemPrompt}
               </Text>
               <IconButton
                 icon={showTemplateMode ? 'eye' : 'code-tags'}
@@ -414,8 +416,8 @@ export const SystemPromptSection = observer(
               /* Template Mode - Show raw template */
               <FormField
                 name="systemPrompt"
-                label="Template (Advanced)"
-                sublabel="Edit the raw template with {{parameter}} placeholders"
+                label={l10n.misc.templateAdvanced}
+                sublabel={l10n.misc.templateHelp}
                 placeholder="You are {{role}} in {{setting}}..."
                 multiline
                 required
@@ -429,8 +431,7 @@ export const SystemPromptSection = observer(
               <View style={styles.renderedPromptContainer}>
                 <Text
                   style={[theme.fonts.bodyMedium, styles.renderedPromptText]}>
-                  {renderedSystemPrompt ||
-                    'Configure parameters above to see the final prompt...'}
+                  {renderedSystemPrompt || l10n.misc.promptPending}
                 </Text>
               </View>
             )}
