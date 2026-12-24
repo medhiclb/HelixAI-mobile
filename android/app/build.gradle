@@ -143,6 +143,8 @@ android {
         unitTests.includeAndroidResources = true
         unitTests.all {
             systemProperty "robolectric.conscryptMode", "OFF"
+            // Sans la valeur obtenue, un échec sur GitHub ne se comprend pas.
+            testLogging { exceptionFormat "full" }
         }
     }
 

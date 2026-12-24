@@ -77,9 +77,23 @@ jobs:
           path: node_modules/llama.rn/android/.cxx
           key: cxx-${{ hashFiles('yarn.lock', 'patches/**', 'scripts/android-payload-manifest.json') }}
       # Le module réseau de Helix contre un vrai serveur TLS, sur la JVM.
-      - name: Tests Kotlin
+      - name: Tests Kotlin du module réseau
         working-directory: android
-        run: ./gradlew :app:testDebugUnitTest --console=plain
+        run: ./gradlew :app:testDebugUnitTest --tests 'com.pocketpal.helix.*' --console=plain
+      # Robolectric télécharge son Android pendant les tests : un refus du dépôt
+      # Maven n'est pas un défaut de l'application, on lui donne trois chances.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository
+          key: robolectric-4.16
+      - name: Tests Kotlin, le reste
+        working-directory: android
+        run: |
+          for essai in 1 2 3; do
+            ./gradlew :app:testDebugUnitTest --console=plain && exit 0
+            sleep 20
+          done
+          exit 1
       - name: APK
         working-directory: android
         run: ./gradlew :app:assembleRelease --console=plain
