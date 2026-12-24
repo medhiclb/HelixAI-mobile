@@ -17,10 +17,12 @@ import okhttp3.ConnectionSpec
 import okhttp3.Dispatcher
 import okhttp3.EventListener
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import okhttp3.MediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.RequestBody
 import okhttp3.Response
+import okio.BufferedSink
 
 /** L'empreinte de la clé publique d'un certificat (SHA-256 du SubjectPublicKeyInfo). */
 fun empreinteDe(certificat: X509Certificate): String =
@@ -75,6 +77,19 @@ class HelixReseauCoeur {
     @Volatile var fait = false
   }
 
+  /** Un corps envoyé une fois au plus : la connexion coupée, l'ordinateur a pu recevoir la demande. */
+  private class UneFois(private val octets: ByteArray) : RequestBody() {
+    override fun contentType(): MediaType? = null
+
+    override fun contentLength() = octets.size.toLong()
+
+    override fun isOneShot() = true
+
+    override fun writeTo(sink: BufferedSink) {
+      sink.write(octets)
+    }
+  }
+
   private object Temoin : EventListener() {
     override fun requestHeadersStart(call: Call) {
       call.request().tag(Depart::class.java)?.fait = true
@@ -85,8 +100,10 @@ class HelixReseauCoeur {
       OkHttpClient.Builder()
           .followRedirects(false)
           .followSslRedirects(false)
-          // Rejouer se décide plus haut, où l'on sait si la demande peut l'être sans risque.
-          .retryOnConnectionFailure(false)
+          // Un nom peut mener à deux adresses (IPv6 et IPv4) : si la première refuse,
+          // la suivante est essayée. À `false`, « injoignable » se disait à tort
+          // (25/12/2026). Une écriture partie ne se rejoue pas pour autant : voir `UneFois`.
+          .retryOnConnectionFailure(true)
           .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
           .cache(null)
           // Plusieurs flux restent ouverts vers la même machine : réponse, code, approbations.
@@ -110,8 +127,7 @@ class HelixReseauCoeur {
         try {
           val b = Request.Builder().url(adresse).tag(Depart::class.java, depart)
           r.entetes.forEach { (nom, valeur) -> b.header(nom, valeur) }
-          val corps = r.corps ?: if (r.methode == "POST" || r.methode == "PUT") ByteArray(0) else null
-          b.method(r.methode, corps?.toRequestBody())
+          b.method(r.methode, if (r.methode == "GET") null else UneFois(r.corps ?: ByteArray(0)))
           client(r.epingle)
               .newBuilder()
               .connectTimeout(r.delaiMs, TimeUnit.MILLISECONDS)

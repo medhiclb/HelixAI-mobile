@@ -158,6 +158,14 @@ class HelixReseauCoeurTest {
   }
 
   @Test
+  fun uneEcriturePartieNEstJamaisRejouee() {
+    // `localhost` mène à deux adresses : il y a donc une autre route à tenter.
+    repeat(2) { serveur.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST)) }
+    assertEquals("coupe", demander(corps = "une seule fois").attendre().code)
+    assertEquals(1, serveur.requestCount)
+  }
+
+  @Test
   fun personneAuBoutOuHttpEnClair() {
     val url = serveur.url("/").toString()
     serveur.shutdown()
