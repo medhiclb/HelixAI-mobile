@@ -3,6 +3,7 @@ package com.pocketpal.helix
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import okhttp3.Protocol
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.SocketPolicy
@@ -60,6 +61,8 @@ class HelixReseauCoeurTest {
   fun ouvrir() {
     serveur.useHttps(
         HandshakeCertificates.Builder().heldCertificate(certificat).build().sslSocketFactory(), false)
+    // Comme l'instance (Node, https) : un corps en morceaux n'existe pas en HTTP/2.
+    serveur.protocols = listOf(Protocol.HTTP_1_1)
     serveur.start()
   }
 
@@ -123,6 +126,7 @@ class HelixReseauCoeurTest {
   fun laReponseArriveAuFilDeLEau() {
     serveur.enqueue(MockResponse().setChunkedBody("aaaaabbbbbccccc", 5).throttleBody(10, 300, TimeUnit.MILLISECONDS))
     val r = demander().attendre()
+    assertEquals(null, r.code)
     assertEquals("aaaaabbbbbccccc", r.texte)
     assertTrue(r.instants.last() - r.instants.first() > 200)
   }
