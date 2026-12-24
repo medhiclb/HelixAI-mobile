@@ -1,0 +1,14 @@
+// Contrôle continu seulement (gradle-reseau.sh). Maven Central refuse souvent les
+// machines de GitHub (« 429 Too Many Requests », 24/12/2026) : on demande d'abord
+// les mêmes fichiers au miroir que Google en tient. Mêmes empreintes, relevées.
+def miroir = 'https://maven-central.storage-download.googleapis.com/maven2/'
+
+allprojects {
+  buildscript { repositories { maven { url miroir } } }
+  repositories { maven { url miroir } }
+  // Robolectric télécharge lui-même son Android, pendant les tests.
+  tasks.withType(Test).configureEach {
+    systemProperty 'robolectric.dependency.repo.id', 'miroir'
+    systemProperty 'robolectric.dependency.repo.url', miroir
+  }
+}

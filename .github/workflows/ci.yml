@@ -44,9 +44,13 @@ jobs:
         run: yarn test --maxWorkers=2
 
   android:
-    name: Android, tests et APK
+    name: Android, ${{ matrix.tache }}
     runs-on: ubuntu-latest
-    needs: controles
+    strategy:
+      # L'un n'attend pas l'autre, et un refus chez l'un n'efface pas l'autre.
+      fail-fast: false
+      matrix:
+        tache: [tests, apk]
     timeout-minutes: 120
     env:
       # llama.rn porte sa propre valeur dans son gradle.properties : seule une
@@ -73,24 +77,25 @@ jobs:
       - name: Variantes de llama.cpp
         run: echo "ORG_GRADLE_PROJECT_rnllamaVariants=$(node scripts/verify-android-payload.js --print-variants)" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
+        if: matrix.tache == 'apk'
         with:
           path: node_modules/llama.rn/android/.cxx
           key: cxx-${{ hashFiles('yarn.lock', 'patches/**', 'scripts/android-payload-manifest.json') }}
       # Le module réseau de Helix contre un vrai serveur TLS, sur la JVM.
       - name: Tests Kotlin du module réseau
+        if: matrix.tache == 'tests'
         working-directory: android
         run: $GITHUB_WORKSPACE/scripts/helix/gradle-reseau.sh :app:testDebugUnitTest --tests 'com.pocketpal.helix.*'
-      - uses: actions/cache@v4
-        with:
-          path: ~/.m2/repository
-          key: robolectric-4.16
       - name: Tests Kotlin, le reste
+        if: matrix.tache == 'tests'
         working-directory: android
         run: $GITHUB_WORKSPACE/scripts/helix/gradle-reseau.sh :app:testDebugUnitTest
       - name: APK
+        if: matrix.tache == 'apk'
         working-directory: android
         run: $GITHUB_WORKSPACE/scripts/helix/gradle-reseau.sh :app:assembleRelease
       - uses: actions/upload-artifact@v4
+        if: matrix.tache == 'apk'
         with:
           name: helix-android-essai
           path: android/app/build/outputs/apk/release/*.apk
@@ -99,7 +104,6 @@ jobs:
   ios:
     name: iOS, module réseau et simulateur
     runs-on: macos-26
-    needs: controles
     timeout-minutes: 120
     env:
       NODE_OPTIONS: '--max-old-space-size=8192'
