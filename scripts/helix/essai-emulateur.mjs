@@ -182,8 +182,18 @@ try {
   await voir('chats-pc');
   photo('chats-vide');
   await toucher('nouveau-chat');
+  // Le champ s'ouvre quand le modèle de l'ordinateur est connu : taper avant écrirait ailleurs.
+  for (let i = 0; !/enabled="true"/.test((await voir('saisie')).noeud); i++) {
+    if (i > 20) {
+      photo('saisie-inactive');
+      throw new Error("le champ de saisie reste inactif : aucun modèle de l'ordinateur ?");
+    }
+    await attendre(500);
+  }
+  photo('chat-nouveau');
   await toucher('saisie');
   shell('input text "Bonjour%sdepuis%smon%stelephone"');
+  photo('chat-ecrit');
   await toucher('envoyer');
   await voir('Bonjour depuis votre ordinateur, tout fonctionne.', 60);
   await attendre(2500);
@@ -224,6 +234,10 @@ try {
   console.error(e);
   process.exitCode = 1;
 } finally {
+  try {
+    const m = await appel('/v1/models', {Authorization: 'Bearer jeton-essai'});
+    console.log('modèles', m.statut, JSON.stringify(m.corps).slice(0, 600));
+  } catch {}
   passerelle.kill();
   lm.close();
 }
