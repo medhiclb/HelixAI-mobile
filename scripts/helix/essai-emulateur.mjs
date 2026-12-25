@@ -82,8 +82,8 @@ const demarrer = () => {
   const activite = shell(`cmd package resolve-activity --brief ${PAQUET}`).trim().split('\n').pop();
   shell(`am start -W -n ${activite}`);
 };
-/** Ferme l'application, la rouvre, et revient à « Mon ordinateur » par le menu. */
-async function relancer() {
+/** Ferme l'application, la rouvre, et va à une page par le menu. */
+async function relancer(entree, page) {
   shell(`am force-stop ${PAQUET}`);
   demarrer();
   // Juste après l'ouverture, un appui peut se perdre : on recommence tant que le menu est fermé.
@@ -93,7 +93,9 @@ async function relancer() {
     if (element(ecran(), 'drawer-item-ordinateur')) break;
     if (i > 5) throw new Error('le menu ne s’ouvre pas');
   }
-  await aller('drawer-item-ordinateur', 'mon-ordinateur');
+  await aller(entree, page);
+  // Le menu se referme : ses textes restent un instant par-dessus la page.
+  await attendre(1500);
 }
 /**
  * Touche, et recommence si l'écran suivant ne vient pas : sur un émulateur
@@ -246,14 +248,10 @@ try {
 
   /* ------------------------- Code, tâches ------------------------- */
   shell('input keyevent 111'); // ferme le clavier
-  await relancer();
-  await voir('etat-connexion');
-  await aller('Tâches programmées', 'taches-pc');
+  await relancer('drawer-item-taches-pc', 'taches-pc');
   await attendre(2000);
   photo('taches');
-  await relancer();
-  await voir('etat-connexion');
-  await aller('Code', 'code-pc');
+  await relancer('drawer-item-code-pc', 'code-pc');
   await attendre(2000);
   photo('code');
   await aller('nouvelle-session', 'session-code');
@@ -281,7 +279,7 @@ try {
   /* ---------------------------- retrait ---------------------------- */
   const tel = (await appel('/helix/auth/sessions', A)).corps.sessions.find(s => s.telephone);
   await appel('/helix/auth/revoke', A, {id: tel.id});
-  await relancer();
+  await relancer('drawer-item-ordinateur', 'mon-ordinateur');
   await voir('telephone-retire', 60);
   photo('retire');
   ok("retiré depuis l'ordinateur : le téléphone efface tout et le dit");
