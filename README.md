@@ -43,6 +43,8 @@ yarn install
 
 **Android** (Android 7 or later)
 
+Download the trial APK from [Releases](https://github.com/medhiclb/HelixAI-mobile/releases), or build it:
+
 ```bash
 yarn build:android:release
 ```
