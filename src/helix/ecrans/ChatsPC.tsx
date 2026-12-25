@@ -32,7 +32,7 @@ import {
   Vide,
   styles,
 } from '../ui/kit';
-import {useOrdinateur, useRetour} from './useOrdinateur';
+import {useAttenteModeles, useOrdinateur, useRetour} from './useOrdinateur';
 
 export const quand = (v: string | number | undefined): string => {
   const d = new Date(v ?? NaN);
@@ -50,6 +50,7 @@ export const ChatsPC: React.FC = observer(() => {
   const theme = useTheme();
   const s = styles(theme);
   const [ouvert, setOuvert] = useState(false);
+  useAttenteModeles();
   useOrdinateur(() => {
     if (!chatsStore.reponse) {
       chatsStore.charger();

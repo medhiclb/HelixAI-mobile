@@ -4,6 +4,7 @@ import {AppState, BackHandler} from 'react-native';
 import {useFocusEffect} from '@react-navigation/native';
 
 import {approbationsStore} from '../etat/approbations';
+import {chatsStore} from '../etat/chats';
 import {liaisonStore} from '../etat/liaison';
 
 /** À l'ouverture de la page et au retour dans l'application. */
@@ -24,6 +25,26 @@ export function useOrdinateur(charger: () => void) {
       });
       return () => sub.remove();
     }, [relie]),
+  );
+}
+
+const ATTENTE_MODELES_MS = 4_000;
+
+/** Tant que l'ordinateur n'annonce aucun modèle de Chat, on le lui redemande. */
+export function useAttenteModeles() {
+  const attendre = liaisonStore.relie && !chatsStore.modele;
+  useFocusEffect(
+    useCallback(() => {
+      if (!attendre) {
+        return;
+      }
+      const m = setInterval(() => {
+        if (AppState.currentState !== 'background') {
+          chatsStore.relireModeles();
+        }
+      }, ATTENTE_MODELES_MS);
+      return () => clearInterval(m);
+    }, [attendre]),
   );
 }
 

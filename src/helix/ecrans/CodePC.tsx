@@ -40,7 +40,7 @@ import {
   styles,
 } from '../ui/kit';
 import {quand} from './ChatsPC';
-import {useOrdinateur, useRetour} from './useOrdinateur';
+import {useAttenteModeles, useOrdinateur, useRetour} from './useOrdinateur';
 
 const VERBES: Record<string, CleTexte> = {
   read: 'code.action.read',
@@ -62,6 +62,7 @@ export const CodePC: React.FC = observer(() => {
   const theme = useTheme();
   const s = styles(theme);
   const [ouverte, setOuverte] = useState(false);
+  useAttenteModeles();
   useOrdinateur(() => {
     if (!chatsStore.modeles.length) {
       chatsStore.charger();

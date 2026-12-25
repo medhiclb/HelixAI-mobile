@@ -157,6 +157,36 @@ describe('relié', () => {
     expect(t.queryByTestId('lieu-ordinateur')).toBeNull();
   });
 
+  it('sans modèle annoncé, l’ordinateur est redemandé jusqu’à en avoir un', async () => {
+    jest.useFakeTimers();
+    try {
+      relier();
+      let prets = false;
+      client.json.mockImplementation((async (chemin: string) =>
+        chemin === '/helix/models'
+          ? {models: prets ? [{id: 'essai-7b', roles: ['chat']}] : []}
+          : {value: []}) as any);
+      ouvrir(<ChatsPC />);
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(100);
+      });
+      expect(chatsStore.lus).toBe(true);
+      expect(chatsStore.modele).toBeNull();
+      prets = true;
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(5_000);
+      });
+      expect(chatsStore.modele).toBe('essai-7b');
+      const n = client.json.mock.calls.length;
+      await act(async () => {
+        await jest.advanceTimersByTimeAsync(20_000);
+      });
+      expect(client.json.mock.calls.length).toBe(n);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it('les tâches montrent leur dernier compte rendu', async () => {
     client.json.mockResolvedValue({
       taches: [

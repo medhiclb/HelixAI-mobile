@@ -293,12 +293,7 @@ class ChatsStore {
           return;
         }
         this.poser(chats);
-        this.modeles = m.models ?? [];
-        if (!this.modele || !this.modeles.some(x => x.id === this.modele)) {
-          const possibles = this.modelesDeChat;
-          this.modele =
-            (possibles.find(x => x.loaded) ?? possibles[0])?.id ?? null;
-        }
+        this.poserModeles(m.models ?? []);
         this.lus = true;
         this.echec = null;
       });
@@ -310,6 +305,36 @@ class ChatsStore {
       runInAction(() => {
         this.chargement = false;
       });
+    }
+  }
+
+  private poserModeles(modeles: ModelePC[]) {
+    this.modeles = modeles;
+    if (!this.modele || !this.modeles.some(x => x.id === this.modele)) {
+      const possibles = this.modelesDeChat;
+      this.modele = (possibles.find(x => x.loaded) ?? possibles[0])?.id ?? null;
+    }
+  }
+
+  /**
+   * Redemande seulement les modèles. L'ordinateur qui démarre, ou très occupé,
+   * n'en annonce aucun un instant ; lue une seule fois, cette réponse laissait
+   * « Aucun modèle » et la saisie fermée pour de bon (émulateur, 25/12/2026).
+   */
+  async relireModeles(): Promise<void> {
+    const client = liaisonStore.client;
+    if (!client || this.chargement) {
+      return;
+    }
+    try {
+      const m = await client.json<{models: ModelePC[]}>('/helix/models');
+      runInAction(() => {
+        if (liaisonStore.client === client) {
+          this.poserModeles(m.models ?? []);
+        }
+      });
+    } catch {
+      // Silencieux : la prochaine demande part dans quelques secondes.
     }
   }
 
