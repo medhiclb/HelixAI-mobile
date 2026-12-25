@@ -91,8 +91,22 @@ async function relancer() {
     if (element(ecran(), 'drawer-item-ordinateur')) break;
     if (i > 5) throw new Error('le menu ne s’ouvre pas');
   }
-  await toucher('drawer-item-ordinateur');
-  await voir('mon-ordinateur');
+  await aller('drawer-item-ordinateur', 'mon-ordinateur');
+}
+/**
+ * Touche, et recommence si l'écran suivant ne vient pas : sur un émulateur
+ * chargé, un appui se perd. Seulement pour des gestes sans effet s'ils sont refaits.
+ */
+async function aller(cherche, ensuite) {
+  for (let i = 0; ; i++) {
+    await toucher(cherche);
+    for (let j = 0; j < 4; j++) {
+      if (element(ecran(), ensuite)) return;
+      await attendre(700);
+    }
+    if (i > 5) throw new Error(`« ${cherche} » ne mène pas à « ${ensuite} »`);
+    if (!element(ecran(), cherche)) return void (await voir(ensuite));
+  }
 }
 const ok = nom => console.log(`ok  ${nom}`);
 
@@ -181,8 +195,7 @@ try {
   await voir('bienvenue-ordinateur', 120);
   await attendre(1500);
   photo('accueil');
-  await toucher('bienvenue-ordinateur');
-  await voir('mon-ordinateur');
+  await aller('bienvenue-ordinateur', 'mon-ordinateur');
   photo('mon-ordinateur');
   shell(`am start -a android.intent.action.VIEW -d '${invitation.corps.lien}' ${PAQUET}`);
   await voir('confirmer-liaison');
@@ -196,10 +209,9 @@ try {
   ok('relié par le lien du QR code, clé du certificat vérifiée');
 
   /* ---------------------------- Chat ---------------------------- */
-  await toucher("Chats de l'ordinateur");
-  await voir('chats-pc');
+  await aller("Chats de l'ordinateur", 'chats-pc');
   photo('chats-vide');
-  await toucher('nouveau-chat');
+  await aller('nouveau-chat', 'conversation');
   // Le champ s'ouvre quand le modèle de l'ordinateur est connu : taper avant écrirait ailleurs.
   for (let i = 0; !/enabled="true"/.test((await voir('saisie')).noeud); i++) {
     if (i > 20) {
@@ -230,8 +242,7 @@ try {
   shell('input keyevent 111'); // ferme le clavier
   await relancer();
   await voir('etat-connexion');
-  await toucher('Tâches programmées');
-  await voir('taches-pc');
+  await aller('Tâches programmées', 'taches-pc');
   await attendre(2000);
   photo('taches');
   for (let i = 0; !(await appel('/helix/code', A)).corps.available; i++) {
@@ -240,11 +251,10 @@ try {
   }
   await relancer();
   await voir('etat-connexion');
-  await toucher('Code');
-  await voir('code-pc');
+  await aller('Code', 'code-pc');
   await attendre(2000);
   photo('code');
-  await toucher('nouvelle-session');
+  await aller('nouvelle-session', 'session-code');
   await attendre(1500);
   await toucher('saisie');
   shell('input text "Ecris%sun%sfichier"');
