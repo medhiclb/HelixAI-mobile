@@ -57,9 +57,6 @@ async function voir(cherche, secondes = 40) {
   let xml = '';
   while (Date.now() < fin) {
     xml = ecran();
-    // Un système lent propose de fermer une application : ce n'est pas la nôtre qui a planté.
-    const patienter = element(xml, 'android:id/aerr_wait') ?? element(xml, 'Wait');
-    if (patienter) shell(`input tap ${patienter.x} ${patienter.y}`);
     const e = element(xml, cherche);
     if (e) return e;
     // Une phrase peut être un morceau d'un texte plus long ; un testID, jamais :
@@ -80,10 +77,15 @@ async function toucher(cherche) {
   shell(`input tap ${e.x} ${e.y}`);
   await attendre(1200);
 }
+/** `-W` attend le premier affichage : sur un émulateur, il peut prendre dix secondes. */
+const demarrer = () => {
+  const activite = shell(`cmd package resolve-activity --brief ${PAQUET}`).trim().split('\n').pop();
+  shell(`am start -W -n ${activite}`);
+};
 /** Ferme l'application, la rouvre, et revient à « Mon ordinateur » par le menu. */
 async function relancer() {
   shell(`am force-stop ${PAQUET}`);
-  shell(`monkey -p ${PAQUET} -c android.intent.category.LAUNCHER 1`);
+  demarrer();
   // Juste après l'ouverture, un appui peut se perdre : on recommence tant que le menu est fermé.
   for (let i = 0; ; i++) {
     await toucher('menu-button');
@@ -183,15 +185,19 @@ try {
   const J = {Authorization: 'Bearer jeton-essai'};
   const cree = (await appel('/helix/auth/create', J, {fullName: 'Alice', email: 'alice@example.test', password: MDP})).corps;
   const A = {...J, 'X-Helix-Session': cree.session?.token ?? cree.session ?? cree.token};
-  // Le vrai moteur de Code, posé par l'instance elle-même pendant que le téléphone se relie.
+  // Le vrai moteur de Code, posé par l'instance elle-même, avant d'occuper l'émulateur.
   await appel('/helix/code/installer', A, {});
+  for (let i = 0; !(await appel('/helix/code', A)).corps.available; i++) {
+    if (i > 90) throw new Error("OpenCode n'est pas posé");
+    await attendre(1000);
+  }
   const chats = async () => (await appel('/helix/data/sessions', A)).corps.value ?? [];
   const invitation = await appel('/helix/telephones/inviter', A, {motDePasse: MDP});
   assert.equal(invitation.statut, 200, JSON.stringify(invitation.corps));
 
   /* --------------------------- relier --------------------------- */
   shell(`am force-stop ${PAQUET}`);
-  shell(`monkey -p ${PAQUET} -c android.intent.category.LAUNCHER 1`);
+  demarrer();
   await voir('bienvenue-ordinateur', 120);
   await attendre(1500);
   photo('accueil');
@@ -245,10 +251,6 @@ try {
   await aller('Tâches programmées', 'taches-pc');
   await attendre(2000);
   photo('taches');
-  for (let i = 0; !(await appel('/helix/code', A)).corps.available; i++) {
-    if (i > 90) throw new Error("OpenCode n'est pas posé");
-    await attendre(1000);
-  }
   await relancer();
   await voir('etat-connexion');
   await aller('Code', 'code-pc');
