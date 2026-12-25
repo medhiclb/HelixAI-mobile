@@ -1,0 +1,229 @@
+/**
+ * Le téléphone et l'ordinateur, pour de vrai (25/12/2026) : un Android émulé
+ * déjà démarré, l'application installée, et une instance HelixAI lancée ici.
+ *
+ *   HELIX_PC=<dépôt HelixAI> PAQUET=<nom du paquet> node scripts/helix/essai-emulateur.mjs <dossier des vues>
+ *
+ * Le lien est celui que l'instance met dans son QR code, sans y toucher : son
+ * adresse, sa clé, son code. Seul le modèle est faux, pour que la réponse soit connue.
+ */
+import assert from 'node:assert/strict';
+import {execFileSync, spawn} from 'node:child_process';
+import {createServer} from 'node:http';
+import {request} from 'node:https';
+import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+const PC = process.env.HELIX_PC;
+const PAQUET = process.env.PAQUET;
+const VUES = process.argv[2] ?? 'vues';
+mkdirSync(VUES, {recursive: true});
+const TMP = mkdtempSync(join(tmpdir(), 'helix-emulateur-'));
+const MDP = 'Mot-de-passe-essai-2026!';
+const attendre = ms => new Promise(r => setTimeout(r, ms));
+const adb = (...a) => execFileSync('adb', a, {maxBuffer: 5e7});
+const shell = c => adb('shell', c).toString();
+
+/* ---------------------------- le téléphone ---------------------------- */
+
+let vue = 0;
+const photo = nom =>
+  writeFileSync(
+    join(VUES, `${String(++vue).padStart(2, '0')}-${nom}.png`),
+    adb('exec-out', 'screencap', '-p'),
+  );
+function ecran() {
+  try {
+    shell('uiautomator dump /sdcard/e.xml');
+    return shell('cat /sdcard/e.xml');
+  } catch {
+    return '';
+  }
+}
+const echapper = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+/** L'élément qui porte ce testID, ou ce texte. */
+function element(xml, cherche) {
+  // uiautomator écrit parfois l'apostrophe en entité.
+  const c = echapper(cherche).replaceAll("'", "(?:'|&apos;|&#39;)");
+  const noeud = (xml.match(/<node [^>]*>/g) ?? []).find(n =>
+    new RegExp(`(?:resource-id|text|content-desc)="(?:[^"]*:id/)?${c}"`).test(n),
+  );
+  const b = noeud && /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(noeud);
+  return b && {x: (+b[1] + +b[3]) >> 1, y: (+b[2] + +b[4]) >> 1, noeud};
+}
+async function voir(cherche, secondes = 40) {
+  const fin = Date.now() + secondes * 1000;
+  let xml = '';
+  while (Date.now() < fin) {
+    xml = ecran();
+    // Un système lent propose de fermer une application : ce n'est pas la nôtre qui a planté.
+    const patienter = element(xml, 'android:id/aerr_wait') ?? element(xml, 'Wait');
+    if (patienter) shell(`input tap ${patienter.x} ${patienter.y}`);
+    const e = element(xml, cherche);
+    if (e) return e;
+    // Une phrase peut être un morceau d'un texte plus long ; un testID, jamais :
+    // « liaison » se trouvait dans « echec-liaison », et l'essai disait « ok ».
+    if (cherche.includes(' ') && xml.includes(cherche)) return {noeud: xml};
+    if (element(xml, 'echec-liaison')) {
+      photo('refus');
+      throw new Error(`liaison refusée : ${(xml.match(/text="[^"]+"/g) ?? []).join(' ')}`);
+    }
+    await attendre(700);
+  }
+  photo('introuvable');
+  writeFileSync(join(VUES, 'introuvable.xml'), xml);
+  throw new Error(`pas à l'écran : ${cherche}`);
+}
+async function toucher(cherche) {
+  const e = await voir(cherche);
+  shell(`input tap ${e.x} ${e.y}`);
+  await attendre(1200);
+}
+/** Ferme l'application, la rouvre, et revient à « Mon ordinateur » par le menu. */
+async function relancer() {
+  shell(`am force-stop ${PAQUET}`);
+  shell(`monkey -p ${PAQUET} -c android.intent.category.LAUNCHER 1`);
+  await toucher('menu-button');
+  await toucher('Mon ordinateur');
+  await voir('mon-ordinateur');
+}
+const ok = nom => console.log(`ok  ${nom}`);
+
+/* ----------------------------- l'ordinateur ----------------------------- */
+
+const recues = [];
+const lm = createServer((req, res) => {
+  let corps = '';
+  req.on('data', b => (corps += b));
+  req.on('end', async () => {
+    if (req.url === '/v1/models') {
+      res.setHeader('Content-Type', 'application/json');
+      return res.end(JSON.stringify({data: [{id: 'mistralai/ministral-3-3b', object: 'model'}]}));
+    }
+    if (req.url !== '/v1/chat/completions') return res.writeHead(404).end('{}');
+    const d = JSON.parse(corps);
+    recues.push(d);
+    const mots = 'Bonjour depuis votre ordinateur, tout fonctionne.'.split(/(?= )/);
+    if (!d.stream) {
+      res.setHeader('Content-Type', 'application/json');
+      return res.end(JSON.stringify({choices: [{index: 0, message: {role: 'assistant', content: mots.join('')}, finish_reason: 'stop'}]}));
+    }
+    res.writeHead(200, {'Content-Type': 'text/event-stream'});
+    for (const m of mots) {
+      res.write(`data: ${JSON.stringify({choices: [{index: 0, delta: {content: m}}]})}\n\n`);
+      await attendre(150);
+    }
+    res.end(`data: ${JSON.stringify({choices: [{index: 0, delta: {}, finish_reason: 'stop'}]})}\n\ndata: [DONE]\n\n`);
+  });
+});
+await new Promise(r => lm.listen(0, '127.0.0.1', r));
+const PORT = 41873;
+const appel = (chemin, entetes = {}, corps, methode) =>
+  new Promise((bon, non) => {
+    const brut = corps === undefined ? undefined : JSON.stringify(corps);
+    const r = request(
+      // Notre propre instance, sur cette machine : c'est le téléphone qui vérifie la clé.
+      {host: '127.0.0.1', port: PORT, path: chemin, method: methode ?? (brut ? 'POST' : 'GET'), rejectUnauthorized: false, agent: false, headers: {'Content-Type': 'application/json', ...entetes}},
+      res => {
+        let t = '';
+        res.on('data', x => (t += x)).on('end', () => bon({statut: res.statusCode, corps: t ? JSON.parse(t) : null}));
+      },
+    );
+    r.on('error', non);
+    r.end(brut);
+  });
+
+writeFileSync(join(TMP, 'profil.json'), JSON.stringify({chiffrement: 'fichier', autoProvision: false, backends: [{id: 'exo', enabled: false}]}));
+const passerelle = spawn(process.execPath, [join(PC, 'gateway/src/index.ts')], {
+  cwd: PC,
+  env: {...process.env, HOME: join(TMP, 'maison'), HELIX_CONFIG: join(TMP, 'profil.json'), HELIX_DATA_DIR: join(TMP, 'donnees'), HELIX_WORKSPACE: join(TMP, 'espace'), HELIX_GATEWAY_HOST: '0.0.0.0', HELIX_GATEWAY_PORT: String(PORT), HELIX_LMSTUDIO_URL: `http://127.0.0.1:${lm.address().port}/v1`, HELIX_EXO_URL: 'http://127.0.0.1:9/v1', HELIX_SANS_MISE_A_JOUR: '1', HELIX_TOKEN: 'jeton-essai'},
+  stdio: ['ignore', 'inherit', 'inherit'],
+});
+try {
+  for (let i = 0; ; i++) {
+    try {
+      await appel('/health');
+      break;
+    } catch {
+      if (i > 200) throw new Error('la passerelle ne démarre pas');
+      await attendre(150);
+    }
+  }
+  const J = {Authorization: 'Bearer jeton-essai'};
+  const cree = (await appel('/helix/auth/create', J, {fullName: 'Alice', email: 'alice@example.test', password: MDP})).corps;
+  const A = {...J, 'X-Helix-Session': cree.session?.token ?? cree.session ?? cree.token};
+  const chats = async () => (await appel('/helix/data/sessions', A)).corps.value ?? [];
+  const invitation = await appel('/helix/telephones/inviter', A, {motDePasse: MDP});
+  assert.equal(invitation.statut, 200, JSON.stringify(invitation.corps));
+
+  /* --------------------------- relier --------------------------- */
+  shell(`am force-stop ${PAQUET}`);
+  shell(`monkey -p ${PAQUET} -c android.intent.category.LAUNCHER 1`);
+  await voir('bienvenue-ordinateur', 120);
+  await attendre(1500);
+  photo('accueil');
+  await toucher('bienvenue-ordinateur');
+  await voir('mon-ordinateur');
+  photo('mon-ordinateur');
+  shell(`am start -a android.intent.action.VIEW -d '${invitation.corps.lien}' ${PAQUET}`);
+  await voir('confirmer-liaison');
+  photo('confirmer');
+  await toucher('bouton-relier');
+  await voir('etat-connexion');
+  await attendre(1500);
+  photo('relie');
+  const seances = (await appel('/helix/auth/sessions', A)).corps.sessions;
+  assert.ok(seances.some(s => s.telephone === 'android'), "l'ordinateur voit le téléphone");
+  ok('relié par le lien du QR code, clé du certificat vérifiée');
+
+  /* ---------------------------- Chat ---------------------------- */
+  await toucher("Chats de l'ordinateur");
+  await voir('chats-pc');
+  photo('chats-vide');
+  await toucher('nouveau-chat');
+  await toucher('saisie');
+  shell('input text "Bonjour%sdepuis%smon%stelephone"');
+  await toucher('envoyer');
+  await voir('Bonjour depuis votre ordinateur, tout fonctionne.', 60);
+  await attendre(2500);
+  photo('chat-reponse');
+  assert.ok(recues.some(d => JSON.stringify(d.messages).includes('Bonjour depuis mon telephone')), "le modèle de l'ordinateur a reçu la question");
+  let gardes = [];
+  for (let i = 0; i < 20 && !(gardes[0]?.messages?.length >= 2); i++) {
+    await attendre(500);
+    gardes = await chats();
+  }
+  assert.equal(gardes.length, 1);
+  assert.deepEqual(gardes[0].messages.map(m => m.role), ['user', 'assistant'], "l'échange est enregistré sur l'ordinateur");
+  ok("Chat : question du téléphone, réponse du modèle de l'ordinateur, gardée sur l'ordinateur");
+
+  /* ------------------------- Code, tâches ------------------------- */
+  shell('input keyevent 111'); // ferme le clavier
+  for (const [titre, id] of [['Code', 'code-pc'], ['Tâches programmées', 'taches-pc']]) {
+    await relancer();
+    await voir('etat-connexion');
+    await toucher(titre);
+    await voir(id);
+    await attendre(2500);
+    photo(id);
+  }
+  ok('toujours relié après un redémarrage ; Code et tâches ouverts');
+
+  /* ---------------------------- retrait ---------------------------- */
+  const tel = (await appel('/helix/auth/sessions', A)).corps.sessions.find(s => s.telephone);
+  await appel('/helix/auth/revoke', A, {id: tel.id});
+  await relancer();
+  await voir('telephone-retire', 60);
+  photo('retire');
+  ok("retiré depuis l'ordinateur : le téléphone efface tout et le dit");
+} catch (e) {
+  try {
+    photo('echec');
+  } catch {}
+  console.error(e);
+  process.exitCode = 1;
+} finally {
+  passerelle.kill();
+  lm.close();
+}

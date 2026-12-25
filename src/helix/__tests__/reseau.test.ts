@@ -28,6 +28,29 @@ describe('la lecture d’un flux', () => {
     }
   });
 
+  // Hermes rend un `Uint8Array` nu là où Node rend un `Buffer` : sans ce
+  // déguisement, l'essai passait et le téléphone ne lisait aucune réponse.
+  it('lit aussi le texte sous le moteur des téléphones', () => {
+    const hermes = jest
+      .spyOn(Buffer.prototype, 'subarray')
+      .mockImplementation(function (this: Buffer, ...bornes) {
+        const [debut = 0, fin = this.length] = bornes as number[];
+        return new Uint8Array(
+          this.buffer as ArrayBuffer,
+          this.byteOffset + debut,
+          fin - debut,
+        ) as Buffer;
+      });
+    try {
+      const d = new DecodeurTexte();
+      const tout = octets('{"a":"é"}');
+      const lu = d.ecrire(tout.slice(0, 7)) + d.ecrire(tout.slice(7));
+      expect(lu + d.finir()).toBe('{"a":"é"}');
+    } finally {
+      hermes.mockRestore();
+    }
+  });
+
   it('rend le caractère resté coupé à la fin', () => {
     const d = new DecodeurTexte();
     expect(d.ecrire(octets('é').slice(0, 1))).toBe('');

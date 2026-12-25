@@ -22,6 +22,15 @@ function resteIncomplet(o: Uint8Array): number {
   return 0;
 }
 
+/**
+ * Le texte des `n` premiers octets. Jamais `tout.subarray(…).toString('utf8')` :
+ * sous Hermes, le moteur des téléphones, `subarray` rend un `Uint8Array` nu,
+ * dont `toString` écrit « 123,34,… ». Aucun ordinateur ne pouvait être relié,
+ * et les essais sous Node n'en voyaient rien (émulateur Android, 25/12/2026).
+ */
+const texteDe = (tout: Uint8Array, n: number): string =>
+  Buffer.from(tout.buffer as ArrayBuffer, tout.byteOffset, n).toString('utf8');
+
 export class DecodeurTexte {
   private reste: Uint8Array = new Uint8Array(0);
 
@@ -29,7 +38,7 @@ export class DecodeurTexte {
     const tout = Buffer.concat([this.reste, octets]);
     const n = resteIncomplet(tout);
     this.reste = new Uint8Array(tout.subarray(tout.length - n));
-    return tout.subarray(0, tout.length - n).toString('utf8');
+    return texteDe(tout, tout.length - n);
   }
 
   /** Fin du flux : un caractère resté coupé s'affiche comme tel. */
