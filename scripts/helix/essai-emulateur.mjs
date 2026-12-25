@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import {execFileSync, spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {request} from 'node:https';
-import {mkdirSync, mkdtempSync, writeFileSync} from 'node:fs';
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 
@@ -84,8 +84,14 @@ async function toucher(cherche) {
 async function relancer() {
   shell(`am force-stop ${PAQUET}`);
   shell(`monkey -p ${PAQUET} -c android.intent.category.LAUNCHER 1`);
-  await toucher('menu-button');
-  await toucher('Mon ordinateur');
+  // Juste après l'ouverture, un appui peut se perdre : on recommence tant que le menu est fermé.
+  for (let i = 0; ; i++) {
+    await toucher('menu-button');
+    if (i === 0) photo('chat-du-telephone');
+    if (element(ecran(), 'drawer-item-ordinateur')) break;
+    if (i > 5) throw new Error('le menu ne s’ouvre pas');
+  }
+  await toucher('drawer-item-ordinateur');
   await voir('mon-ordinateur');
 }
 const ok = nom => console.log(`ok  ${nom}`);
@@ -93,6 +99,8 @@ const ok = nom => console.log(`ok  ${nom}`);
 /* ----------------------------- l'ordinateur ----------------------------- */
 
 const recues = [];
+const PROJET = join(TMP, 'projet');
+mkdirSync(PROJET);
 const lm = createServer((req, res) => {
   let corps = '';
   req.on('data', b => (corps += b));
@@ -110,6 +118,14 @@ const lm = createServer((req, res) => {
       return res.end(JSON.stringify({choices: [{index: 0, message: {role: 'assistant', content: mots.join('')}, finish_reason: 'stop'}]}));
     }
     res.writeHead(200, {'Content-Type': 'text/event-stream'});
+    // Code : le modèle écrit un fichier, puis répond une fois l'outil passé.
+    const outils = (d.tools ?? []).map(o => o?.function?.name);
+    const demande = JSON.stringify(d.messages);
+    if (outils.includes('write') && demande.includes('Ecris un fichier') && !d.messages.some(m => m.role === 'tool')) {
+      const appelOutil = {index: 0, id: 'appel-1', type: 'function', function: {name: 'write', arguments: JSON.stringify({filePath: join(PROJET, 'bonjour.txt'), content: 'Écrit depuis le téléphone\n'})}};
+      res.write(`data: ${JSON.stringify({choices: [{index: 0, delta: {role: 'assistant', content: null, tool_calls: [appelOutil]}}]})}\n\n`);
+      return res.end(`data: ${JSON.stringify({choices: [{index: 0, delta: {}, finish_reason: 'tool_calls'}]})}\n\ndata: [DONE]\n\n`);
+    }
     for (const m of mots) {
       res.write(`data: ${JSON.stringify({choices: [{index: 0, delta: {content: m}}]})}\n\n`);
       await attendre(150);
@@ -134,10 +150,10 @@ const appel = (chemin, entetes = {}, corps, methode) =>
     r.end(brut);
   });
 
-writeFileSync(join(TMP, 'profil.json'), JSON.stringify({chiffrement: 'fichier', autoProvision: false, backends: [{id: 'exo', enabled: false}]}));
+writeFileSync(join(TMP, 'profil.json'), JSON.stringify({chiffrement: 'fichier', backends: [{id: 'exo', enabled: false}]}));
 const passerelle = spawn(process.execPath, [join(PC, 'gateway/src/index.ts')], {
   cwd: PC,
-  env: {...process.env, HOME: join(TMP, 'maison'), HELIX_CONFIG: join(TMP, 'profil.json'), HELIX_DATA_DIR: join(TMP, 'donnees'), HELIX_WORKSPACE: join(TMP, 'espace'), HELIX_GATEWAY_HOST: '0.0.0.0', HELIX_GATEWAY_PORT: String(PORT), HELIX_LMSTUDIO_URL: `http://127.0.0.1:${lm.address().port}/v1`, HELIX_EXO_URL: 'http://127.0.0.1:9/v1', HELIX_SANS_MISE_A_JOUR: '1', HELIX_TOKEN: 'jeton-essai'},
+  env: {...process.env, HOME: join(TMP, 'maison'), HELIX_CONFIG: join(TMP, 'profil.json'), HELIX_DATA_DIR: join(TMP, 'donnees'), HELIX_WORKSPACE: join(TMP, 'espace'), HELIX_CODE_DIR: PROJET, HELIX_GATEWAY_HOST: '0.0.0.0', HELIX_GATEWAY_PORT: String(PORT), HELIX_LMSTUDIO_URL: `http://127.0.0.1:${lm.address().port}/v1`, HELIX_EXO_URL: 'http://127.0.0.1:9/v1', HELIX_SANS_MISE_A_JOUR: '1', HELIX_TOKEN: 'jeton-essai'},
   stdio: ['ignore', 'inherit', 'inherit'],
 });
 try {
@@ -153,6 +169,8 @@ try {
   const J = {Authorization: 'Bearer jeton-essai'};
   const cree = (await appel('/helix/auth/create', J, {fullName: 'Alice', email: 'alice@example.test', password: MDP})).corps;
   const A = {...J, 'X-Helix-Session': cree.session?.token ?? cree.session ?? cree.token};
+  // Le vrai moteur de Code, posé par l'instance elle-même pendant que le téléphone se relie.
+  await appel('/helix/code/installer', A, {});
   const chats = async () => (await appel('/helix/data/sessions', A)).corps.value ?? [];
   const invitation = await appel('/helix/telephones/inviter', A, {motDePasse: MDP});
   assert.equal(invitation.statut, 200, JSON.stringify(invitation.corps));
@@ -210,15 +228,43 @@ try {
 
   /* ------------------------- Code, tâches ------------------------- */
   shell('input keyevent 111'); // ferme le clavier
-  for (const [titre, id] of [['Code', 'code-pc'], ['Tâches programmées', 'taches-pc']]) {
-    await relancer();
-    await voir('etat-connexion');
-    await toucher(titre);
-    await voir(id);
-    await attendre(2500);
-    photo(id);
+  await relancer();
+  await voir('etat-connexion');
+  await toucher('Tâches programmées');
+  await voir('taches-pc');
+  await attendre(2000);
+  photo('taches');
+  for (let i = 0; !(await appel('/helix/code', A)).corps.available; i++) {
+    if (i > 90) throw new Error("OpenCode n'est pas posé");
+    await attendre(1000);
   }
-  ok('toujours relié après un redémarrage ; Code et tâches ouverts');
+  await relancer();
+  await voir('etat-connexion');
+  await toucher('Code');
+  await voir('code-pc');
+  await attendre(2000);
+  photo('code');
+  await toucher('nouvelle-session');
+  await attendre(1500);
+  await toucher('saisie');
+  shell('input text "Ecris%sun%sfichier"');
+  await toucher('envoyer');
+  const fichier = join(PROJET, 'bonjour.txt');
+  for (let i = 0; !existsSync(fichier); i++) {
+    if (i > 60) throw new Error("Code n'a pas écrit le fichier");
+    const accord = element(ecran(), 'approbation-accepter');
+    if (accord) {
+      photo('code-accord');
+      shell(`input tap ${accord.x} ${accord.y}`);
+    }
+    await attendre(1000);
+  }
+  assert.equal(readFileSync(fichier, 'utf8'), 'Écrit depuis le téléphone\n');
+  await voir('Bonjour depuis votre ordinateur, tout fonctionne.', 60);
+  await attendre(1500);
+  photo('code-fini');
+  ok("Code : lancé du téléphone, le fichier est écrit sur l'ordinateur");
+  ok('toujours relié après un redémarrage ');
 
   /* ---------------------------- retrait ---------------------------- */
   const tel = (await appel('/helix/auth/sessions', A)).corps.sessions.find(s => s.telephone);

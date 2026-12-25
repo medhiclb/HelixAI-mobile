@@ -284,8 +284,10 @@ export const ChatScreen: React.FC = observer(() => {
         style={styles.chat}
         importantForAccessibility={chatCovered ? 'no-hide-descendants' : 'auto'}
         accessibilityElementsHidden={chatCovered}>
-        <EnteteTelephone />
         <ChatView
+          // Sous l'en-tête, que ChatView dessine lui-même : posé avant, ce
+          // texte passait sous l'heure et la batterie (émulateur, 25/12/2026).
+          customContent={<EnteteTelephone />}
           renderBubble={renderBubble}
           messages={chatSessionStore.currentSessionMessages}
           activePal={activePal}
